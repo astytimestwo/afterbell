@@ -50,13 +50,12 @@ function placeLine(d: IncidentDetail): string {
 
 /** The clock as a track of stages: when each step happened, and how long after the first signal. */
 function ClockTrack({ clock }: { clock: ClockStage[] }) {
-  const lastReached = clock.reduce((acc, stage, index) => (stage.at ? index : acc), -1);
   return (
     <ol className="grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-5 xl:grid-cols-10" aria-label="Incident clock stages">
-      {clock.map((stage, index) => {
+      {clock.map((stage) => {
         const reached = Boolean(stage.at);
         return (
-          <li key={stage.stage} className={`border-t-[3px] pt-2 ${reached ? (index === lastReached ? "border-accent" : "border-ink") : "border-line"}`}>
+          <li key={stage.stage} className={`border-t-[3px] pt-2 ${reached ? "border-ink" : "border-line"}`}>
             <p className={`text-xs font-medium leading-tight ${reached ? "text-ink" : "text-muted"}`}>{stage.label}</p>
             {reached ? (
               <p className="tabular mt-1 text-xs text-ink">
@@ -91,7 +90,10 @@ function TaskRow({ task, actions, nowMs, closed }: { task: TaskItem; actions?: I
           <Check size={16} aria-hidden />
         </button>
       ) : (
-        <span className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok bg-ok text-paper" : "border-line-strong text-line-strong"}`}>
+        <span
+          title={done ? "Done" : "Sign in as operator to tick tasks"}
+          className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok bg-ok text-paper" : "border-line text-line-strong"}`}
+        >
           {done && <Check size={16} aria-hidden />}
         </span>
       )}
@@ -162,9 +164,7 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
               role="tab"
               aria-selected={language === code}
               onClick={() => setLanguage(code)}
-              className={`rounded-md border px-3 py-1 text-sm font-medium ${
-                language === code ? "border-ink bg-ink text-paper" : "border-line-strong bg-card text-ink hover:border-navy-500"
-              }`}
+              className="seg"
             >
               {alert.texts[code].language}
             </button>
@@ -331,6 +331,7 @@ export function IncidentView({
             aside={
               <span>
                 {doneCount} of {data.tasks.length} done
+                {!actions && signedOutHint && !closed ? ". Read only: sign in at the top of the page to tick tasks" : ""}
               </span>
             }
             bodyClassName=""
@@ -383,7 +384,7 @@ export function IncidentView({
                     ))}
                   </p>
                   <div className="max-h-72 overflow-auto border-t border-line">
-                    <table className="w-full text-left text-sm">
+                    <table className="w-full min-w-[440px] whitespace-nowrap text-left text-sm">
                       <thead className="sticky top-0 bg-card text-xs text-muted">
                         <tr className="border-b border-line">
                           <th className="px-4 py-2 font-medium">Person</th>

@@ -213,7 +213,7 @@ function FreeTextReport() {
             </p>
           )}
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn btn-quiet" disabled={busy || text.trim().length < 3} onClick={() => void send(false)}>
+            <button type="button" className={`btn ${operator ? "btn-quiet" : "btn-primary"}`} disabled={busy || text.trim().length < 3} onClick={() => void send(false)}>
               Dry run, store nothing
             </button>
             <button type="submit" className="btn btn-primary" disabled={busy || text.trim().length < 3 || !operator}>
@@ -312,7 +312,7 @@ function HostelForm() {
   const toggle = (symptom: string) => setSymptoms((prev) => (prev.includes(symptom) ? prev.filter((s) => s !== symptom) : [...prev, symptom]));
 
   return (
-    <Panel title="Hostel daily count" aside={<DataBadge simulated />} className="max-w-xl">
+    <Panel title="Hostel daily count" aside={<DataBadge simulated />}>
       <form onSubmit={submit} className="space-y-4">
         <p className="text-sm text-muted">One entry a day from the warden. Counts and symptoms only: no child's name is ever asked for.</p>
         <div>
@@ -405,7 +405,10 @@ export default function Report() {
       />
       <div className="space-y-5">
         <FreeTextReport />
-        <HostelForm />
+        {/* The same two-column grid as the free-text report, so the panel edges line up. */}
+        <div className="grid gap-5 lg:grid-cols-2">
+          <HostelForm />
+        </div>
       </div>
     </div>
   );

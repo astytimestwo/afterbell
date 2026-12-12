@@ -44,7 +44,7 @@ export default function About() {
       <LoadState loading={sources.loading && !data} error={data ? null : sources.error}>
         {data && (
           <div className="space-y-5">
-            <section className="rounded-lg border border-ink bg-card px-4 py-4 sm:px-5">
+            <section className="rounded-lg border border-line-strong bg-card px-4 py-4 sm:px-5">
               <h2 className="text-lg font-medium">Sanket is a prototype, not an official system</h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink">
                 Sanket (ସଙ୍କେତ, Odia for "signal") is a response-coordination hub for sudden health emergencies in Odisha, built for a hackathon. It takes in

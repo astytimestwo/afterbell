@@ -21,22 +21,18 @@ const SHORT_HAZARD: Record<string, string> = {
 
 const WIDTH = 1000; // drawing units across the state
 const PAD = 30;
-const LAND = "#243862"; // one step lighter than the brand navy, so the state reads as lit
+const LAND = "#2c4474"; // two steps lighter than the brand navy, so the state is the lit shape on the wall
 const GAP = "#080c17"; // district borders are cut in the page colour, like joints between tiles
 const INK = "#f3f1ea";
-const LAND_RGB = [36, 56, 98];
-const INK_RGB = [243, 241, 234];
 
-/** The history layer's five steps, from just above the land colour to near the text colour. The middle of
- *  that range is skipped: on a mid grey neither light nor dark lettering is readable. */
-const HISTORY_STEPS = [0.1, 0.2, 0.3, 0.62, 0.85];
+/** The history layer: five steps of one blue, lighter for more outbreaks. From the third step up the
+ *  fill is light enough to need dark lettering. Every step keeps its lettering above 4.5:1. */
+const HISTORY_FILLS = ["#35508a", "#4666a6", "#6c8ec4", "#9db6dc", "#d8e0ef"];
 
 function historyFill(share: number): { fill: string; light: boolean } {
   if (share <= 0) return { fill: LAND, light: false };
-  const step = Math.min(HISTORY_STEPS.length - 1, Math.ceil(share * HISTORY_STEPS.length) - 1);
-  const t = HISTORY_STEPS[step];
-  const rgb = LAND_RGB.map((v, i) => Math.round(v + t * (INK_RGB[i] - v)));
-  return { fill: `rgb(${rgb.join(",")})`, light: step >= 3 };
+  const step = Math.min(HISTORY_FILLS.length - 1, Math.ceil(share * HISTORY_FILLS.length) - 1);
+  return { fill: HISTORY_FILLS[step], light: step >= 2 };
 }
 
 let boundaryCache: FeatureCollection<Geometry, DistrictProps> | null = null;
@@ -204,22 +200,26 @@ export function DistrictMap({
   const layout = useMemo(() => {
     const placed: { id: string; side: Side; x: number; y: number }[] = [];
     const hiddenNames = new Set<string>();
-    if (!projected || box.w === 0) return { placed, hiddenNames };
+    const namesAbove = new Set<string>();
+    if (!projected || box.w === 0) return { placed, hiddenNames, namesAbove };
     const k = box.w / projected.box.w;
     const markerPx = markerRadius(k) * k;
     const spareX = Math.max(0, (wall.w - box.w) / 2);
     const names = projected.districts.map((d) => {
       const cx = (d.lx + PAD) * k;
       const cy = (d.ly + PAD) * k;
-      const halfW = (d.name.length * 5.7 + 4) / 2;
+      const halfW = (d.name.length * 6.1 + 4) / 2;
       const value = cells.get(d.name)?.value ?? null;
       const halfN = value === null ? 0 : (value.length * 9 + 4) / 2;
+      const across = { x0: cx - halfW, x1: cx + halfW };
       return {
         name: d.name,
         size: d.size,
-        // With a number above it, the name sits in the lower half of the stack.
-        nameRect: value === null ? { x0: cx - halfW, x1: cx + halfW, y0: cy - 7, y1: cy + 7 } : { x0: cx - halfW, x1: cx + halfW, y0: cy + 2, y1: cy + 14 },
-        numberRect: value === null ? null : { x0: cx - halfN, x1: cx + halfN, y0: cy - 14, y1: cy + 2 },
+        // Alone, the name is centred on the label point. With a number, the number takes the point
+        // and the name goes under it, or over it when the space underneath is taken.
+        nameRect: value === null ? { ...across, y0: cy - 6, y1: cy + 6 } : { ...across, y0: cy + 3, y1: cy + 14 },
+        aboveRect: value === null ? null : { ...across, y0: cy - 25, y1: cy - 14 },
+        numberRect: value === null ? null : { x0: cx - halfN, x1: cx + halfN, y0: cy - 12, y1: cy + 1 },
       };
     });
     const markers = open.map((i) => {
@@ -260,11 +260,15 @@ export function DistrictMap({
     for (const marker of markers) taken.push(marker.rect);
     for (const n of names) if (n.numberRect) taken.push(n.numberRect);
     for (const n of [...names].sort((a, b) => b.size - a.size)) {
-      const own = n.numberRect;
-      if (taken.some((t) => t !== own && overlaps(t, n.nameRect))) hiddenNames.add(n.name);
-      else taken.push(n.nameRect);
+      // A little air round each name, so two lines of lettering never touch.
+      const free = (rect: Rect) => !taken.some((t) => t !== n.numberRect && overlaps(t, { x0: rect.x0 - 3, x1: rect.x1 + 3, y0: rect.y0 - 2, y1: rect.y1 + 2 }));
+      if (free(n.nameRect)) taken.push(n.nameRect);
+      else if (n.aboveRect && free(n.aboveRect)) {
+        taken.push(n.aboveRect);
+        namesAbove.add(n.name);
+      } else hiddenNames.add(n.name);
     }
-    return { placed, hiddenNames };
+    return { placed, hiddenNames, namesAbove };
   }, [projected, open, box.w, box.h, wall.w, cells]);
 
   const radius = markerRadius(projected && box.w > 0 ? box.w / projected.box.w : 0);
@@ -279,11 +283,11 @@ export function DistrictMap({
           <svg viewBox={`${-PAD} ${-PAD} ${projected.box.w} ${projected.box.h}`} className="block h-full w-full" role="group" aria-label="Map of Odisha's 30 districts">
             {/* A degree grid behind the state, as on a wall chart. Shown only on the large map. */}
             {labels === "full" && (
-              <g aria-hidden className="hidden @[640px]:block" pointerEvents="none" fontFamily="'Inter Variable', sans-serif" fill="#7b869e">
+              <g aria-hidden className="hidden @[560px]:block" pointerEvents="none" fontFamily="'Inter Variable', sans-serif" fill="#7b869e">
                 {projected.meridians.map((m) => (
                   <g key={`m${m.deg}`}>
                     <line x1={m.x} x2={m.x} y1={-PAD} y2={projected.height + PAD} stroke="rgba(226,232,246,0.07)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-                    <text x={m.x + 6} y={projected.height + PAD - 6} fontSize="15">
+                    <text x={m.x + 6} y={-PAD + 17} fontSize="18">
                       {m.deg}°E
                     </text>
                   </g>
@@ -291,12 +295,12 @@ export function DistrictMap({
                 {projected.parallels.map((p) => (
                   <g key={`p${p.deg}`}>
                     <line x1={-PAD} x2={WIDTH + PAD} y1={p.y} y2={p.y} stroke="rgba(226,232,246,0.07)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-                    <text x={-PAD + 2} y={p.y - 6} fontSize="15">
+                    <text x={-PAD + 2} y={p.y - 7} fontSize="18">
                       {p.deg}°N
                     </text>
                   </g>
                 ))}
-                <text x={projected.project(86.75, 19.72)[0]} y={projected.project(86.75, 19.72)[1]} fontSize="17" fontStyle="italic" textAnchor="middle">
+                <text x={projected.project(86.75, 19.72)[0]} y={projected.project(86.75, 19.72)[1]} fontSize="19" fontStyle="italic" textAnchor="middle">
                   Bay of Bengal
                 </text>
               </g>
@@ -359,21 +363,30 @@ export function DistrictMap({
 
           {/* District names and the layer's number, as real text over the drawing, so they keep one size at any map width. */}
           {labels === "full" && box.w > 0 && (
-            <div className="pointer-events-none absolute inset-0 hidden @[640px]:block" aria-hidden>
+            <div className="pointer-events-none absolute inset-0 hidden @[560px]:block" aria-hidden>
               {projected.districts.map((d) => {
                 const cell = cells.get(d.name);
                 const value = cell?.value ?? null;
                 const hidden = layout.hiddenNames.has(d.name);
                 if (hidden && value === null) return null;
                 const pos = at(d.lx, d.ly);
+                // Each label carries an outline in its own district's tone, so it stays readable where it runs over a border or a neighbour.
+                const halo = cell?.light
+                  ? "[-webkit-text-stroke:3px_rgb(216_224_239/0.9)] [paint-order:stroke_fill]"
+                  : "[-webkit-text-stroke:3px_rgb(8_12_23/0.7)] [paint-order:stroke_fill]";
+                const name = <span className={`whitespace-nowrap text-[11px] leading-3 ${cell?.light ? "text-paper" : value !== null ? "text-ink" : "text-navy-100"}`}>{d.name}</span>;
                 return (
-                  <span
-                    key={d.name}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 text-center leading-none ${cell?.light ? "[text-shadow:0_0_3px_rgb(243_241_234/0.9)]" : "[text-shadow:0_0_3px_rgb(8_12_23/0.9)]"}`}
-                    style={{ left: `${pos.left}%`, top: `${pos.top}%` }}
-                  >
-                    {value !== null && <span className={`tabular block font-display text-sm font-medium leading-4 ${cell?.light ? "text-paper" : "text-ink"}`}>{value}</span>}
-                    <span className={`block whitespace-nowrap text-[10px] leading-3 ${hidden ? "invisible" : ""} ${cell?.light ? "text-paper/90" : "text-ink/80"}`}>{d.name}</span>
+                  <span key={d.name} className={`absolute -translate-x-1/2 -translate-y-1/2 text-center leading-none ${halo}`} style={{ left: `${pos.left}%`, top: `${pos.top}%` }}>
+                    {value === null ? (
+                      name
+                    ) : (
+                      <span className="relative block -translate-y-1.5">
+                        <span className={`tabular block font-display text-sm font-medium leading-4 ${cell?.light ? "text-paper" : "text-ink"}`}>{value}</span>
+                        {!hidden && (
+                          <span className={`absolute left-1/2 block -translate-x-1/2 ${layout.namesAbove.has(d.name) ? "bottom-full" : "top-full"}`}>{name}</span>
+                        )}
+                      </span>
+                    )}
                   </span>
                 );
               })}
@@ -398,7 +411,7 @@ export function DistrictMap({
                 key={incident.id}
                 onClick={() => navigate(`/incidents/${incident.id}`)}
                 aria-label={`${incidentLabel(incident)}${incident.is_simulated ? ", simulated" : ""}. Open the incident`}
-                className={`absolute z-10 hidden whitespace-nowrap rounded border bg-paper px-2 py-1 text-left text-xs leading-4 text-ink hover:border-ink @[640px]:block ${
+                className={`absolute z-10 hidden whitespace-nowrap rounded border bg-paper px-2 py-1 text-left text-xs leading-4 text-ink hover:border-ink @[560px]:block ${
                   incident.is_simulated ? "border-dashed border-muted" : "border-ink"
                 }`}
                 style={style}

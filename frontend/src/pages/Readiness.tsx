@@ -298,13 +298,15 @@ export default function Readiness() {
                 <DistrictMap
                   districts={mapDistricts}
                   mode={mapMode}
-                  height={300}
+                  height={240}
                   labels="none"
                   highlight={row.district}
                   onSelectDistrict={(district) => select(district, hazard.key, false)}
                 />
-                <p className="mt-2 text-xs text-muted">
-                  Shaded by {hazard.label.toLowerCase()} band. Select a district on the map to open it.
+                <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                  <span>Shaded by {hazard.label.toLowerCase()} band:</span>
+                  <BandTag band="Ready" /> <BandTag band="Partly ready" /> <BandTag band="Not ready" />
+                  <span>Select a district on the map to open it</span>
                 </p>
               </div>
             )}

@@ -181,7 +181,7 @@ export default function Replay() {
                 <h1 className="text-2xl font-medium sm:text-[28px]">Replay: {data.title.replace(/^The /, "the ")}</h1>
                 <p className="mt-1 text-base text-muted">{data.subtitle}: what happened, beside what Sanket would have shown from the first three reports</p>
               </div>
-              <p className="rounded-lg border border-ink bg-card px-4 py-3 text-sm font-medium leading-relaxed text-ink" role="note">
+              <p className="rounded-lg border border-line-strong bg-card px-4 py-3 text-sm font-medium leading-relaxed text-ink" role="note">
                 {data.claim}
               </p>
             </header>
@@ -264,7 +264,7 @@ export default function Replay() {
                     <span>{dayFormat.format(steps[steps.length - 1].at)}</span>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <p className="text-xs text-muted">Scenario time</p>
                   <p className="tabular font-display text-lg font-medium leading-tight text-ink">
                     {current.type === "real" && !current.real.time_known ? current.real.when : `${clockFormat.format(nowMs)} IST`}
@@ -341,7 +341,7 @@ export default function Replay() {
                       <li
                         key={event.key}
                         data-current={isCurrent}
-                        className={`border-l-[3px] px-4 py-3 ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-navy" : "border-l-transparent opacity-45"}`}
+                        className={`border-l-[3px] px-4 py-3 ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-navy-500" : "border-l-transparent opacity-45"}`}
                       >
                         <p className="text-xs font-medium text-ink">{event.when}</p>
                         <p className="mt-1 text-sm leading-snug text-ink">{event.text}</p>

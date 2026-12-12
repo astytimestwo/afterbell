@@ -146,7 +146,7 @@ function OperatorBox({ inline = false }: { inline?: boolean }) {
           Operator sign-in
         </button>
       )}
-      {open && (inline ? form : <div className="absolute right-0 top-full z-10 mt-2 w-72 rounded-lg border border-line-strong bg-card p-4">{form}</div>)}
+      {open && (inline ? form : <div className="absolute right-0 top-full z-10 mt-2 w-72 rounded-lg border border-line-strong bg-raised p-4 shadow-[0_16px_40px_rgba(0,0,0,0.6)]">{form}</div>)}
     </div>
   );
 }
@@ -160,13 +160,14 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <div className="sticky top-0 z-[1100] bg-paper">
-        {/* Shown on every page: this is a prototype and must never pass for an official system. */}
-        <div className="bg-accent-soft px-4 py-1 text-center text-sm leading-5 text-ink shadow-[inset_0_-1px_0_var(--color-accent)]" role="note">
+        {/* Shown on every page: this is a prototype and must never pass for an official system.
+            A band in the brand navy, not in orange: orange is kept for the one action that needs taking. */}
+        <div className="bg-raised px-4 py-1 text-center text-sm leading-5 text-ink shadow-[inset_0_-1px_0_var(--color-line-strong)]" role="note">
           <span className="font-medium">Prototype, not an official alert system.</span> Reports, stock and incidents here are simulated.
         </div>
 
         <header className="border-b border-line">
-          <div className="flex h-14 items-center gap-6 px-4 lg:px-6">
+          <div className="mx-auto flex h-14 max-w-[1680px] items-center gap-6 px-4 sm:px-6">
             <Wordmark />
             <nav aria-label="Screens" className="hidden h-full min-w-0 flex-1 min-[1120px]:block">
               <ul className="flex h-full items-stretch">
@@ -231,8 +232,8 @@ export function Shell({ children }: { children: ReactNode }) {
       <main className="mx-auto w-full min-w-0 max-w-[1680px] flex-1 px-4 py-4 sm:px-6">{children}</main>
 
       {/* The status line along the foot of the wall: which mode each part is running in, and the time in IST. */}
-      <footer className="z-[1000] border-t border-line bg-paper px-4 py-2 text-xs leading-4 text-muted lg:sticky lg:bottom-0 lg:px-6">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+      <footer className="z-[1000] border-t border-line bg-paper py-2 text-xs leading-4 text-muted lg:sticky lg:bottom-0">
+        <div className="mx-auto flex max-w-[1680px] flex-wrap items-center gap-x-6 gap-y-1 px-4 sm:px-6">
           <dl className="flex flex-wrap items-center gap-x-6 gap-y-1">
             {modes.map(([name, value]) => (
               <div key={name} className="flex gap-2">

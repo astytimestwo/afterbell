@@ -45,7 +45,7 @@ export default function HostelPage() {
                   <p className="text-sm text-muted">No daily counts have been filed</p>
                 ) : (
                   <div className="overflow-x-auto">
-                    <div className="flex min-w-[360px] items-end gap-2" style={{ height: 220 }} role="img" aria-label={`Daily sick counts: ${data.reports.map((r) => `${r.date} ${r.sick}`).join(", ")}`}>
+                    <div className="flex min-w-[360px] max-w-xl items-end gap-2" style={{ height: 220 }} role="img" aria-label={`Daily sick counts: ${data.reports.map((r) => `${r.date} ${r.sick}`).join(", ")}`}>
                       {data.reports.map((r) => (
                         <div key={r.date} className="flex h-full flex-1 flex-col items-center justify-end">
                           <span className={`tabular text-sm font-medium ${r.flagged ? "text-high" : "text-ink"}`}>{r.sick}</span>

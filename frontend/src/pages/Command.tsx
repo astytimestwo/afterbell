@@ -1,4 +1,4 @@
-import { ArrowRight, PlayCircle } from "lucide-react";
+import { ArrowRight, PlayCircle, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { BandTag, DataBadge, SeverityTag } from "../components/Badges";
@@ -42,20 +42,20 @@ function tollLine(incident: IncidentSummary): string {
 /** The incident that most needs attention, with its clock at wall size. */
 function LeadIncident({ incident }: { incident: IncidentSummary }) {
   return (
-    <section className="rounded-lg border border-line-strong bg-card p-4" aria-label="Most severe open incident">
+    <section className="rounded-lg border border-line-strong bg-card p-4 max-lg:order-1" aria-label="Most severe open incident">
       <div className="flex flex-wrap items-center gap-2">
         <SeverityTag severity={incident.severity} />
         <DataBadge simulated={incident.is_simulated} />
-        <span className="ml-auto text-xs text-faint">Most severe open incident</span>
+        <span className="ml-auto text-xs text-muted">Most severe open incident</span>
       </div>
       <h2 className="mt-3 text-xl font-medium leading-snug">{incident.title}</h2>
-      <div className="mt-5">
+      <div className="mt-4">
         <LiveClock since={incident.first_signal_at} until={incident.closed_at} size="lg" />
         <p className="mt-2 text-xs text-muted">since the first signal, {formatIst(incident.first_signal_at)}</p>
       </div>
-      <p className="mt-5 text-base text-ink">{tollLine(incident)}</p>
+      <p className="mt-4 text-base text-ink">{tollLine(incident)}</p>
       {causeLine(incident) && <p className="mt-1 text-sm text-muted">{causeLine(incident)}</p>}
-      <Link to={`/incidents/${incident.id}`} className="btn btn-accent mt-5 w-full no-underline">
+      <Link to={`/incidents/${incident.id}`} className="btn btn-accent mt-4 w-full no-underline">
         Open the incident <ArrowRight size={16} aria-hidden />
       </Link>
     </section>
@@ -90,8 +90,8 @@ function Stat({ label, value, detail, simulated, to, flag }: { label: string; va
     <>
       <dt className="text-xs text-muted">{label}</dt>
       <dd className="mt-1 flex flex-wrap items-center gap-2">
-        <span className={`tabular font-display text-[28px] font-medium leading-8 ${flag ? "text-accent-ink" : "text-ink"}`}>{value}</span>
-        {flag && <span className="chip bg-accent-soft text-accent-ink">{flag}</span>}
+        <span className={`tabular font-display text-[28px] font-medium leading-8 ${flag ? "text-critical" : "text-ink"}`}>{value}</span>
+        {flag && <span className="chip bg-critical-soft text-critical">{flag}</span>}
         <DataBadge simulated={simulated} />
       </dd>
       <dd className="mt-1 text-xs leading-4 text-faint">{detail}</dd>
@@ -136,21 +136,23 @@ export default function Command() {
   const antidote = summary.data?.key_stock?.methanol;
   const outbreaks = districts.reduce((sum, d) => sum + (d.history?.outbreaks ?? 0), 0);
   const inForce = alerts.data ? alerts.data.odisha.filter((a) => a.active).length : null;
+  const layer = MODES.find((m) => m.key === mode) ?? MODES[0];
+  const bands = (band: string) => (layer.readiness ? districts.filter((d) => d.readiness[mode]?.band === band).length : 0);
 
   return (
     <div>
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_400px] xl:items-start">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start xl:grid-cols-[minmax(0,1fr)_400px]">
         {/* The wall: the map, its key, and the state's figures along the foot. */}
-        <section className="min-w-0 rounded-lg border border-line" aria-labelledby="wall-title">
+        <section className="min-w-0 rounded-lg border border-line max-lg:order-2" aria-labelledby="wall-title">
           <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line px-4 py-3">
             <h1 id="wall-title" className="text-xl font-medium">
-              Command view
+              Odisha <span className="text-base font-normal text-muted">{layer.label.toLowerCase()}</span>
             </h1>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2" role="group" aria-label="What the map shows">
               {[false, true].map((readinessGroup) => (
                 <div key={String(readinessGroup)} className="flex flex-wrap items-center gap-1">
                   {readinessGroup && (
-                    <span className="mr-1 text-sm text-faint" aria-hidden>
+                    <span className="mr-1 hidden text-sm text-muted sm:inline" aria-hidden>
                       Readiness
                     </span>
                   )}
@@ -177,8 +179,11 @@ export default function Command() {
             </LoadState>
 
             {pickedDistrict && (
-              <div className="m-2 rounded-md border border-line-strong bg-paper/95 px-3 py-3 text-sm lg:absolute lg:left-3 lg:top-3 lg:m-0 lg:w-[250px]" aria-live="polite">
-                <h2 className="text-base font-medium">{pickedDistrict.district}</h2>
+              <div className="relative m-2 rounded-md border border-line-strong bg-paper/95 px-3 py-3 text-sm xl:absolute xl:left-3 xl:top-3 xl:m-0 xl:w-[250px]" aria-live="polite">
+                <button className="absolute right-1 top-1 rounded p-1 text-muted hover:text-ink" onClick={() => setParam("district", null)} aria-label={`Close ${pickedDistrict.district}`}>
+                  <X size={16} aria-hidden />
+                </button>
+                <h2 className="pr-6 text-base font-medium">{pickedDistrict.district}</h2>
                 <p className="mt-1 text-muted">
                   {pickedDistrict.open_incidents} open incident{pickedDistrict.open_incidents === 1 ? "" : "s"}. {pickedDistrict.history?.outbreaks ?? 0} outbreaks on record, 2024 to
                   2026.
@@ -198,7 +203,7 @@ export default function Command() {
             )}
 
             {/* The key sits in the sea, bottom right, on wide screens, and under the map on narrow ones. */}
-            <div className="m-2 space-y-2 rounded-md border border-line bg-paper/95 px-3 py-3 text-xs leading-5 text-muted lg:absolute lg:bottom-3 lg:right-3 lg:m-0 lg:w-[236px]">
+            <div className="m-2 space-y-2 rounded-md border border-line bg-paper/95 px-3 py-3 text-xs leading-5 text-muted xl:absolute xl:bottom-3 xl:right-3 xl:m-0 xl:w-[236px]">
               {mode === "incidents" ? (
                 <>
                   <p>A district takes the colour of its worst open incident</p>
@@ -206,7 +211,7 @@ export default function Command() {
                     <SeverityTag severity="critical" /> <SeverityTag severity="high" /> <SeverityTag severity="moderate" />
                   </p>
                   <p>
-                    <DataBadge simulated /> a dashed ring marks a simulated incident
+                    <DataBadge simulated /> Dashed ring: a simulated incident
                   </p>
                 </>
               ) : mode === "history" ? (
@@ -224,11 +229,18 @@ export default function Command() {
               ) : (
                 <>
                   <p>The number is a score out of 100, from stock within reach, distance, support capacity and season</p>
-                  <p className="flex flex-wrap gap-x-3 gap-y-1">
-                    <BandTag band="Ready" /> <BandTag band="Partly ready" /> <BandTag band="Not ready" />
-                  </p>
+                  <ul className="space-y-1">
+                    {["Ready", "Partly ready", "Not ready"].map((band) => (
+                      <li key={band} className="flex items-center justify-between gap-3">
+                        <BandTag band={band} />
+                        <span className="tabular text-ink">
+                          {bands(band)} of {districts.length}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                   <p>
-                    <DataBadge simulated /> stock figures
+                    <DataBadge simulated /> Stock figures
                   </p>
                 </>
               )}
@@ -259,13 +271,14 @@ export default function Command() {
           </p>
         </section>
 
-        {/* The feed: the incident that needs action first, then the rest, then the replay. */}
-        <div className="space-y-4">
+        {/* The feed: the incident that needs action first, then the rest, then the replay.
+            On a narrow screen the lead incident goes above the map and the rest below it. */}
+        <div className="max-lg:contents lg:space-y-4">
           <LoadState loading={list.loading && !list.data} error={list.data ? null : list.error}>
             {lead ? (
               <LeadIncident incident={lead} />
             ) : (
-              <section className="rounded-lg border border-line bg-card p-4">
+              <section className="rounded-lg border border-line bg-card p-4 max-lg:order-1">
                 <h2 className="text-base font-medium">No incidents are open</h2>
                 <p className="mt-1 text-sm text-muted">
                   Send a test report from{" "}
@@ -277,7 +290,7 @@ export default function Command() {
               </section>
             )}
             {others.length > 0 && (
-              <Panel title={lead ? "Other incidents" : "Incidents"} aside={<span>{open.length} open</span>} bodyClassName="">
+              <Panel title={lead ? "Other incidents" : "Incidents"} aside={<span>{open.length} open</span>} bodyClassName="" className="max-lg:order-3">
                 <ul className="divide-y divide-line">
                   {others.map((incident) => (
                     <IncidentRow key={incident.id} incident={incident} />
@@ -287,7 +300,7 @@ export default function Command() {
             )}
           </LoadState>
 
-          <section className="rounded-lg border border-line p-4">
+          <section className="rounded-lg border border-line p-4 max-lg:order-3">
             <h2 className="text-base font-medium">Replay: the Simulia hooch tragedy</h2>
             <p className="mt-1 text-sm text-muted">What happened in Balasore from 2 December 2026, beside what Sanket would have shown from the first three reports</p>
             <Link to="/replay" className={`btn mt-4 no-underline ${lead ? "btn-quiet" : "btn-accent"}`}>

@@ -20,7 +20,7 @@
   /* Three text roles. */
   --color-ink: #f3f1ea;
   --color-muted: #a7b0c4;
-  --color-faint: #7b869e;
+  --color-faint: #8d98b0;
 
   /* The navy scale, re-pitched for a dark page: fills, rules and mid tones. */
   --color-navy: #14213d;
@@ -82,8 +82,9 @@
   ::selection {
     background: rgba(232, 131, 58, 0.35);
   }
+  /* Focus is shown in the text colour. Orange is kept for the one action that matters. */
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-ink);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -97,6 +98,11 @@
   }
   button:disabled {
     cursor: not-allowed;
+  }
+  /* Scrolling lists inside panels get a thin, dark scrollbar. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(226, 232, 246, 0.22) transparent;
   }
   /* One stroke for every icon. */
   .lucide {
@@ -176,8 +182,11 @@
   .btn:active:not(:disabled) {
     transform: scale(0.98);
   }
+  /* A disabled button goes dark and quiet, so it never outshines a working one beside it. */
   .btn:disabled {
-    opacity: 0.5;
+    background: var(--color-raised);
+    border-color: var(--color-line);
+    color: var(--color-faint);
   }
   .field {
     width: 100%;
@@ -193,12 +202,12 @@
     color: var(--color-faint);
   }
   .field:focus {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-ink);
     outline-offset: 0;
-    border-color: var(--color-accent);
+    border-color: var(--color-ink);
   }
 
-  /* A segmented switch: the chosen option is the off-white of the text. */
+  /* A segmented switch: the chosen option is raised and outlined, not filled white, so it never outshines the map. */
   .seg {
     border: 1px solid var(--color-line-strong);
     border-radius: 6px;
@@ -219,9 +228,9 @@
   }
   .seg[aria-pressed="true"],
   .seg[aria-selected="true"] {
-    background: var(--color-ink);
+    background: var(--color-raised);
     border-color: var(--color-ink);
-    color: var(--color-paper);
+    color: var(--color-ink);
   }
 
   /* The replay scrubber: a hairline track that fills up to the step, an orange thumb for "now".

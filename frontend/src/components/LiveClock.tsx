@@ -31,7 +31,7 @@ export function LiveClock({
         <span className="text-5xl font-medium tracking-tight">
           {hh}:{mm}
         </span>
-        <span className="text-2xl font-medium text-muted">:{ss}</span>
+        <span className="text-3xl font-medium text-navy-100">:{ss}</span>
       </div>
     );
   }

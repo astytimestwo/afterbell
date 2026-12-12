@@ -11,7 +11,7 @@ export function DataBadge({ simulated, className = "" }: { simulated: boolean; c
       Simulated
     </span>
   ) : (
-    <span className={`chip whitespace-nowrap border-ink text-ink ${className}`} title="Real: taken from a published source">
+    <span className={`chip whitespace-nowrap border-muted text-ink ${className}`} title="Real: taken from a published source">
       <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
       Real
     </span>
@@ -59,7 +59,7 @@ export function severityFill(severity: Severity | null | undefined): string {
     case "high":
       return "#8f5c20";
     case "moderate":
-      return "#6f672a";
+      return "#7d6a26";
     default:
       return "#47597f";
   }
@@ -98,7 +98,7 @@ export function BandTag({ band, score }: { band: string; score?: number }) {
 /** The map fill for a readiness band, dark enough for light lettering. */
 export function bandFill(band: string | undefined): string {
   if (band === "Ready") return "#2c6e58";
-  if (band === "Partly ready") return "#6f672a";
+  if (band === "Partly ready") return "#7d6a26";
   return "#8c3f3d";
 }
 
