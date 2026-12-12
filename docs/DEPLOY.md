@@ -11,7 +11,7 @@ The container needs no API keys to start. It seeds its own data on every start, 
 3. Render asks for two values:
    - `SANKET_OPERATOR_PASSCODE`: choose a passcode for the operator screens. Leave it empty and the site is read-only.
    - `SANKET_API_KEYS`: one key for the partner example, as `label:key`, for example `snake-app:` followed by 24 or more random characters. Leave it empty and partner intake is off.
-4. Click **Apply**. The first build takes five to ten minutes (it builds the frontend, then installs scikit-learn).
+4. Click **Apply**. The first build takes a few minutes (it builds the frontend, then installs the Python packages).
 5. Open the URL Render shows. Check `https://<your-app>.onrender.com/api/v1/health` answers `{"status":"ok"}`.
 
 If the blueprint step fails, create the service by hand: **New > Web Service**, pick the repo, runtime **Docker**, plan **Free**, health check path `/api/v1/health`, then add the variables from the table below.

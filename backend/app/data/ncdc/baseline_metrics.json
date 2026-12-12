@@ -1,0 +1,284 @@
+{
+  "n_test": 1378,
+  "accuracy": 0.7264,
+  "macro_f1": 0.5705,
+  "majority_class": {
+    "group": "rash_illness",
+    "label": "Rash illness",
+    "accuracy": 0.291
+  },
+  "labels": [
+    {
+      "group": "food_poisoning",
+      "label": "Food poisoning"
+    },
+    {
+      "group": "encephalitis",
+      "label": "Encephalitis"
+    },
+    {
+      "group": "viral_hepatitis",
+      "label": "Viral hepatitis or jaundice"
+    },
+    {
+      "group": "typhoid",
+      "label": "Typhoid"
+    },
+    {
+      "group": "scrub_typhus_lepto",
+      "label": "Scrub typhus or leptospirosis"
+    },
+    {
+      "group": "mosquito_borne",
+      "label": "Mosquito-borne illness"
+    },
+    {
+      "group": "rash_illness",
+      "label": "Rash illness"
+    },
+    {
+      "group": "diarrhoeal_waterborne",
+      "label": "Diarrhoeal or water-borne illness"
+    },
+    {
+      "group": "other_unknown_fever",
+      "label": "Other or unknown fever"
+    }
+  ],
+  "confusion": [
+    [
+      153,
+      0,
+      8,
+      3,
+      0,
+      1,
+      0,
+      42,
+      1
+    ],
+    [
+      0,
+      32,
+      1,
+      0,
+      2,
+      4,
+      0,
+      3,
+      0
+    ],
+    [
+      5,
+      2,
+      110,
+      38,
+      1,
+      3,
+      0,
+      11,
+      1
+    ],
+    [
+      0,
+      2,
+      11,
+      19,
+      0,
+      3,
+      0,
+      4,
+      4
+    ],
+    [
+      0,
+      1,
+      1,
+      6,
+      1,
+      9,
+      0,
+      2,
+      3
+    ],
+    [
+      3,
+      5,
+      1,
+      4,
+      13,
+      97,
+      2,
+      2,
+      17
+    ],
+    [
+      3,
+      0,
+      1,
+      0,
+      1,
+      4,
+      384,
+      2,
+      6
+    ],
+    [
+      87,
+      1,
+      8,
+      1,
+      0,
+      0,
+      0,
+      185,
+      1
+    ],
+    [
+      1,
+      5,
+      2,
+      8,
+      11,
+      13,
+      1,
+      2,
+      20
+    ]
+  ],
+  "per_class": [
+    {
+      "group": "food_poisoning",
+      "label": "Food poisoning",
+      "precision": 0.607,
+      "recall": 0.736,
+      "f1": 0.665,
+      "support": 208
+    },
+    {
+      "group": "encephalitis",
+      "label": "Encephalitis",
+      "precision": 0.667,
+      "recall": 0.762,
+      "f1": 0.711,
+      "support": 42
+    },
+    {
+      "group": "viral_hepatitis",
+      "label": "Viral hepatitis or jaundice",
+      "precision": 0.769,
+      "recall": 0.643,
+      "f1": 0.701,
+      "support": 171
+    },
+    {
+      "group": "typhoid",
+      "label": "Typhoid",
+      "precision": 0.241,
+      "recall": 0.442,
+      "f1": 0.311,
+      "support": 43
+    },
+    {
+      "group": "scrub_typhus_lepto",
+      "label": "Scrub typhus or leptospirosis",
+      "precision": 0.034,
+      "recall": 0.043,
+      "f1": 0.038,
+      "support": 23
+    },
+    {
+      "group": "mosquito_borne",
+      "label": "Mosquito-borne illness",
+      "precision": 0.724,
+      "recall": 0.674,
+      "f1": 0.698,
+      "support": 144
+    },
+    {
+      "group": "rash_illness",
+      "label": "Rash illness",
+      "precision": 0.992,
+      "recall": 0.958,
+      "f1": 0.975,
+      "support": 401
+    },
+    {
+      "group": "diarrhoeal_waterborne",
+      "label": "Diarrhoeal or water-borne illness",
+      "precision": 0.731,
+      "recall": 0.654,
+      "f1": 0.69,
+      "support": 283
+    },
+    {
+      "group": "other_unknown_fever",
+      "label": "Other or unknown fever",
+      "precision": 0.377,
+      "recall": 0.317,
+      "f1": 0.345,
+      "support": 63
+    }
+  ],
+  "model": "TF-IDF (one- and two-word terms) plus logistic regression, trained with scikit-learn",
+  "n_train": 5443,
+  "chosen": {
+    "class_weight": "balanced",
+    "C": 0.5
+  },
+  "selection": {
+    "method": "Highest macro-F1 on a validation slice: the last fifth of the training weeks. The test weeks were not used.",
+    "n_fit": 4665,
+    "n_validation": 778,
+    "trials": [
+      {
+        "class_weight": "none",
+        "C": 0.5,
+        "validation_accuracy": 0.7481,
+        "validation_macro_f1": 0.4607
+      },
+      {
+        "class_weight": "none",
+        "C": 1.0,
+        "validation_accuracy": 0.7455,
+        "validation_macro_f1": 0.4599
+      },
+      {
+        "class_weight": "none",
+        "C": 2.0,
+        "validation_accuracy": 0.7416,
+        "validation_macro_f1": 0.4768
+      },
+      {
+        "class_weight": "none",
+        "C": 4.0,
+        "validation_accuracy": 0.7404,
+        "validation_macro_f1": 0.4872
+      },
+      {
+        "class_weight": "balanced",
+        "C": 0.5,
+        "validation_accuracy": 0.7301,
+        "validation_macro_f1": 0.5549
+      },
+      {
+        "class_weight": "balanced",
+        "C": 1.0,
+        "validation_accuracy": 0.7391,
+        "validation_macro_f1": 0.5537
+      },
+      {
+        "class_weight": "balanced",
+        "C": 2.0,
+        "validation_accuracy": 0.7326,
+        "validation_macro_f1": 0.5382
+      },
+      {
+        "class_weight": "balanced",
+        "C": 4.0,
+        "validation_accuracy": 0.7211,
+        "validation_macro_f1": 0.5189
+      }
+    ]
+  }
+}

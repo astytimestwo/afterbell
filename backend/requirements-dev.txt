@@ -2,3 +2,5 @@
 pytest==9.2.0
 ruff==0.17.7
 xmlschema==4.3.2
+# Only for backend/scripts/train_baseline.py. The running app applies the exported model in plain Python.
+scikit-learn==1.9.1

@@ -135,7 +135,9 @@ def seed_history(session: Session) -> int:
             if not line:
                 continue
             row = json.loads(line)
-            if row.get("state_code") not in ("OD", "OR") or row["outbreak_id"] in have:
+            # Go by the state column: a few Odisha rows carry a mistyped state code in their id.
+            is_odisha = (row.get("state") or "").strip().lower() in ("odisha", "orissa") or row.get("state_code") in ("OD", "OR")
+            if not is_odisha or row["outbreak_id"] in have:
                 continue
             district = normalise_district(row.get("district"))
             if district is None:

@@ -1,0 +1,35 @@
+{
+  "method": "By time: the most recent weeks are held out. Outbreak ids are unique, so none is in both sets.",
+  "train_until": "week 6 of 2026",
+  "test_from": "week 7 of 2026",
+  "test_until": "week 38 of 2026",
+  "n_train": 5443,
+  "n_test": 1378,
+  "rows_without_a_date": 0,
+  "rows_with_symptoms_share": 0.786,
+  "class_counts": {
+    "train": {
+      "diarrhoeal_waterborne": 1885,
+      "rash_illness": 1168,
+      "scrub_typhus_lepto": 100,
+      "other_unknown_fever": 243,
+      "mosquito_borne": 579,
+      "viral_hepatitis": 542,
+      "food_poisoning": 743,
+      "typhoid": 101,
+      "encephalitis": 82
+    },
+    "test": {
+      "other_unknown_fever": 63,
+      "rash_illness": 401,
+      "food_poisoning": 208,
+      "diarrhoeal_waterborne": 283,
+      "typhoid": 43,
+      "viral_hepatitis": 171,
+      "mosquito_borne": 144,
+      "encephalitis": 42,
+      "scrub_typhus_lepto": 23
+    }
+  },
+  "source": "NCDC weekly outbreak reports, all of India"
+}

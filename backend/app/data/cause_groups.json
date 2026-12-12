@@ -15,39 +15,119 @@
   "groups": {
     "food_poisoning": {
       "label": "Food poisoning",
-      "match": ["food poisoning", "food borne", "foodborne", "food-borne", "mushroom poisoning", "mushroom", "botulism"]
+      "match": [
+        "food poisoning",
+        "food borne",
+        "foodborne",
+        "food-borne",
+        "mushroom poisoning",
+        "mushroom",
+        "botulism",
+        "food pois"
+      ]
     },
     "toxic_exposure": {
       "label": "Toxic exposure",
-      "match": ["methanol", "hooch", "liquor", "alcohol", "poisoning", "poison", "pesticide", "chemical", "gas leak", "toxic", "epidemic dropsy"]
+      "match": [
+        "methanol",
+        "hooch",
+        "liquor",
+        "alcohol",
+        "poisoning",
+        "poison",
+        "pesticide",
+        "chemical",
+        "gas leak",
+        "toxic",
+        "epidemic dropsy"
+      ]
     },
     "encephalitis": {
       "label": "Encephalitis",
-      "match": ["encephalitis", "aes", "acute encephalitis", "japanese encephalitis", "chandipura", "nipah", "meningitis", "west nile"]
+      "match": [
+        "encephalitis",
+        "aes",
+        "acute encephalitis",
+        "japanese encephalitis",
+        "chandipura",
+        "nipah",
+        "meningitis",
+        "west nile",
+        "encephalit",
+        "meningo"
+      ]
     },
     "viral_hepatitis": {
       "label": "Viral hepatitis or jaundice",
-      "match": ["hepatitis", "jaundice"]
+      "match": [
+        "hepatitis",
+        "jaundice"
+      ]
     },
     "typhoid": {
       "label": "Typhoid",
-      "match": ["typhoid", "enteric fever", "paratyphoid"]
+      "match": [
+        "typhoid",
+        "enteric fever",
+        "paratyphoid"
+      ]
     },
     "scrub_typhus_lepto": {
       "label": "Scrub typhus or leptospirosis",
-      "match": ["scrub typhus", "scrub", "leptospirosis", "rickettsi", "spotted fever"]
+      "match": [
+        "scrub typhus",
+        "scrub",
+        "leptospirosis",
+        "rickettsi",
+        "spotted fever"
+      ]
     },
     "mosquito_borne": {
       "label": "Mosquito-borne illness",
-      "match": ["dengue", "chikungunya", "malaria", "zika", "filaria"]
+      "match": [
+        "dengue",
+        "chikungunya",
+        "malaria",
+        "zika",
+        "filaria"
+      ]
     },
     "rash_illness": {
       "label": "Rash illness",
-      "match": ["measles", "chickenpox", "chicken pox", "varicella", "mumps", "rubella", "hand foot", "hfmd", "monkeypox", "mpox", "fever with rash"]
+      "match": [
+        "measles",
+        "chickenpox",
+        "chicken pox",
+        "varicella",
+        "mumps",
+        "rubella",
+        "hand foot",
+        "hfmd",
+        "monkeypox",
+        "mpox",
+        "fever with rash",
+        "hand, foot",
+        "monkey pox",
+        "chikeckenpox"
+      ]
     },
     "diarrhoeal_waterborne": {
       "label": "Diarrhoeal or water-borne illness",
-      "match": ["diarrh", "cholera", "gastroenteritis", "dysentery", "shigell", "add", "acute gastro", "water borne", "waterborne", "norovirus", "rotavirus"]
+      "match": [
+        "diarrh",
+        "cholera",
+        "gastroenteritis",
+        "dysentery",
+        "shigell",
+        "add",
+        "acute gastro",
+        "water borne",
+        "waterborne",
+        "norovirus",
+        "rotavirus",
+        "dysentr",
+        "choelra"
+      ]
     },
     "other_unknown_fever": {
       "label": "Other or unknown fever",
@@ -55,17 +135,128 @@
     }
   },
   "strip_terms": [
-    "food poisoning", "food borne illness", "foodborne illness", "mushroom poisoning", "botulism",
-    "methanol poisoning", "acute encephalitis syndrome", "japanese encephalitis", "encephalitis", "chandipura", "nipah", "meningitis",
-    "viral hepatitis", "hepatitis a and e", "hepatitis a & e", "hepatitis a", "hepatitis e", "hepatitis b", "hepatitis",
-    "typhoid", "enteric fever", "paratyphoid",
-    "scrub typhus", "leptospirosis", "rickettsial",
-    "dengue", "chikungunya", "malaria", "zika", "falciparum", "vivax",
-    "measles", "chickenpox", "chicken pox", "varicella", "mumps", "rubella", "hand foot and mouth disease", "hfmd", "monkeypox", "mpox",
-    "acute diarrhoeal disease", "acute diarrheal disease", "cholera", "gastroenteritis", "dysentery", "shigellosis", "norovirus", "rotavirus",
-    "diphtheria", "pertussis", "influenza", "h1n1", "h3n2", "anthrax", "kyasanur forest disease", "kfd", "rabies", "covid", "kala azar", "kala-azar", "brucellosis", "melioidosis", "cchf"
+    "food poisoning",
+    "food borne illness",
+    "foodborne illness",
+    "mushroom poisoning",
+    "botulism",
+    "methanol poisoning",
+    "acute encephalitis syndrome",
+    "japanese encephalitis",
+    "encephalitis",
+    "chandipura",
+    "nipah",
+    "meningitis",
+    "viral hepatitis",
+    "hepatitis a and e",
+    "hepatitis a & e",
+    "hepatitis a",
+    "hepatitis e",
+    "hepatitis b",
+    "hepatitis",
+    "typhoid",
+    "enteric fever",
+    "paratyphoid",
+    "scrub typhus",
+    "leptospirosis",
+    "rickettsial",
+    "dengue",
+    "chikungunya",
+    "malaria",
+    "zika",
+    "falciparum",
+    "vivax",
+    "measles",
+    "chickenpox",
+    "chicken pox",
+    "varicella",
+    "mumps",
+    "rubella",
+    "hand foot and mouth disease",
+    "hfmd",
+    "monkeypox",
+    "mpox",
+    "acute diarrhoeal disease",
+    "acute diarrheal disease",
+    "cholera",
+    "gastroenteritis",
+    "dysentery",
+    "shigellosis",
+    "norovirus",
+    "rotavirus",
+    "diphtheria",
+    "pertussis",
+    "influenza",
+    "h1n1",
+    "h3n2",
+    "anthrax",
+    "kyasanur forest disease",
+    "kfd",
+    "rabies",
+    "covid",
+    "kala azar",
+    "kala-azar",
+    "brucellosis",
+    "melioidosis",
+    "cchf",
+    "food poisioning",
+    "encephalitic syndrome",
+    "west nile",
+    "mpox",
+    "rabies",
+    "dysentry",
+    "shigella",
+    "salmonella",
+    "klebsiella",
+    "vibrio cholerae",
+    "e. coli",
+    "plasmodium"
   ],
   "lab_sentence_cues": [
-    "sample", "samples", "specimen", "tested", "test ", "tests", "positive", "negative", "result", "results", "laboratory", " lab ", "lab.", "culture", "elisa", "igm", "igg", "pcr", "rt-pcr", "rdt", "ns1", "serum", "sera", "serolog", "stool", "blood", "csf", "confirmed", "confirmation", "diagnos", "isolated", "isolation", "growth of", "niv", "dphl", "idsp lab", "referral lab", "h2s", "coliform", "widal", "weil", "mac elisa", "sent to", "found to be", "detected"
+    "sample",
+    "samples",
+    "specimen",
+    "tested",
+    "test ",
+    "tests",
+    "positive",
+    "negative",
+    "result",
+    "results",
+    "laboratory",
+    " lab ",
+    "lab.",
+    "culture",
+    "elisa",
+    "igm",
+    "igg",
+    "pcr",
+    "rt-pcr",
+    "rdt",
+    "ns1",
+    "serum",
+    "sera",
+    "serolog",
+    "stool",
+    "blood",
+    "csf",
+    "confirmed",
+    "confirmation",
+    "diagnos",
+    "isolated",
+    "isolation",
+    "growth of",
+    "niv",
+    "dphl",
+    "idsp lab",
+    "referral lab",
+    "h2s",
+    "coliform",
+    "widal",
+    "weil",
+    "mac elisa",
+    "sent to",
+    "found to be",
+    "detected"
   ]
 }

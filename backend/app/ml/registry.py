@@ -1,7 +1,8 @@
 """The likely-cause model behind one interface.
 
-Backends: `baseline` (TF-IDF plus logistic regression, trained locally at startup)
-and `adaption` (a model trained on Adaption, when the team has one). Methanol and
+Backends: `baseline` (TF-IDF plus logistic regression, trained locally with
+scikit-learn and exported as plain numbers) and `adaption` (a model trained on
+Adaption, when the team has one and has evaluated it). Methanol and
 snakebite never come here: they are set by rules, because the national outbreak
 reports almost never contain them.
 """

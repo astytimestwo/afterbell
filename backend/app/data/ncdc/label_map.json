@@ -1,0 +1,12 @@
+{
+  "food_poisoning": "Food poisoning",
+  "toxic_exposure": "Toxic exposure",
+  "encephalitis": "Encephalitis",
+  "viral_hepatitis": "Viral hepatitis or jaundice",
+  "typhoid": "Typhoid",
+  "scrub_typhus_lepto": "Scrub typhus or leptospirosis",
+  "mosquito_borne": "Mosquito-borne illness",
+  "rash_illness": "Rash illness",
+  "diarrhoeal_waterborne": "Diarrhoeal or water-borne illness",
+  "other_unknown_fever": "Other or unknown fever"
+}
