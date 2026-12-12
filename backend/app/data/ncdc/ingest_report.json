@@ -1,0 +1,163 @@
+{
+  "generated_at": "2026-12-12T13:23:00Z",
+  "source_index": "https://ncdc.mohfw.gov.in/includes/WeeklyOutbreaks.php",
+  "pdfs_by_file_year": {
+    "2024": {
+      "pdfs_found": 52,
+      "pdfs_downloaded": 52,
+      "pdfs_parsed": 52,
+      "pdfs_failed": 0,
+      "failed": []
+    },
+    "2025": {
+      "pdfs_found": 52,
+      "pdfs_downloaded": 52,
+      "pdfs_parsed": 52,
+      "pdfs_failed": 0,
+      "failed": []
+    },
+    "2026": {
+      "pdfs_found": 38,
+      "pdfs_downloaded": 38,
+      "pdfs_parsed": 38,
+      "pdfs_failed": 0,
+      "failed": []
+    }
+  },
+  "rows_kept_by_year": {
+    "2024": 3020,
+    "2025": 2221,
+    "2026": 1580
+  },
+  "rows_kept_total": 6821,
+  "rows_dropped_by_reason": {
+    "duplicate_id": 4
+  },
+  "duplicate_ids_dropped": [
+    {
+      "outbreak_id": "GJ/BKT/2024/29/1638",
+      "kept_from": "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2024/week29_1788951764.pdf",
+      "dropped_from": "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2024/week31_1788951810.pdf",
+      "dropped_row_is_late_report": true,
+      "same_district_and_disease": false
+    },
+    {
+      "outbreak_id": "GJ/BKT/2024/29/1638",
+      "kept_from": "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2024/week29_1788951764.pdf",
+      "dropped_from": "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2024/week32_1788951820.pdf",
+      "dropped_row_is_late_report": true,
+      "same_district_and_disease": false
+    },
+    {
+      "outbreak_id": "GJ/BKT/2024/29/1638",
+      "kept_from": "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2024/week29_1788951764.pdf",
+      "dropped_from": "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2024/week33_1788951845.pdf",
+      "dropped_row_is_late_report": true,
+      "same_district_and_disease": false
+    },
+    {
+      "outbreak_id": "TN/PUD/2025/02/29",
+      "kept_from": "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2025/week2_1788950093.pdf",
+      "dropped_from": "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2025/week2_1788950093.pdf",
+      "dropped_row_is_late_report": false,
+      "same_district_and_disease": false
+    }
+  ],
+  "rows_with_any_null_field": 771,
+  "null_count_by_field": {
+    "report_date": 762,
+    "state_code": 9
+  },
+  "late_report_rows": 762,
+  "odisha_rows": 514,
+  "odisha_rows_by_state_name": 521,
+  "state_codes": [
+    "AN",
+    "AP",
+    "AR",
+    "AS",
+    "BH",
+    "BR",
+    "CG",
+    "CH",
+    "CT",
+    "DD",
+    "DH",
+    "DL",
+    "DN",
+    "EB",
+    "GA",
+    "GJ",
+    "GO",
+    "HP",
+    "HR",
+    "JH",
+    "JK",
+    "KA",
+    "KL",
+    "KN",
+    "KT",
+    "LA",
+    "LD",
+    "MG",
+    "MH",
+    "ML",
+    "MN",
+    "MP",
+    "MZ",
+    "NG",
+    "NL",
+    "OD",
+    "OR",
+    "PB",
+    "PC",
+    "PD",
+    "PN",
+    "PR",
+    "RJ",
+    "SK",
+    "TL",
+    "TN",
+    "TP",
+    "TR",
+    "TS",
+    "UK",
+    "UP",
+    "UT",
+    "WB"
+  ],
+  "rows_without_state_code": 9,
+  "ids_not_in_standard_form": [
+    "0R/BHA/2025/26/1164",
+    "0R/CUT/2025/26/1165",
+    "0R/KEN/2025/26/1166",
+    "0R/KHO/2025/26/1167",
+    "0R/KHO/2025/26/1168",
+    "0R/NAB/2025/26/1169",
+    "2445120252000013-O",
+    "H/BUL/2024/41/2491",
+    "JH/SAR/2025/1245",
+    "KL/ERN/2026/62",
+    "KL/ERN/2026/63",
+    "KL/ERN/2026/64",
+    "KL/PAL/2026/65",
+    "KL/PAL/2026/66",
+    "KL/THI/2026/67",
+    "KN/BEN/2026/1026",
+    "M/NGH/2024/28/1490",
+    "MH/NAS/20265/22/880",
+    "MH/PAR/2025/1906",
+    "MP/RAI2025/34/1569",
+    "OR/SON/2025/1909",
+    "TN/SIRMAI2024/49/2951",
+    "WB/ALI/205/40/1845",
+    "WB/ALI/205/40/1846",
+    "WB/PUR/20267/18/714"
+  ],
+  "fallback_pages": {},
+  "parse_notes": {
+    "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2026/week33_1791440820.pdf": [
+      "page 3: header labels ['outbreak_id', 'state', 'district', 'disease', 'cases', 'deaths', 'start_date', 'status', 'narrative', 'outbreak_id'] do not match the data columns; took 10 columns in standard order"
+    ]
+  }
+}
