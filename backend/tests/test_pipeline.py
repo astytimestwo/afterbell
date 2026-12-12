@@ -140,3 +140,13 @@ def test_timed_record_export(operator, samples):
     assert "Request antidote from outside Odisha" in text
     assert "No facility in Odisha shows fomepizole" in text
     assert operator.get("/api/v1/incidents/INC-missing/record.md").status_code == 404
+
+
+def test_a_fresh_server_shows_the_shipped_copy_of_the_official_feed_as_cached(client):
+    # The feed poller is off in tests, as it would be on a host that cannot reach the feed.
+    body = client.get("/api/v1/official-alerts").json()
+    assert body["state"] == "cached" and body["is_real"] is True
+    assert "shipped with the app" in body["label"]
+    assert len(body["odisha"]) >= 5
+    assert all(a["link"].startswith("https://sachet.ndma.gov.in/") for a in body["odisha"])
+    assert client.get("/api/v1/meta").json()["modes"]["official_feed"]["state"] == "cached"

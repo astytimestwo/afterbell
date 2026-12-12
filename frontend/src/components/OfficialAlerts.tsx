@@ -12,7 +12,7 @@ export function OfficialAlertsPanel() {
   const stateChip = !data ? null : data.state === "live" ? (
     <ModeChip tone="live">Live, fetched {formatIst(data.fetched_at)}</ModeChip>
   ) : data.state === "cached" ? (
-    <ModeChip tone="warn">Feed unreachable. Cached at {formatIst(data.last_ok_at)}</ModeChip>
+    <ModeChip tone="warn">{data.label || `Cached at ${formatIst(data.last_ok_at)}`}</ModeChip>
   ) : (
     <ModeChip>Not fetched yet</ModeChip>
   );

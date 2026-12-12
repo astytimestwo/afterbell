@@ -4,7 +4,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { ApiError, useApi } from "../lib/api";
 import { syncServerTime } from "../lib/clock";
 import { useSession } from "../lib/session";
-import { formatIstTime } from "../lib/time";
+import { formatIst, formatIstTime } from "../lib/time";
 import type { Meta } from "../lib/types";
 
 const NAV = [
@@ -40,7 +40,7 @@ function ModeLegend({ meta }: { meta: Meta | null }) {
     feed.state === "live"
       ? `Live, fetched ${formatIstTime(feed.fetched_at)}`
       : feed.state === "cached"
-        ? `Cached at ${formatIstTime(feed.last_ok_at ?? feed.fetched_at)}`
+        ? `Cached, ${formatIst(feed.last_ok_at ?? feed.fetched_at)}`
         : "Not fetched yet";
   const rows = [
     ["Report reader", meta.modes.extraction.label],

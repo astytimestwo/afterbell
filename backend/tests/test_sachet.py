@@ -315,8 +315,22 @@ def test_an_older_table_layout_is_rebuilt():
 # ---- the public endpoint ------------------------------------------------------------
 
 
+def drop_shipped_copy() -> None:
+    """These tests start from a server that has never held an alert, so remove the copy shipped with the app."""
+    from sqlmodel import Session, delete
+
+    from app.core.db import get_engine
+    from app.models.tables import Meta
+
+    with Session(get_engine()) as session:
+        session.exec(delete(OfficialAlert))
+        session.exec(delete(Meta).where(Meta.key == "sachet"))
+        session.commit()
+
+
 def test_official_alerts_endpoint(client, monkeypatch):
     monkeypatch.setattr("app.api.alerts.utcnow", lambda: NOW)
+    drop_shipped_copy()
     empty = client.get("/api/v1/official-alerts").json()
     assert empty["state"] == "off" and empty["label"] == "Polling is off on this server"
     assert empty["is_real"] is True and empty["odisha"] == [] and empty["all_india"]["items"] == 0
@@ -355,6 +369,7 @@ def test_official_alerts_endpoint(client, monkeypatch):
 
 def test_health_alerts_are_counted(client, monkeypatch):
     monkeypatch.setattr("app.api.alerts.utcnow", lambda: NOW)
+    drop_shipped_copy()
     from app.core.db import get_engine
 
     health = fixture("cap_1795265107673012.xml").replace(b"<cap:category>Met</cap:category>", b"<cap:category>Health</cap:category>")

@@ -214,12 +214,81 @@ def seed_hostel(session: Session, now: datetime) -> int:
     return len(days)
 
 
+def seed_official_alerts(session: Session) -> int:
+    """Start with the shipped copy of the Odisha alert feed (real), marked as cached.
+
+    A fresh server has an empty database. If the official feed cannot be reached from the
+    host, this copy is what the home screen shows, with its date, until a live fetch works.
+    """
+    from app.core.timeutil import format_ist, to_naive_utc
+    from app.models.tables import OfficialAlert
+
+    data = _load("sachet_snapshot.json")
+    if not data or session.get(Meta, "sachet") is not None:
+        return 0
+    if session.exec(select(OfficialAlert.id)).first() is not None:
+        return 0
+
+    def when(text: str | None) -> datetime | None:
+        return to_naive_utc(datetime.fromisoformat(text.replace("Z", "+00:00"))) if text else None
+
+    taken = when(data["taken_at"])
+    newest = None
+    for item in data["alerts"]:
+        published = when(item["published_at"])
+        newest = published if newest is None or (published and published > newest) else newest
+        session.add(
+            OfficialAlert(
+                identifier=item["identifier"],
+                title=item["title"],
+                link=item["link"],
+                published_at=published,
+                fetched_at=taken,
+                sender=item.get("sender"),
+                event=item.get("event"),
+                severity=item.get("severity"),
+                urgency=item.get("urgency"),
+                area_desc=item.get("area_desc"),
+                headline_en=item.get("headline_en"),
+                expires_at=when(item.get("expires_at")),
+                status=item.get("status"),
+                is_odisha=True,
+                districts=item.get("districts") or [],
+                detail_fetched=True,
+                category=item.get("category"),
+                in_odisha_feed=bool(item.get("in_odisha_feed", True)),
+                in_india_feed=False,
+            )
+        )
+    session.add(
+        Meta(
+            key="sachet",
+            value={
+                "state": "cached",
+                "label": f"Cached copy from {format_ist(taken)}, shipped with the app. No live fetch yet on this server",
+                "fetched_at": data["taken_at"],
+                "last_ok_at": data["taken_at"],
+                "all_india_items": data.get("all_india_items", 0),
+                "all_india_oldest_at": data.get("all_india_oldest_at"),
+                "all_india_newest_at": data.get("all_india_newest_at"),
+                "odisha_items": len(data["alerts"]),
+                "newest_odisha_at": data["alerts"][0]["published_at"] if data["alerts"] else None,
+                "error": None,
+            },
+            updated_at=taken,
+        )
+    )
+    session.flush()
+    return len(data["alerts"])
+
+
 def seed_all(session: Session, now: datetime) -> dict:
     counts = {
         "facilities": seed_facilities(session),
         "stock": seed_stock(session, now),
         "history": seed_history(session),
         "hostel_reports": seed_hostel(session, now),
+        "official_alerts": seed_official_alerts(session),
     }
     marker = session.get(Meta, "seed") or Meta(key="seed")
     marker.value = {"last_run_added": counts}
