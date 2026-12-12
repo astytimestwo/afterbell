@@ -1,46 +1,51 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/space-grotesk";
-@import "leaflet/dist/leaflet.css";
 
-/* Calm control room: navy ink on warm paper, one orange marker.
-   Outlines are kept for provenance only: a solid line means real data, a dashed
-   line (or a hollow dot) means simulated data. Status and mode chips are filled. */
+/* Dark control room. The screen is a night-shift operations wall: near-black navy
+   surfaces, warm white text, and one orange marker for what needs action. The map of
+   Odisha and the incident clock are the two bright things; everything else stays quiet.
+   Outlines mean provenance only: a solid line is real data, a dashed line is simulated. */
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
 
-  --color-navy: #14213d;
-  --color-navy-800: #1b2c52;
-  --color-navy-700: #263a66;
-  --color-navy-500: #4a5d87;
-  --color-navy-200: #c3cbdc;
-  --color-navy-100: #dfe4ee;
-  --color-navy-50: #eff2f7;
+  /* Surfaces, darkest first. The brand navy is the raised step. */
+  --color-paper: #080c17;
+  --color-card: #0e1525;
+  --color-raised: #14213d;
+  --color-line: rgba(226, 232, 246, 0.1);
+  --color-line-strong: rgba(226, 232, 246, 0.22);
 
-  /* One warm neutral ramp for every surface: page, card, raised, hairlines. */
-  --color-paper: #fbfaf6;
-  --color-card: #ffffff;
-  --color-raised: #f3f1ea;
-  --color-line: #e3dfd4;
-  --color-line-strong: #c8c2b3;
-  --color-ink: #14213d;
-  --color-muted: #586176;
+  /* Three text roles. */
+  --color-ink: #f3f1ea;
+  --color-muted: #a7b0c4;
+  --color-faint: #7b869e;
+
+  /* The navy scale, re-pitched for a dark page: fills, rules and mid tones. */
+  --color-navy: #14213d;
+  --color-navy-800: #111b31;
+  --color-navy-700: #1c2b4d;
+  --color-navy-500: #8794b0;
+  --color-navy-200: rgba(226, 232, 246, 0.24);
+  --color-navy-100: #c9d0de;
+  --color-navy-50: #14213d;
 
   --color-accent: #e8833a;
-  --color-accent-ink: #a14f0c;
-  --color-accent-soft: #fcebdc;
+  --color-accent-ink: #f5a05c;
+  --color-accent-soft: rgba(232, 131, 58, 0.16);
 
-  --color-critical: #b42318;
-  --color-critical-soft: #fbe7e5;
-  --color-high: #b54708;
-  --color-high-soft: #fdeedd;
-  --color-moderate: #7a5f00;
-  --color-moderate-soft: #faf1cd;
-  --color-low: #475467;
-  --color-low-soft: #eceef2;
-  --color-ok: #1f6f4a;
-  --color-ok-soft: #e2f1e9;
+  /* Status tones, always shown with a word and an icon as well. */
+  --color-critical: #ff7468;
+  --color-critical-soft: rgba(255, 116, 104, 0.14);
+  --color-high: #ffb259;
+  --color-high-soft: rgba(255, 178, 89, 0.14);
+  --color-moderate: #e6d46a;
+  --color-moderate-soft: rgba(230, 212, 106, 0.12);
+  --color-low: #9fb0d0;
+  --color-low-soft: rgba(159, 176, 208, 0.14);
+  --color-ok: #5ad6a0;
+  --color-ok-soft: rgba(90, 214, 160, 0.13);
 
   /* One easing curve and one short duration for every hover and press. */
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -52,6 +57,7 @@
     font-family: var(--font-sans);
     color: var(--color-ink);
     background: var(--color-paper);
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -66,21 +72,20 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    color: var(--color-navy);
+    color: var(--color-ink);
     font-weight: 500;
     line-height: 1.2;
   }
   a {
     color: inherit;
   }
-  /* Navy on paper and orange on the navy rail: both pass 3 to 1 against what is around them. */
+  ::selection {
+    background: rgba(232, 131, 58, 0.35);
+  }
   :focus-visible {
-    outline: 2px solid var(--color-navy);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
     border-radius: 2px;
-  }
-  .on-navy :focus-visible {
-    outline-color: var(--color-accent);
   }
   /* Emphasis tops out at 600: hierarchy comes from size and colour, not from bold. */
   b,
@@ -106,7 +111,7 @@
 
 @layer components {
   .link {
-    color: var(--color-navy-700);
+    color: var(--color-ink);
     text-decoration: underline;
     text-decoration-color: var(--color-navy-200);
     text-underline-offset: 3px;
@@ -114,8 +119,7 @@
   .link:hover {
     text-decoration-color: var(--color-accent);
   }
-  /* One chip shape for every badge and tag: 20 px tall on one line, 4 px corners.
-     Long mode notes may wrap on a phone, so the height is a minimum. */
+  /* One chip shape for every badge and tag: 20 px tall on one line, 4 px corners. */
   .chip {
     display: inline-flex;
     align-items: center;
@@ -145,52 +149,82 @@
       border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
       transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
+  /* On a dark page the primary button is the off-white of the text; orange is kept for the one action that matters. */
   .btn-primary {
-    background: var(--color-navy);
-    color: #fff;
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
   .btn-primary:hover:not(:disabled) {
-    background: var(--color-navy-700);
+    background: #ffffff;
   }
   .btn-accent {
     background: var(--color-accent);
-    color: var(--color-navy);
+    color: var(--color-paper);
   }
   .btn-accent:hover:not(:disabled) {
-    background: #f09552;
+    background: #f39650;
   }
   .btn-quiet {
-    background: var(--color-card);
+    background: var(--color-raised);
     border-color: var(--color-line-strong);
-    color: var(--color-navy);
+    color: var(--color-ink);
   }
   .btn-quiet:hover:not(:disabled) {
     border-color: var(--color-navy-500);
-    background: var(--color-raised);
+    background: var(--color-navy-700);
   }
   .btn:active:not(:disabled) {
     transform: scale(0.98);
   }
   .btn:disabled {
-    opacity: 0.55;
+    opacity: 0.5;
   }
   .field {
     width: 100%;
     border: 1px solid var(--color-line-strong);
     border-radius: 6px;
-    background: var(--color-card);
+    background: var(--color-paper);
     padding: 0.5rem 0.75rem;
     font-size: 1rem;
     line-height: 1.5rem;
     color: var(--color-ink);
   }
+  .field::placeholder {
+    color: var(--color-faint);
+  }
   .field:focus {
-    outline: 2px solid var(--color-navy);
+    outline: 2px solid var(--color-accent);
     outline-offset: 0;
-    border-color: var(--color-navy);
+    border-color: var(--color-accent);
   }
 
-  /* The replay scrubber: a hairline track that fills in navy up to the step, an orange thumb for "now".
+  /* A segmented switch: the chosen option is the off-white of the text. */
+  .seg {
+    border: 1px solid var(--color-line-strong);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--color-muted);
+    background: transparent;
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .seg:hover {
+    color: var(--color-ink);
+    border-color: var(--color-navy-500);
+  }
+  .seg[aria-pressed="true"],
+  .seg[aria-selected="true"] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* The replay scrubber: a hairline track that fills up to the step, an orange thumb for "now".
      The fill length comes from --p, set on the element by the page. */
   .scrubber {
     -webkit-appearance: none;
@@ -202,7 +236,7 @@
   .scrubber::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: 2px;
-    background: linear-gradient(to right, var(--color-navy) 0 var(--p, 0%), var(--color-line) var(--p, 0%) 100%);
+    background: linear-gradient(to right, var(--color-ink) 0 var(--p, 0%), var(--color-line-strong) var(--p, 0%) 100%);
   }
   .scrubber::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -212,17 +246,17 @@
     border-radius: 50%;
     background: var(--color-accent);
     border: 2px solid var(--color-card);
-    box-shadow: 0 0 0 1px var(--color-accent-ink);
+    box-shadow: 0 0 0 1px var(--color-accent);
   }
   .scrubber::-moz-range-track {
     height: 4px;
     border-radius: 2px;
-    background: var(--color-line);
+    background: var(--color-line-strong);
   }
   .scrubber::-moz-range-progress {
     height: 4px;
     border-radius: 2px;
-    background: var(--color-navy);
+    background: var(--color-ink);
   }
   .scrubber::-moz-range-thumb {
     width: 12px;
@@ -230,55 +264,42 @@
     border-radius: 50%;
     background: var(--color-accent);
     border: 2px solid var(--color-card);
-    box-shadow: 0 0 0 1px var(--color-accent-ink);
+    box-shadow: 0 0 0 1px var(--color-accent);
   }
 }
 
-/* Map: the basemap becomes paper, so the district shading is the only colour on it. */
-.leaflet-container {
-  font-family: var(--font-sans);
-  background: var(--color-paper);
+/* The wall map. Districts are drawn from the boundary file; there is no tile layer. */
+.wall-map path.district {
+  transition:
+    fill 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    fill-opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
 }
-.leaflet-tile-pane {
-  filter: grayscale(1) sepia(0.12) contrast(0.92) brightness(1.03);
+.wall-map path.district:hover {
+  stroke: var(--color-ink);
+  stroke-width: 1.4;
 }
-.leaflet-control-attribution {
-  font-size: 11px;
-  background: rgba(251, 250, 246, 0.88) !important;
-  color: var(--color-muted);
+.wall-map path.district:focus-visible {
+  outline: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
 }
-.leaflet-tooltip.district-tip {
-  border: 1px solid var(--color-navy);
-  border-radius: 4px;
-  background: var(--color-card);
-  color: var(--color-ink);
-  box-shadow: none;
-  padding: 4px 8px;
-  font-size: 12px;
-  line-height: 16px;
+/* An open incident is live, so its marker breathes. This is the only looping motion in the app. */
+@keyframes incident-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
-.leaflet-tooltip.district-tip::before {
-  display: none;
-}
-.leaflet-bar,
-.leaflet-touch .leaflet-bar {
-  border: 1px solid var(--color-line-strong);
-  border-radius: 6px;
-  box-shadow: none;
-  overflow: hidden;
-}
-.leaflet-bar a,
-.leaflet-touch .leaflet-bar a {
-  color: var(--color-navy);
-  background: var(--color-card);
-  border-bottom-color: var(--color-line);
-}
-.leaflet-bar a:hover {
-  background: var(--color-raised);
-}
-.leaflet-bar a:first-child,
-.leaflet-bar a:last-child {
-  border-radius: 0;
+.wall-map .pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: incident-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

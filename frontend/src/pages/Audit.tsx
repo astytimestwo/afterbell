@@ -35,7 +35,7 @@ function Quiet({ children }: { children: ReactNode }) {
 }
 
 function Code({ children }: { children: ReactNode }) {
-  return <code className="rounded bg-raised px-1 py-px font-mono text-xs text-navy">{children}</code>;
+  return <code className="rounded bg-raised px-1 py-px font-mono text-xs text-ink">{children}</code>;
 }
 
 function CallRow({ call }: { call: AiCall }) {
@@ -188,11 +188,11 @@ export default function Audit() {
                 <dl className="mt-1 grid grid-cols-2 gap-3">
                   <div>
                     <dt className="text-sm text-ink">Read by rules</dt>
-                    <dd className="tabular font-display text-2xl font-medium text-navy">{byRules}</dd>
+                    <dd className="tabular font-display text-2xl font-medium text-ink">{byRules}</dd>
                   </div>
                   <div>
                     <dt className="text-sm text-ink">Read by the LLM</dt>
-                    <dd className="tabular font-display text-2xl font-medium text-navy">{byLlm}</dd>
+                    <dd className="tabular font-display text-2xl font-medium text-ink">{byLlm}</dd>
                   </div>
                 </dl>
                 <p className="mt-2 text-xs text-muted">

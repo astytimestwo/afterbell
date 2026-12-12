@@ -92,15 +92,15 @@ function Heatmap({ data }: { data: HistoryData }) {
                   return (
                     <td
                       key={index}
-                      className={`tabular h-7 rounded-xs text-center ${count === 0 ? "text-line-strong" : strength > 0.5 ? "font-medium text-white" : "font-medium text-navy"}`}
-                      style={{ backgroundColor: count === 0 ? "#f3f1ea" : `rgba(20, 33, 61, ${strength})` }}
+                      className={`tabular h-7 rounded-xs text-center ${count === 0 ? "text-line-strong" : strength > 0.5 ? "font-medium text-paper" : "font-medium text-ink"}`}
+                      style={{ backgroundColor: count === 0 ? "rgba(226,232,246,0.04)" : `rgba(243,241,234,${strength})` }}
                       title={cell ? `${district}, ${MONTHS[index]}: ${count} outbreak${count === 1 ? "" : "s"}, ${cell.cases} cases, ${cell.deaths} deaths` : `${district}, ${MONTHS[index]}: none reported`}
                     >
                       {count === 0 ? "0" : count}
                     </td>
                   );
                 })}
-                <td className="tabular pl-2 text-right font-medium text-navy">{total}</td>
+                <td className="tabular pl-2 text-right font-medium text-ink">{total}</td>
               </tr>
             );
           })}
@@ -124,17 +124,17 @@ function MetricsCard({ data }: { data: MetricsData }) {
       <div className="grid gap-x-8 gap-y-3 sm:grid-cols-3">
         <div>
           <p className="text-xs text-muted">Accuracy on held-out reports</p>
-          <p className="tabular font-display text-[28px] font-medium text-navy">{pct(m.accuracy)}</p>
+          <p className="tabular my-1 font-display text-[28px] font-medium leading-8 text-ink">{pct(m.accuracy)}</p>
           <p className="text-xs text-muted">n = {m.n_test} outbreaks the model never saw</p>
         </div>
         <div>
           <p className="text-xs text-muted">Macro-F1</p>
-          <p className="tabular font-display text-[28px] font-medium text-navy">{m.macro_f1.toFixed(3)}</p>
+          <p className="tabular my-1 font-display text-[28px] font-medium leading-8 text-ink">{m.macro_f1.toFixed(3)}</p>
           <p className="text-xs text-muted">Average over cause groups, so rare groups count as much as common ones</p>
         </div>
         <div>
           <p className="text-xs text-muted">For comparison: always guessing the commonest group</p>
-          <p className="tabular font-display text-[28px] font-medium text-muted">{pct(m.majority_class.accuracy)}</p>
+          <p className="tabular my-1 font-display text-[28px] font-medium leading-8 text-muted">{pct(m.majority_class.accuracy)}</p>
           <p className="text-xs text-muted">{m.majority_class.label}</p>
         </div>
       </div>
@@ -157,7 +157,7 @@ function MetricsCard({ data }: { data: MetricsData }) {
       </dl>
 
       <details className="border-t border-line pt-3">
-        <summary className="cursor-pointer text-sm font-medium text-navy">Results for each cause group and the confusion matrix</summary>
+        <summary className="cursor-pointer text-sm font-medium text-ink">Results for each cause group and the confusion matrix</summary>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[520px] text-left text-sm">
             <thead className="text-xs text-muted">
@@ -176,7 +176,7 @@ function MetricsCard({ data }: { data: MetricsData }) {
                   <td className="tabular py-2 pr-3 text-right">{c.support}</td>
                   <td className="tabular py-2 pr-3 text-right">{c.precision.toFixed(2)}</td>
                   <td className="tabular py-2 pr-3 text-right">{c.recall.toFixed(2)}</td>
-                  <td className="tabular py-2 text-right font-medium text-navy">{c.f1.toFixed(2)}</td>
+                  <td className="tabular py-2 text-right font-medium text-ink">{c.f1.toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>
@@ -206,8 +206,8 @@ function MetricsCard({ data }: { data: MetricsData }) {
                     {row.map((value, c) => (
                       <td
                         key={c}
-                        className={`tabular h-7 rounded-xs text-center ${r === c ? "font-medium" : ""} ${value / rowMax > 0.55 ? "text-white" : "text-ink"}`}
-                        style={{ backgroundColor: value === 0 ? "#f3f1ea" : r === c ? `rgba(20,33,61,${0.2 + 0.7 * (value / rowMax)})` : `rgba(181,71,8,${0.12 + 0.6 * (value / rowMax)})` }}
+                        className={`tabular h-7 rounded-xs text-center ${r === c ? "font-medium" : ""} ${value / rowMax > 0.55 ? "text-paper" : value === 0 ? "text-line-strong" : "text-ink"}`}
+                        style={{ backgroundColor: value === 0 ? "rgba(226,232,246,0.04)" : r === c ? `rgba(243,241,234,${0.14 + 0.72 * (value / rowMax)})` : `rgba(255,178,89,${0.14 + 0.72 * (value / rowMax)})` }}
                       >
                         {value}
                       </td>
@@ -222,7 +222,7 @@ function MetricsCard({ data }: { data: MetricsData }) {
 
       <div className="grid gap-3 border-t border-line pt-3 text-sm sm:grid-cols-2">
         <div>
-          <p className="font-medium text-navy">Adaption model</p>
+          <p className="font-medium text-ink">Adaption model</p>
           {data.adaption && data.adaption.accuracy !== undefined ? (
             <p className="text-ink">
               Accuracy {pct(data.adaption.accuracy)}, macro-F1 {data.adaption.macro_f1?.toFixed(3)} on the same {data.adaption.n_test} held-out outbreaks.
@@ -233,7 +233,7 @@ function MetricsCard({ data }: { data: MetricsData }) {
           )}
         </div>
         <div>
-          <p className="font-medium text-navy">What the model does not cover</p>
+          <p className="font-medium text-ink">What the model does not cover</p>
           <p className="text-muted">{data.rules_note}</p>
         </div>
       </div>
@@ -271,7 +271,7 @@ export default function History() {
                     key={y ?? "all"}
                     onClick={() => setYear(y)}
                     aria-pressed={year === y}
-                    className={`rounded-md border px-3 py-1 text-sm font-medium ${year === y ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"}`}
+                    className={`rounded-md border px-3 py-1 text-sm font-medium ${year === y ? "border-ink bg-ink text-paper" : "border-line-strong bg-card text-ink hover:border-navy-500"}`}
                   >
                     {y ?? `All years (${data.years[0]} to ${data.years[data.years.length - 1]})`}
                   </button>
@@ -295,7 +295,7 @@ export default function History() {
                       <li key={g.group} className="text-sm">
                         <div className="flex justify-between gap-3">
                           <span className="text-ink">{g.label}</span>
-                          <span className="tabular font-medium text-navy">{g.outbreaks}</span>
+                          <span className="tabular font-medium text-ink">{g.outbreaks}</span>
                         </div>
                         <div className="mt-1 h-1 rounded-full bg-raised" aria-hidden>
                           <div className="h-1 rounded-full bg-navy-500" style={{ width: `${(g.outbreaks / maxGroup) * 100}%` }} />
@@ -350,7 +350,7 @@ export default function History() {
                         <td className="py-2 pr-3 text-ink">{row.district}</td>
                         <td className="py-2 pr-3">
                           <button
-                            className="text-left font-medium text-navy underline decoration-navy-200 underline-offset-2 hover:decoration-accent"
+                            className="text-left font-medium text-ink underline decoration-navy-200 underline-offset-2 hover:decoration-accent"
                             onClick={() => setOpen(open === row.outbreak_id ? null : row.outbreak_id)}
                             aria-expanded={open === row.outbreak_id}
                           >

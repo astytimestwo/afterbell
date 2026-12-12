@@ -4,7 +4,7 @@
 
 Built for HackOdisha 6.0. Sanket is Odia for "signal".
 
-![The command view: the Odisha map with open incidents, the incident list and the replay](docs/img/command-view.png)
+![The command view: the Odisha map with open incidents, the most severe incident with its clock, and the state's figures](docs/img/command-view.png)
 
 ## The problem
 
@@ -76,7 +76,7 @@ flowchart LR
 ```
 
 - Backend: Python 3.11, FastAPI, SQLModel on SQLite, httpx, pydantic v2, pytest.
-- Frontend: React, Vite, TypeScript, Tailwind, react-leaflet with OpenStreetMap tiles.
+- Frontend: React, Vite, TypeScript, Tailwind. The map is drawn in the page as SVG from the district boundary file, so it needs no tile server.
 - Thresholds, playbooks, alert templates and scenarios are JSON files in `backend/app/data/`, so they can be tuned without a rebuild.
 - The database is seeded on every start, because free hosting wipes the disk.
 
@@ -108,7 +108,7 @@ Deployment steps for Render, Railway and Fly are in [docs/DEPLOY.md](docs/DEPLOY
 
 No sign-in is needed for any of this.
 
-1. **Command view** (`/`): the Odisha map. Switch the map to "Outbreak history" for real outbreak counts per district, and read today's official alerts under the map.
+1. **Command view** (`/`): the Odisha map, the most severe open incident with its running clock, and four figures for the state. Switch the map to "Outbreak history" for real outbreak counts per district, and read today's official alerts under the map.
 2. **Simulia replay** (`/replay`): press Play. Real events on the left, simulated reports on the right, and the incident page below as it would have looked at each moment.
 3. **The hostel incident**: on the command view, open "Hostel cluster". Six days of counts crossed the threshold and the model suggests viral hepatitis. The same district had a real hepatitis A and E outbreak in August 2026.
 4. **Report intake** (`/report`): pick a sample report and press "Dry run". You see what was read from it, which rule fires and where it would be routed. Submitting for real needs the operator passcode.

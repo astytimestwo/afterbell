@@ -93,7 +93,7 @@ function VoiceNote({ enabled, operator, onText }: { enabled: boolean; operator: 
           capture
           disabled={busy || !operator}
           aria-label="Record or choose a voice note"
-          className="max-w-full text-sm file:mr-2 file:rounded file:border file:border-line-strong file:bg-card file:px-2 file:py-1 file:text-sm file:font-medium file:text-navy"
+          className="max-w-full text-sm file:mr-2 file:rounded file:border file:border-line-strong file:bg-card file:px-2 file:py-1 file:text-sm file:font-medium file:text-ink"
           onChange={(e) => void upload(e.target.files?.[0])}
         />
       </div>
@@ -220,7 +220,7 @@ function FreeTextReport() {
               Submit report
             </button>
           </div>
-          {!operator && <p className="text-xs text-muted">Submitting needs operator sign-in (bottom of the left rail). The dry run is open to everyone.</p>}
+          {!operator && <p className="text-xs text-muted">Submitting needs operator sign-in (top of the page). The dry run is open to everyone.</p>}
           {operator && (
             <p className="text-xs text-muted">
               <button type="button" className="link font-medium" disabled={busy} onClick={() => void runSimulia()}>
@@ -243,7 +243,7 @@ function FreeTextReport() {
                   <button
                     key={sample.key}
                     type="button"
-                    className="rounded border border-dashed border-muted bg-card px-2 py-1 text-xs font-medium text-navy hover:bg-raised"
+                    className="rounded border border-dashed border-muted bg-card px-2 py-1 text-xs font-medium text-ink hover:bg-raised"
                     onClick={() => {
                       setText(sample.text);
                       setSource(SOURCES.some(([v]) => v === sample.source) ? sample.source : "unknown");
@@ -351,7 +351,7 @@ function HostelForm() {
           <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
             {HOSTEL_SYMPTOMS.map(([value, label]) => (
               <label key={value} className="flex items-center gap-2 text-sm text-ink">
-                <input type="checkbox" className="h-4 w-4 accent-[#14213d]" checked={symptoms.includes(value)} onChange={() => toggle(value)} />
+                <input type="checkbox" className="h-4 w-4 accent-[#e8833a]" checked={symptoms.includes(value)} onChange={() => toggle(value)} />
                 {label}
               </label>
             ))}

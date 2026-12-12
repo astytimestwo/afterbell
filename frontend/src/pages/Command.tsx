@@ -1,17 +1,23 @@
-import { PlayCircle } from "lucide-react";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { ArrowRight, PlayCircle } from "lucide-react";
+import type { ReactNode } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { BandTag, DataBadge, SeverityTag } from "../components/Badges";
 import { BriefingPanel } from "../components/Briefing";
 import { DistrictMap, type MapMode } from "../components/DistrictMap";
 import { LiveClock } from "../components/LiveClock";
 import { OfficialAlertsPanel } from "../components/OfficialAlerts";
-import { LoadState, PageHeader, Panel } from "../components/Panel";
+import { LoadState, Panel } from "../components/Panel";
 import { useApi } from "../lib/api";
 import { syncServerTime } from "../lib/clock";
-import type { DistrictSummary, IncidentSummary } from "../lib/types";
+import { formatIst } from "../lib/time";
+import type { DistrictSummary, IncidentSummary, OfficialAlerts } from "../lib/types";
 
-type Summary = { districts: DistrictSummary[]; hazards: { key: string; label: string }[] };
+type Summary = {
+  districts: DistrictSummary[];
+  hazards: { key: string; label: string }[];
+  key_stock?: Record<string, { item: string; label: string; units_statewide: number; is_simulated: boolean }>;
+  attribution?: string;
+};
 type IncidentList = { incidents: IncidentSummary[]; now: string };
 
 // The three readiness layers sit under one "Readiness" label, so the five switches fit on one row.
@@ -23,8 +29,40 @@ const MODES: { key: MapMode; label: string; short: string; readiness: boolean }[
   { key: "outbreak", label: "Outbreak readiness", short: "Outbreak", readiness: true },
 ];
 
-function IncidentRow({ incident }: { incident: IncidentSummary }) {
+function causeLine(incident: IncidentSummary): string {
   const cause = incident.likely_cause;
+  if (cause.source === "none") return "";
+  return `Likely cause ${cause.source === "rule" ? "by rule" : "by model"}: ${cause.label.toLowerCase()}`;
+}
+
+function tollLine(incident: IncidentSummary): string {
+  return `${incident.total_ill} ill${incident.total_deaths > 0 ? `, ${incident.total_deaths} dead` : ""}`;
+}
+
+/** The incident that most needs attention, with its clock at wall size. */
+function LeadIncident({ incident }: { incident: IncidentSummary }) {
+  return (
+    <section className="rounded-lg border border-line-strong bg-card p-4" aria-label="Most severe open incident">
+      <div className="flex flex-wrap items-center gap-2">
+        <SeverityTag severity={incident.severity} />
+        <DataBadge simulated={incident.is_simulated} />
+        <span className="ml-auto text-xs text-faint">Most severe open incident</span>
+      </div>
+      <h2 className="mt-3 text-xl font-medium leading-snug">{incident.title}</h2>
+      <div className="mt-5">
+        <LiveClock since={incident.first_signal_at} until={incident.closed_at} size="lg" />
+        <p className="mt-2 text-xs text-muted">since the first signal, {formatIst(incident.first_signal_at)}</p>
+      </div>
+      <p className="mt-5 text-base text-ink">{tollLine(incident)}</p>
+      {causeLine(incident) && <p className="mt-1 text-sm text-muted">{causeLine(incident)}</p>}
+      <Link to={`/incidents/${incident.id}`} className="btn btn-accent mt-5 w-full no-underline">
+        Open the incident <ArrowRight size={16} aria-hidden />
+      </Link>
+    </section>
+  );
+}
+
+function IncidentRow({ incident }: { incident: IncidentSummary }) {
   return (
     <li>
       <Link to={`/incidents/${incident.id}`} className="block px-4 py-3 no-underline transition-colors hover:bg-raised">
@@ -35,10 +73,10 @@ function IncidentRow({ incident }: { incident: IncidentSummary }) {
             <LiveClock since={incident.first_signal_at} until={incident.closed_at} />
           </span>
         </div>
-        <p className="mt-2 font-display text-base font-medium leading-snug text-navy">{incident.title}</p>
+        <p className="mt-2 font-display text-base font-medium leading-snug text-ink">{incident.title}</p>
         <p className="mt-1 text-sm text-muted">
-          {incident.total_ill} ill{incident.total_deaths > 0 ? `, ${incident.total_deaths} dead` : ""}
-          {cause.source !== "none" ? `. Likely cause ${cause.source === "rule" ? "by rule" : "by model"}: ${cause.label.toLowerCase()}` : ""}
+          {tollLine(incident)}
+          {causeLine(incident) ? `. ${causeLine(incident)}` : ""}
           {incident.status === "closed" ? ". Closed" : ""}
         </p>
       </Link>
@@ -46,143 +84,220 @@ function IncidentRow({ incident }: { incident: IncidentSummary }) {
   );
 }
 
+/** One figure on the strip under the map: the number, what it counts, and whether it is real. */
+function Stat({ label, value, detail, simulated, to, flag }: { label: string; value: ReactNode; detail: ReactNode; simulated: boolean; to?: string; flag?: string }) {
+  const body = (
+    <>
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="mt-1 flex flex-wrap items-center gap-2">
+        <span className={`tabular font-display text-[28px] font-medium leading-8 ${flag ? "text-accent-ink" : "text-ink"}`}>{value}</span>
+        {flag && <span className="chip bg-accent-soft text-accent-ink">{flag}</span>}
+        <DataBadge simulated={simulated} />
+      </dd>
+      <dd className="mt-1 text-xs leading-4 text-faint">{detail}</dd>
+    </>
+  );
+  return to ? (
+    <Link to={to} className="block bg-paper px-4 py-3 no-underline transition-colors hover:bg-card">
+      {body}
+    </Link>
+  ) : (
+    <div className="bg-paper px-4 py-3">{body}</div>
+  );
+}
+
 export default function Command() {
   const summary = useApi<Summary>("/districts/summary", 30000);
   const list = useApi<IncidentList>("/incidents", 15000);
-  const [mode, setMode] = useState<MapMode>("incidents");
-  const [picked, setPicked] = useState<string | null>(null);
+  const alerts = useApi<OfficialAlerts>("/official-alerts", 120000);
+  // The layer and the picked district live in the address, so a view of the wall can be linked to.
+  const [params, setParams] = useSearchParams();
+  const mode: MapMode = MODES.find((m) => m.key === params.get("layer"))?.key ?? "incidents";
+  const picked = params.get("district");
+  const setParam = (key: string, value: string | null) =>
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        if (value) next.set(key, value);
+        else next.delete(key);
+        return next;
+      },
+      { replace: true },
+    );
+  const setMode = (next: MapMode) => setParam("layer", next === "incidents" ? null : next);
   if (list.data) syncServerTime(list.data.now);
 
   const incidents = list.data?.incidents ?? [];
   const open = incidents.filter((i) => i.status === "open");
-  const pickedDistrict = summary.data?.districts.find((d) => d.district === picked) ?? null;
+  const lead = open[0] ?? null;
+  const others = incidents.filter((i) => i.id !== lead?.id).slice(0, 6);
+  const districts = summary.data?.districts ?? [];
+  const pickedDistrict = districts.find((d) => d.district === picked) ?? null;
+  const antidote = summary.data?.key_stock?.methanol;
+  const outbreaks = districts.reduce((sum, d) => sum + (d.history?.outbreaks ?? 0), 0);
+  const inForce = alerts.data ? alerts.data.odisha.filter((a) => a.active).length : null;
 
   return (
     <div>
-      <PageHeader
-        title="Command view"
-        lead="Open incidents, each district's readiness to treat them, and the official alerts in force for Odisha"
-      />
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2" role="group" aria-label="What the map shows">
-            {[false, true].map((readinessGroup) => (
-              <div key={String(readinessGroup)} className="flex flex-wrap items-center gap-2">
-                {readinessGroup && (
-                  <span className="text-sm text-muted" aria-hidden>
-                    Readiness
-                  </span>
-                )}
-                {MODES.filter((m) => m.readiness === readinessGroup).map((m) => (
-                  <button
-                    key={m.key}
-                    onClick={() => setMode(m.key)}
-                    aria-pressed={mode === m.key}
-                    aria-label={m.label}
-                    className={`rounded-md border px-3 py-1 text-sm font-medium transition-colors ${
-                      mode === m.key ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500 hover:bg-raised"
-                    }`}
-                  >
-                    {m.short}
-                  </button>
-                ))}
-              </div>
-            ))}
-          </div>
-          <LoadState loading={summary.loading && !summary.data} error={summary.data ? null : summary.error}>
-            <DistrictMap
-              districts={summary.data?.districts ?? []}
-              incidents={mode === "incidents" ? incidents : []}
-              mode={mode}
-              height="clamp(320px, 100vw, min(64vh, 620px))"
-              highlight={picked}
-              onSelectDistrict={setPicked}
-            />
-          </LoadState>
-          {/* The key runs as text, with the chips inline, so a link or a full stop never drifts off on its own. */}
-          <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs leading-6 text-muted">
-            {mode === "incidents" ? (
-              <>
-                <span>
-                  <SeverityTag severity="critical" /> <SeverityTag severity="high" /> <SeverityTag severity="moderate" /> district shading by worst open incident
-                </span>
-                <span>
-                  <DataBadge simulated /> dashed markers and outlines mean simulated
-                </span>
-              </>
-            ) : mode === "history" ? (
-              <span>
-                <DataBadge simulated={false} /> darker districts had more outbreaks in the national weekly reports, 2024 to 2026. Point at a district for its
-                count, or open <Link className="link" to="/history">History</Link>.
-              </span>
-            ) : (
-              <span>
-                <BandTag band="Ready" /> <BandTag band="Partly ready" /> <BandTag band="Not ready" /> score out of 100 from stock within reach, distance,
-                support capacity and season. <DataBadge simulated /> stock
-              </span>
-            )}
-            {mode !== "history" && (
-              <span>
-                <DataBadge simulated={false} /> boundaries, hospitals, outbreak history, official alerts
-              </span>
-            )}
-          </div>
-          {pickedDistrict && (
-            <div className="rounded-lg border border-line bg-card px-4 py-3 text-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-base font-medium">{pickedDistrict.district}</h3>
-                <Link className="link text-sm" to={`/readiness?district=${encodeURIComponent(pickedDistrict.district)}`}>
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_400px] xl:items-start">
+        {/* The wall: the map, its key, and the state's figures along the foot. */}
+        <section className="min-w-0 rounded-lg border border-line" aria-labelledby="wall-title">
+          <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line px-4 py-3">
+            <h1 id="wall-title" className="text-xl font-medium">
+              Command view
+            </h1>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2" role="group" aria-label="What the map shows">
+              {[false, true].map((readinessGroup) => (
+                <div key={String(readinessGroup)} className="flex flex-wrap items-center gap-1">
+                  {readinessGroup && (
+                    <span className="mr-1 text-sm text-faint" aria-hidden>
+                      Readiness
+                    </span>
+                  )}
+                  {MODES.filter((m) => m.readiness === readinessGroup).map((m) => (
+                    <button key={m.key} onClick={() => setMode(m.key)} aria-pressed={mode === m.key} aria-label={m.label} className="seg">
+                      {m.short}
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </header>
+
+          <div className="relative p-2">
+            <LoadState loading={summary.loading && !summary.data} error={summary.data ? null : summary.error}>
+              <DistrictMap
+                districts={districts}
+                incidents={mode === "incidents" ? incidents : []}
+                mode={mode}
+                height="clamp(280px, min(calc(100vh - 372px), 80vw), 760px)"
+                highlight={picked}
+                onSelectDistrict={(name) => setParam("district", picked === name ? null : name)}
+              />
+            </LoadState>
+
+            {pickedDistrict && (
+              <div className="m-2 rounded-md border border-line-strong bg-paper/95 px-3 py-3 text-sm lg:absolute lg:left-3 lg:top-3 lg:m-0 lg:w-[250px]" aria-live="polite">
+                <h2 className="text-base font-medium">{pickedDistrict.district}</h2>
+                <p className="mt-1 text-muted">
+                  {pickedDistrict.open_incidents} open incident{pickedDistrict.open_incidents === 1 ? "" : "s"}. {pickedDistrict.history?.outbreaks ?? 0} outbreaks on record, 2024 to
+                  2026.
+                </p>
+                <ul className="mt-2 space-y-1">
+                  {(summary.data?.hazards ?? []).map((h) => (
+                    <li key={h.key} className="flex items-center justify-between gap-3">
+                      <span className="text-muted">{h.label}</span>
+                      <BandTag band={pickedDistrict.readiness[h.key]?.band ?? ""} score={pickedDistrict.readiness[h.key]?.score} />
+                    </li>
+                  ))}
+                </ul>
+                <Link className="link mt-3 inline-block" to={`/readiness?district=${encodeURIComponent(pickedDistrict.district)}`}>
                   See the readiness breakdown
                 </Link>
               </div>
-              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                <span>
-                  {pickedDistrict.open_incidents} open incident{pickedDistrict.open_incidents === 1 ? "" : "s"}
-                </span>
-                {(summary.data?.hazards ?? []).map((h) => (
-                  <span key={h.key} className="flex items-center gap-2">
-                    {h.label}: <BandTag band={pickedDistrict.readiness[h.key]?.band ?? ""} score={pickedDistrict.readiness[h.key]?.score} />
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+            )}
 
-        <div className="space-y-5">
-          <Panel
-            title="Incidents"
-            aside={<span>{open.length} open</span>}
-            bodyClassName=""
-          >
-            <LoadState loading={list.loading && !list.data} error={list.data ? null : list.error}>
-              {incidents.length === 0 ? (
-                <p className="px-4 py-5 text-sm text-muted">
-                  No incidents are open. Send a test report from <Link className="link" to="/report">Report intake</Link> to see one open.
-                </p>
+            {/* The key sits in the sea, bottom right, on wide screens, and under the map on narrow ones. */}
+            <div className="m-2 space-y-2 rounded-md border border-line bg-paper/95 px-3 py-3 text-xs leading-5 text-muted lg:absolute lg:bottom-3 lg:right-3 lg:m-0 lg:w-[236px]">
+              {mode === "incidents" ? (
+                <>
+                  <p>A district takes the colour of its worst open incident</p>
+                  <p className="flex flex-wrap gap-1">
+                    <SeverityTag severity="critical" /> <SeverityTag severity="high" /> <SeverityTag severity="moderate" />
+                  </p>
+                  <p>
+                    <DataBadge simulated /> a dashed ring marks a simulated incident
+                  </p>
+                </>
+              ) : mode === "history" ? (
+                <>
+                  <p>
+                    The number is the count of outbreaks in the national weekly reports, 2024 to 2026. Lighter means more, in five steps. More in{" "}
+                    <Link className="link" to="/history">
+                      History
+                    </Link>
+                  </p>
+                  <p>
+                    <DataBadge simulated={false} />
+                  </p>
+                </>
               ) : (
+                <>
+                  <p>The number is a score out of 100, from stock within reach, distance, support capacity and season</p>
+                  <p className="flex flex-wrap gap-x-3 gap-y-1">
+                    <BandTag band="Ready" /> <BandTag band="Partly ready" /> <BandTag band="Not ready" />
+                  </p>
+                  <p>
+                    <DataBadge simulated /> stock figures
+                  </p>
+                </>
+              )}
+            </div>
+          </div>
+
+          <dl className="grid grid-cols-2 gap-px border-t border-line bg-line lg:grid-cols-4">
+            <Stat label="Open incidents" value={list.data ? open.length : "–"} detail="From reports sent to the hub" simulated />
+            <Stat
+              label="Antidote units in Odisha"
+              value={antidote ? antidote.units_statewide : "–"}
+              detail="Fomepizole, for methanol poisoning"
+              simulated
+              to="/readiness"
+              flag={antidote && antidote.units_statewide === 0 ? "Gap" : undefined}
+            />
+            <Stat
+              label="Official alerts in force"
+              value={inForce ?? "–"}
+              detail={alerts.data ? (alerts.data.state === "live" ? "National alert feed, read live" : "National alert feed, stored copy") : "National alert feed"}
+              simulated={false}
+            />
+            <Stat label="Outbreaks on record" value={summary.data ? outbreaks : "–"} detail="Odisha, national weekly reports, 2024 to 2026" simulated={false} to="/history" />
+          </dl>
+          <p className="border-t border-line px-4 py-2 text-xs leading-4 text-faint">
+            Boundaries, hospital locations, outbreak history and official alerts are real. Incidents and stock are simulated.
+            {summary.data?.attribution ? ` ${summary.data.attribution}.` : ""}
+          </p>
+        </section>
+
+        {/* The feed: the incident that needs action first, then the rest, then the replay. */}
+        <div className="space-y-4">
+          <LoadState loading={list.loading && !list.data} error={list.data ? null : list.error}>
+            {lead ? (
+              <LeadIncident incident={lead} />
+            ) : (
+              <section className="rounded-lg border border-line bg-card p-4">
+                <h2 className="text-base font-medium">No incidents are open</h2>
+                <p className="mt-1 text-sm text-muted">
+                  Send a test report from{" "}
+                  <Link className="link" to="/report">
+                    Report intake
+                  </Link>{" "}
+                  to see one open.
+                </p>
+              </section>
+            )}
+            {others.length > 0 && (
+              <Panel title={lead ? "Other incidents" : "Incidents"} aside={<span>{open.length} open</span>} bodyClassName="">
                 <ul className="divide-y divide-line">
-                  {incidents.slice(0, 8).map((incident) => (
+                  {others.map((incident) => (
                     <IncidentRow key={incident.id} incident={incident} />
                   ))}
                 </ul>
-              )}
-            </LoadState>
-          </Panel>
+              </Panel>
+            )}
+          </LoadState>
 
-          <section className="rounded-lg border border-line bg-card p-4">
+          <section className="rounded-lg border border-line p-4">
             <h2 className="text-base font-medium">Replay: the Simulia hooch tragedy</h2>
-            <p className="mt-1 text-sm text-muted">
-              What happened in Balasore from 2 December 2026, beside what Sanket would have shown from the first three reports
-            </p>
-            <Link to="/replay" className="btn btn-accent mt-4 no-underline">
+            <p className="mt-1 text-sm text-muted">What happened in Balasore from 2 December 2026, beside what Sanket would have shown from the first three reports</p>
+            <Link to="/replay" className={`btn mt-4 no-underline ${lead ? "btn-quiet" : "btn-accent"}`}>
               <PlayCircle size={16} aria-hidden /> Open the replay
             </Link>
           </section>
         </div>
       </div>
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
+      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_400px] xl:items-start">
         <OfficialAlertsPanel />
         <BriefingPanel />
       </div>

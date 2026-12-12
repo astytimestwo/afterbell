@@ -107,6 +107,15 @@ def test_seeded_hostel_is_flagged(client):
     assert detail["flag"]["rule_id"] == "hostel_cluster"
 
 
+def test_district_summary_carries_statewide_key_stock(client):
+    summary = client.get("/api/v1/districts/summary").json()
+    assert len(summary["districts"]) == 30
+    antidote = summary["key_stock"]["methanol"]
+    # The simulated stock mirrors the reported fact: no fomepizole anywhere in the state.
+    assert antidote["item"] == "fomepizole" and antidote["units_statewide"] == 0 and antidote["is_simulated"] is True
+    assert summary["key_stock"]["snakebite"]["units_statewide"] > 0
+
+
 def test_preview_stores_nothing(client, samples):
     def incident_ids():
         return [i["id"] for i in client.get("/api/v1/incidents").json()["incidents"]]

@@ -195,7 +195,7 @@ def rate_limit(bucket: str, limit: int, window_seconds: int = 60):
     return dependency
 
 
-_TILES = "https://tile.openstreetmap.org https://*.tile.openstreetmap.org"
+# The app loads nothing from any other host: the map is drawn from the boundary file, with no tile server.
 CSP_APP = "; ".join(
     [
         "default-src 'self'",
@@ -204,7 +204,7 @@ CSP_APP = "; ".join(
         # because the map and the charts position things with them.
         "style-src 'self'",
         "style-src-attr 'unsafe-inline'",
-        f"img-src 'self' data: blob: {_TILES}",
+        "img-src 'self' data:",
         "font-src 'self' data:",
         "connect-src 'self'",
         "media-src 'self' blob: data:",

@@ -56,7 +56,7 @@ function SortButton({ label, state, action, onClick }: { label: string; state: s
       type="button"
       onClick={onClick}
       aria-label={action}
-      className={`-mx-1 rounded px-1 py-0.5 text-left ${state ? "text-navy" : "text-muted hover:text-navy"}`}
+      className={`-mx-1 rounded px-1 py-0.5 text-left ${state ? "text-ink" : "text-muted hover:text-ink"}`}
     >
       <span className={`underline decoration-dotted underline-offset-[3px] ${state ? "font-medium decoration-navy-500" : "decoration-line-strong"}`}>
         {label}
@@ -203,7 +203,7 @@ export default function Readiness() {
                     const c = bandCounts(rows, h.key);
                     return (
                       <li key={h.key}>
-                        <span className="font-medium text-navy">{h.label}:</span> <span className="tabular">{c.ready}</span> ready,{" "}
+                        <span className="font-medium text-ink">{h.label}:</span> <span className="tabular">{c.ready}</span> ready,{" "}
                         <span className="tabular">{c.partly}</span> partly ready, <span className="tabular">{c.not}</span> not ready
                       </li>
                     );
@@ -255,7 +255,7 @@ export default function Readiness() {
                         <tr key={r.district} className={`border-b border-line last:border-0 ${isRow ? "bg-raised" : ""}`}>
                           <th
                             scope="row"
-                            className={`sticky left-0 z-[1] py-1 pl-4 pr-2 text-left ${isRow ? "bg-raised font-medium text-navy" : "bg-card font-medium text-ink"}`}
+                            className={`sticky left-0 z-[1] py-1 pl-4 pr-2 text-left ${isRow ? "bg-raised font-medium text-ink" : "bg-card font-medium text-ink"}`}
                           >
                             {r.district}
                           </th>
@@ -276,7 +276,7 @@ export default function Readiness() {
                                   onClick={() => select(r.district, h.key, true)}
                                   aria-current={selected ? "true" : undefined}
                                   aria-label={`${r.district}, ${h.label.toLowerCase()}: ${c.score} of 100, ${c.band.toLowerCase()}`}
-                                  className={`rounded-md border-2 px-1 py-0.5 ${selected ? "border-navy" : "border-transparent hover:border-line-strong"}`}
+                                  className={`rounded-md border-2 px-1 py-0.5 ${selected ? "border-ink" : "border-transparent hover:border-line-strong"}`}
                                 >
                                   <BandTag band={c.band} score={c.score} />
                                 </button>
@@ -292,13 +292,14 @@ export default function Readiness() {
             </Panel>
           </div>
 
-          <div className="min-w-0 space-y-3 [scrollbar-width:thin] xl:sticky xl:top-11 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:max-h-[calc(100vh-60px)] xl:self-start xl:overflow-y-auto">
+          <div className="min-w-0 space-y-3 [scrollbar-width:thin] xl:sticky xl:top-24 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:max-h-[calc(100vh-144px)] xl:self-start xl:overflow-y-auto">
             {mapMode && (
               <div>
                 <DistrictMap
                   districts={mapDistricts}
                   mode={mapMode}
                   height={300}
+                  labels="none"
                   highlight={row.district}
                   onSelectDistrict={(district) => select(district, hazard.key, false)}
                 />
@@ -307,7 +308,7 @@ export default function Readiness() {
                 </p>
               </div>
             )}
-            <div ref={detailRef} className="scroll-mt-10">
+            <div ref={detailRef} className="scroll-mt-28">
               {cell ? (
                 <Panel title={`${row.district}, ${hazard.label.toLowerCase()}`} aside={<DataBadge simulated />}>
                   <ReadinessPanel panel={cell} />

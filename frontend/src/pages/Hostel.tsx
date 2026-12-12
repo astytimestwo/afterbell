@@ -28,7 +28,7 @@ export default function HostelPage() {
 
   return (
     <div>
-      <Link to="/report" className="mb-3 inline-flex items-center gap-2 text-sm text-muted no-underline hover:text-navy">
+      <Link to="/report" className="mb-3 inline-flex items-center gap-2 text-sm text-muted no-underline hover:text-ink">
         <ArrowLeft size={16} aria-hidden /> Report intake
       </Link>
       <LoadState loading={loading && !data} error={data ? null : error}>
@@ -48,7 +48,7 @@ export default function HostelPage() {
                     <div className="flex min-w-[360px] items-end gap-2" style={{ height: 220 }} role="img" aria-label={`Daily sick counts: ${data.reports.map((r) => `${r.date} ${r.sick}`).join(", ")}`}>
                       {data.reports.map((r) => (
                         <div key={r.date} className="flex h-full flex-1 flex-col items-center justify-end">
-                          <span className={`tabular text-sm font-medium ${r.flagged ? "text-high" : "text-navy"}`}>{r.sick}</span>
+                          <span className={`tabular text-sm font-medium ${r.flagged ? "text-high" : "text-ink"}`}>{r.sick}</span>
                           <div
                             className={`mt-1 w-full max-w-[52px] rounded-t-xs ${r.flagged ? "bg-high" : "bg-navy-200"}`}
                             style={{ height: `${Math.max(3, (r.sick / max) * 150)}px` }}

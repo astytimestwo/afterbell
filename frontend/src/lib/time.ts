@@ -14,6 +14,22 @@ const dateOnly = new Intl.DateTimeFormat("en-IN", { timeZone: IST, day: "numeric
 const timeOnly = new Intl.DateTimeFormat("en-IN", { timeZone: IST, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 const weekday = new Intl.DateTimeFormat("en-IN", { timeZone: IST, weekday: "short", day: "numeric", month: "short" });
 
+const wallClock = new Intl.DateTimeFormat("en-IN", {
+  timeZone: IST,
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+});
+
+/** The running wall clock: "Sat 12 Dec, 23:41:07 IST". Takes milliseconds, so it can follow the server's clock. */
+export function formatIstClock(ms: number): string {
+  return `${wallClock.format(new Date(ms)).replace(/,/g, "").replace(/ (\d\d:)/, ", $1")} IST`;
+}
+
 export function formatIst(iso: string | null | undefined): string {
   if (!iso) return "";
   return `${dateTime.format(new Date(iso))} IST`;

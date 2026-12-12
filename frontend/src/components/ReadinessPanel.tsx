@@ -8,7 +8,7 @@ function FactorRow({ label, points, max, detail, basis }: { label: string; point
     <li className="py-3">
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-sm font-medium text-ink">{label}</span>
-        <span className="tabular shrink-0 text-sm font-medium text-navy">
+        <span className="tabular shrink-0 text-sm font-medium text-ink">
           {points} <span className="font-normal text-muted">of {max}</span>
         </span>
       </div>
@@ -32,7 +32,7 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
             {panel.label}
             {panel.district ? `, ${panel.district}` : ""}
           </p>
-          <p className="tabular font-display text-[28px] font-medium leading-none text-navy">
+          <p className="tabular font-display text-[28px] font-medium leading-none text-ink">
             {panel.score}
             <span className="ml-1 text-lg font-medium text-muted">of 100</span>
           </p>
@@ -53,7 +53,7 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
         </div>
       )}
       {panel.real_fact && (
-        <p className="border-l-2 border-navy pl-3 text-sm leading-snug text-ink">
+        <p className="border-l-2 border-ink pl-3 text-sm leading-snug text-ink">
           <DataBadge simulated={false} className="mr-2 align-middle" />
           {panel.real_fact.text} Sources:{" "}
           {panel.real_fact.sources.map((source, index) => (
@@ -81,7 +81,7 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
             {panel.items.map((item) => (
               <tr key={item.item} className="border-b border-line last:border-0">
                 <td className="py-2 pr-3 font-medium text-ink">{item.label}</td>
-                <td className={`tabular py-2 pr-3 text-right font-medium ${item.units_in_reach === 0 ? "text-critical" : "text-navy"}`}>
+                <td className={`tabular py-2 pr-3 text-right font-medium ${item.units_in_reach === 0 ? "text-critical" : "text-ink"}`}>
                   {item.units_in_reach}
                   {item.units_in_reach === 0 && <span className="ml-1 font-medium">none</span>}
                 </td>

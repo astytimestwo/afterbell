@@ -11,7 +11,7 @@ export function DataBadge({ simulated, className = "" }: { simulated: boolean; c
       Simulated
     </span>
   ) : (
-    <span className={`chip whitespace-nowrap border-navy text-navy ${className}`} title="Real: taken from a published source">
+    <span className={`chip whitespace-nowrap border-ink text-ink ${className}`} title="Real: taken from a published source">
       <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
       Real
     </span>
@@ -39,15 +39,29 @@ export function SeverityTag({ severity, className = "" }: { severity: Severity; 
 export function severityColor(severity: Severity | null | undefined): string {
   switch (severity) {
     case "critical":
-      return "#b42318";
+      return "#ff7468";
     case "high":
-      return "#b54708";
+      return "#ffb259";
     case "moderate":
-      return "#7a5f00";
+      return "#e6d46a";
     case "low":
-      return "#475467";
+      return "#9fb0d0";
     default:
-      return "#4a5d87";
+      return "#8794b0";
+  }
+}
+
+/** The fill for a district on the map. Darker than the text tone, so light lettering stays readable on it. */
+export function severityFill(severity: Severity | null | undefined): string {
+  switch (severity) {
+    case "critical":
+      return "#a13e3a";
+    case "high":
+      return "#8f5c20";
+    case "moderate":
+      return "#6f672a";
+    default:
+      return "#47597f";
   }
 }
 
@@ -81,10 +95,11 @@ export function BandTag({ band, score }: { band: string; score?: number }) {
   );
 }
 
-export function bandColor(band: string | undefined): string {
-  if (band === "Ready") return "#1f6f4a";
-  if (band === "Partly ready") return "#a58300";
-  return "#b42318";
+/** The map fill for a readiness band, dark enough for light lettering. */
+export function bandFill(band: string | undefined): string {
+  if (band === "Ready") return "#2c6e58";
+  if (band === "Partly ready") return "#6f672a";
+  return "#8c3f3d";
 }
 
 /** A small chip that says which mode a part of the system is running in. Filled, never outlined, so it cannot be read as a Real or Simulated badge. */

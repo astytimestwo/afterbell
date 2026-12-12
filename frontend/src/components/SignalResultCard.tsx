@@ -46,7 +46,7 @@ export function SignalResultCard({ result }: { result: SignalResult }) {
               <span className="text-sm text-ink">None recognised</span>
             ) : (
               f.symptoms.map((s) => (
-                <span key={s} className="chip bg-raised text-navy">
+                <span key={s} className="chip bg-raised text-ink">
                   {s.replace(/_/g, " ")}
                 </span>
               ))
@@ -59,7 +59,7 @@ export function SignalResultCard({ result }: { result: SignalResult }) {
         <div className="rounded-md bg-raised px-3 py-3">
           <div className="flex flex-wrap items-center gap-2">
             {result.severity && <SeverityTag severity={result.severity} />}
-            <p className="text-sm font-medium text-navy">{result.rule.label}</p>
+            <p className="text-sm font-medium text-ink">{result.rule.label}</p>
             <ModeChip>{result.rule.basis}</ModeChip>
           </div>
           <ul className="mt-2 space-y-1">

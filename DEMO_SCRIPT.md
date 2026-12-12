@@ -6,7 +6,7 @@ Before recording:
 
 - Open the live link a few minutes early so the free host is awake.
 - Check the official alerts panel says "Live".
-- For shot 5, sign in as operator first (bottom of the left rail) in a second tab.
+- For shot 5, sign in as operator first (top right of the page) in a second tab.
 - `/replay?step=1` opens the replay at its first step. Any step number works.
 
 Say the numbers only as they appear on screen. Every figure below was checked against its source on 12 December 2026; if a page has changed since, drop the figure.

@@ -103,7 +103,7 @@ function Tile({
   return (
     <div className={`rounded-lg border px-4 py-3 ${simulated ? "border-dashed" : ""} ${tones[tone]}`}>
       <p className="text-xs text-muted">{label}</p>
-      <p className={`mt-1 font-display text-lg font-medium leading-tight ${tone === "alarm" ? "text-critical" : tone === "quiet" ? "text-muted" : "text-navy"}`}>{value}</p>
+      <p className={`mt-1 font-display text-lg font-medium leading-tight ${tone === "alarm" ? "text-critical" : tone === "quiet" ? "text-muted" : "text-ink"}`}>{value}</p>
       <p className="mt-1 text-xs leading-snug text-muted">{detail}</p>
     </div>
   );
@@ -181,14 +181,14 @@ export default function Replay() {
                 <h1 className="text-2xl font-medium sm:text-[28px]">Replay: {data.title.replace(/^The /, "the ")}</h1>
                 <p className="mt-1 text-base text-muted">{data.subtitle}: what happened, beside what Sanket would have shown from the first three reports</p>
               </div>
-              <p className="rounded-lg border border-navy bg-card px-4 py-3 text-sm font-medium leading-relaxed text-navy" role="note">
+              <p className="rounded-lg border border-ink bg-card px-4 py-3 text-sm font-medium leading-relaxed text-ink" role="note">
                 {data.claim}
               </p>
             </header>
 
             {/* Player: steps through both tracks in time order. */}
             {/* Sticky under the ribbon from tablet width up; on a phone the wrapped player would cover a third of the screen. */}
-            <section className="rounded-lg border border-line-strong bg-card px-4 py-3 md:sticky md:top-7 md:z-[900]" aria-label="Replay controls">
+            <section className="rounded-lg border border-line-strong bg-card px-4 py-3 md:sticky md:top-[85px] md:z-[900]" aria-label="Replay controls">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                 <div className="flex items-center gap-2">
                   <button
@@ -234,9 +234,9 @@ export default function Replay() {
                             : "border-2 border-accent bg-card"
                           : step.type === "real"
                             ? reached
-                              ? "bg-navy"
+                              ? "bg-ink"
                               : "bg-line-strong"
-                            : `border bg-card ${reached ? "border-navy" : "border-line-strong"}`;
+                            : `border bg-card ${reached ? "border-ink" : "border-line-strong"}`;
                       return (
                         <span
                           key={`${step.type}-${i}`}
@@ -250,11 +250,11 @@ export default function Replay() {
                     <span>{dayFormat.format(steps[0].at)}</span>
                     <span className="flex flex-wrap items-center gap-x-3">
                       <span className="inline-flex items-center gap-1">
-                        <span className="h-2 w-2 rounded-full bg-navy" aria-hidden />
+                        <span className="h-2 w-2 rounded-full bg-ink" aria-hidden />
                         Real event
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <span className="h-2 w-2 rounded-full border border-navy" aria-hidden />
+                        <span className="h-2 w-2 rounded-full border border-ink" aria-hidden />
                         Simulated step
                       </span>
                       <span className="tabular text-ink">
@@ -266,7 +266,7 @@ export default function Replay() {
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-muted">Scenario time</p>
-                  <p className="tabular font-display text-lg font-medium leading-tight text-navy">
+                  <p className="tabular font-display text-lg font-medium leading-tight text-ink">
                     {current.type === "real" && !current.real.time_known ? current.real.when : `${clockFormat.format(nowMs)} IST`}
                   </p>
                 </div>
@@ -343,7 +343,7 @@ export default function Replay() {
                         data-current={isCurrent}
                         className={`border-l-[3px] px-4 py-3 ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-navy" : "border-l-transparent opacity-45"}`}
                       >
-                        <p className="text-xs font-medium text-navy">{event.when}</p>
+                        <p className="text-xs font-medium text-ink">{event.when}</p>
                         <p className="mt-1 text-sm leading-snug text-ink">{event.text}</p>
                         <p className="mt-1 text-xs text-muted">
                           Source:{" "}
@@ -372,7 +372,7 @@ export default function Replay() {
                         data-current={isCurrent}
                         className={`border-l-[3px] border-dashed px-4 py-3 ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-muted" : "border-l-transparent opacity-45"}`}
                       >
-                        <p className="text-xs font-medium text-navy">
+                        <p className="text-xs font-medium text-ink">
                           Thu 3 Dec, {timeFormat.format(new Date(f.at))}
                           <span className="ml-2 font-normal text-muted">
                             {f.kind === "signal" ? "Simulated report" : `Simulated action${f.actor ? `, ${f.actor.toLowerCase()}` : ""}`}
@@ -392,7 +392,7 @@ export default function Replay() {
                             {reached && f.info.rule && (
                               <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                                 {f.info.incident_created && <SeverityTag severity="critical" />}
-                                <span className="font-medium text-navy">
+                                <span className="font-medium text-ink">
                                   {f.info.incident_created ? `Rule fired: ${f.info.rule}. Incident opened.` : "Joined the open incident (neighbouring block, within 24 hours)."}
                                 </span>
                               </p>

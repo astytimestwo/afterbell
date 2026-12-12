@@ -21,7 +21,7 @@ export function LiveClock({
 
   if (size === "lg") {
     return (
-      <div className="tabular font-display leading-none text-navy" role="timer" aria-label={label}>
+      <div className="tabular font-display leading-none text-ink" role="timer" aria-label={label}>
         {days > 0 && (
           <span className="mr-2 text-2xl font-medium text-muted">
             {days}
@@ -36,7 +36,7 @@ export function LiveClock({
     );
   }
   return (
-    <span className="tabular whitespace-nowrap font-display font-medium text-navy" role="timer" aria-label={label}>
+    <span className="tabular whitespace-nowrap font-display font-medium text-ink" role="timer" aria-label={label}>
       {days > 0 ? `${days} d ` : ""}
       {hh}:{mm}
       <span className="font-medium text-muted">:{ss}</span>

@@ -15,7 +15,7 @@ function DatasetList({ items }: { items: Dataset[] }) {
     <ul className="divide-y divide-line">
       {items.map((d) => (
         <li key={d.id} className="px-4 py-3">
-          <p className="text-sm font-medium text-navy">{d.name}</p>
+          <p className="text-sm font-medium text-ink">{d.name}</p>
           <p className="mt-1 text-sm leading-relaxed text-ink">{d.detail}</p>
           {(d.licence || d.url) && (
             <p className="mt-1 text-xs text-muted">
@@ -44,7 +44,7 @@ export default function About() {
       <LoadState loading={sources.loading && !data} error={data ? null : sources.error}>
         {data && (
           <div className="space-y-5">
-            <section className="rounded-lg border border-navy bg-card px-4 py-4 sm:px-5">
+            <section className="rounded-lg border border-ink bg-card px-4 py-4 sm:px-5">
               <h2 className="text-lg font-medium">Sanket is a prototype, not an official system</h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink">
                 Sanket (ସଙ୍କେତ, Odia for "signal") is a response-coordination hub for sudden health emergencies in Odisha, built for a hackathon. It takes in
@@ -105,7 +105,7 @@ export default function About() {
                 {modes ? (
                   <dl className="space-y-3 text-sm">
                     <div>
-                      <dt className="font-medium text-navy">Report reader</dt>
+                      <dt className="font-medium text-ink">Report reader</dt>
                       <dd className="text-ink">
                         {modes.extraction.label}
                         {modes.extraction.mode === "llm"
@@ -114,14 +114,14 @@ export default function About() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-navy">Likely-cause model</dt>
+                      <dt className="font-medium text-ink">Likely-cause model</dt>
                       <dd className="text-ink">
                         {modes.cause_model.available ? `${modes.cause_model.label}. ` : "No model is loaded. "}
                         Its measured results are on the <Link className="link" to="/history">History</Link> screen.
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-navy">Official alert feed</dt>
+                      <dt className="font-medium text-ink">Official alert feed</dt>
                       <dd className="text-ink">
                         {modes.official_feed.state === "live"
                           ? "Live from SACHET."
@@ -131,13 +131,13 @@ export default function About() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-navy">Voice</dt>
+                      <dt className="font-medium text-ink">Voice</dt>
                       <dd className="text-ink">
                         {modes.voice.label}. {modes.voice.note}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-navy">For other apps</dt>
+                      <dt className="font-medium text-ink">For other apps</dt>
                       <dd className="text-ink">
                         The hub API is described at{" "}
                         <a className="link" href="/api/docs">

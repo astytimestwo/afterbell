@@ -42,7 +42,7 @@ Other teams built one app for one hazard. Sanket is the switchboard between thos
 
 ## Technologies we used
 
-Python, FastAPI, SQLModel, SQLite, pydantic, httpx, defusedxml, React, TypeScript, Vite, Tailwind CSS, Leaflet with OpenStreetMap, scikit-learn (training only), pdfplumber (reading the outbreak reports), Docker, CAP 1.2 (OASIS Common Alerting Protocol), Prune, Gnani, Adaption.
+Python, FastAPI, SQLModel, SQLite, pydantic, httpx, defusedxml, React, TypeScript, Vite, Tailwind CSS, an SVG district map drawn from DataMeet boundaries, scikit-learn (training only), pdfplumber (reading the outbreak reports), Docker, CAP 1.2 (OASIS Common Alerting Protocol), Prune, Gnani, Adaption.
 
 Data: NCDC weekly outbreak reports, SACHET (National Disaster Management Authority) alert feed, OpenStreetMap, DataMeet district boundaries.
 

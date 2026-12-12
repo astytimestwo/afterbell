@@ -56,8 +56,8 @@ function ClockTrack({ clock }: { clock: ClockStage[] }) {
       {clock.map((stage, index) => {
         const reached = Boolean(stage.at);
         return (
-          <li key={stage.stage} className={`border-t-[3px] pt-2 ${reached ? (index === lastReached ? "border-accent" : "border-navy") : "border-line"}`}>
-            <p className={`text-xs font-medium leading-tight ${reached ? "text-navy" : "text-muted"}`}>{stage.label}</p>
+          <li key={stage.stage} className={`border-t-[3px] pt-2 ${reached ? (index === lastReached ? "border-accent" : "border-ink") : "border-line"}`}>
+            <p className={`text-xs font-medium leading-tight ${reached ? "text-ink" : "text-muted"}`}>{stage.label}</p>
             {reached ? (
               <p className="tabular mt-1 text-xs text-ink">
                 {formatIstTime(stage.at)}
@@ -86,12 +86,12 @@ function TaskRow({ task, actions, nowMs, closed }: { task: TaskItem; actions?: I
           disabled={actions.busy || closed}
           aria-pressed={done}
           aria-label={done ? `Reopen: ${task.title}` : `Mark done: ${task.title}`}
-          className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok bg-ok text-white" : "border-line-strong bg-card text-transparent hover:border-navy"}`}
+          className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok bg-ok text-paper" : "border-line-strong bg-card text-transparent hover:border-ink"}`}
         >
           <Check size={16} aria-hidden />
         </button>
       ) : (
-        <span className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok bg-ok text-white" : "border-line-strong text-line-strong"}`}>
+        <span className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok bg-ok text-paper" : "border-line-strong text-line-strong"}`}>
           {done && <Check size={16} aria-hidden />}
         </span>
       )}
@@ -148,7 +148,7 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
   return (
     <div className="rounded border border-dashed border-muted">
       <div className="flex flex-wrap items-center gap-2 border-b border-dashed border-muted bg-paper px-3 py-2 text-xs">
-        <span className="font-medium text-navy">Exercise draft, not sent anywhere</span>
+        <span className="font-medium text-ink">Exercise draft, not sent anywhere</span>
         <ModeChip tone={alert.status === "approved" ? "live" : "plain"}>
           {alert.status === "approved" ? `Approved by operator ${formatIstTime(alert.approved_at)}` : "Draft, awaiting operator approval"}
         </ModeChip>
@@ -163,7 +163,7 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
               aria-selected={language === code}
               onClick={() => setLanguage(code)}
               className={`rounded-md border px-3 py-1 text-sm font-medium ${
-                language === code ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"
+                language === code ? "border-ink bg-ink text-paper" : "border-line-strong bg-card text-ink hover:border-navy-500"
               }`}
             >
               {alert.texts[code].language}
@@ -278,7 +278,7 @@ export function IncidentView({
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(380px,460px)]">
         <div className="min-w-0 space-y-5">
           <Panel title="Why was this flagged?" aside={<ModeChip>{data.flag.basis}</ModeChip>}>
-            <p className="text-sm font-medium text-navy">{data.flag.label}</p>
+            <p className="text-sm font-medium text-ink">{data.flag.label}</p>
             <p className="mt-1 text-sm text-muted">Rule: {data.flag.rule_text}</p>
             <ul className="mt-3 space-y-1">
               {data.flag.matched.map((line) => (
@@ -299,7 +299,7 @@ export function IncidentView({
             title="Likely cause"
             aside={<ModeChip>{cause.source === "rule" ? "Set by a rule" : cause.source === "model" ? `Cause model: ${cause.backend}` : "No suggestion"}</ModeChip>}
           >
-            <p className="text-base font-medium text-navy">{cause.label}</p>
+            <p className="text-base font-medium text-ink">{cause.label}</p>
             {cause.detail && <p className="mt-1 text-sm text-muted">{cause.detail}</p>}
             {cause.top && cause.top.length > 0 && (
               <ul className="mt-3 space-y-2">
@@ -313,7 +313,7 @@ export function IncidentView({
                         <div className="h-1 rounded-full bg-navy-500" style={{ width: `${Math.round(item.probability * 100)}%` }} />
                       </div>
                     </div>
-                    <span className="tabular text-right font-medium text-navy">{Math.round(item.probability * 100)}%</span>
+                    <span className="tabular text-right font-medium text-ink">{Math.round(item.probability * 100)}%</span>
                   </li>
                 ))}
               </ul>
@@ -337,7 +337,7 @@ export function IncidentView({
           >
             <div className="border-b border-line px-4 py-3">
               <p className="text-sm text-ink">{data.playbook.summary}</p>
-              <p className="mt-2 text-xs font-medium text-navy">{data.playbook.clinician_note}</p>
+              <p className="mt-2 text-xs font-medium text-ink">{data.playbook.clinician_note}</p>
             </div>
             <ul className="divide-y divide-line">
               {data.tasks.map((task) => (
@@ -461,7 +461,7 @@ export function IncidentView({
               {data.signals.map((signal) => (
                 <li key={signal.id} className="px-4 py-3">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-                    <span className="font-medium text-navy">{signal.source_label}</span>
+                    <span className="font-medium text-ink">{signal.source_label}</span>
                     <span>{formatIst(signal.received_at)}</span>
                     <DataBadge simulated={signal.is_simulated} />
                     <ModeChip>{signal.extraction_mode === "llm" ? "Read by LLM" : "Read by rules"}</ModeChip>
@@ -539,7 +539,7 @@ export function IncidentView({
             <ol className="max-h-[440px] divide-y divide-line overflow-auto">
               {data.timeline.map((event, index) => (
                 <li key={`${event.at}-${index}`} className="grid grid-cols-[3.4rem_minmax(0,1fr)] gap-3 px-4 py-3">
-                  <span className="tabular text-xs font-medium text-navy">{formatIstTime(event.at)}</span>
+                  <span className="tabular text-xs font-medium text-ink">{formatIstTime(event.at)}</span>
                   <div className="min-w-0">
                     <p className="text-sm font-medium leading-snug text-ink">{event.stage === "note" ? event.note : event.label}</p>
                     <p className="text-xs leading-snug text-muted">
@@ -571,7 +571,7 @@ export function IncidentView({
             </Panel>
           )}
           {!actions && signedOutHint && !closed && (
-            <p className="text-xs text-muted">Sign in as operator (bottom of the left rail) to tick tasks, update the recall list or draft the alert</p>
+            <p className="text-xs text-muted">Sign in as operator (top of the page) to tick tasks, update the recall list or draft the alert</p>
           )}
         </div>
       </div>

@@ -115,9 +115,17 @@ def district_summary(session: SessionDep) -> dict:
         current = entry["worst_severity"]
         if current is None or incidents.SEVERITY_ORDER[incident.severity] > incidents.SEVERITY_ORDER[current]:
             entry["worst_severity"] = incident.severity
+    # Statewide units of each hazard's key item, for the one-line stock figure on the command view.
+    first_row = board["districts"][0]["hazards"] if board["districts"] else {}
+    key_stock = {}
+    for key, cell in first_row.items():
+        item = next((i for i in cell["items"] if i["role"] == "key"), None)
+        if item is not None:
+            key_stock[key] = {"item": item["item"], "label": item["label"], "units_statewide": item["units_statewide"], "is_simulated": True}
     return {
         "districts": list(by_district.values()),
         "hazards": board["hazards"],
+        "key_stock": key_stock,
         "attribution": "District boundaries: DataMeet India community, Census 2011 districts, CC BY 2.5 IN",
         "is_simulated": True,
         "history_source": "NCDC weekly outbreak reports, 2024 to 2026 (real)",
