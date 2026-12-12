@@ -42,13 +42,17 @@ export function OfficialAlertsPanel() {
                   ? "No official alert is in force for Odisha right now. The most recent ones issued:"
                   : `${inForce} official alert${inForce === 1 ? " is" : "s are"} in force for Odisha.`}
               </p>
-              <ul className="grid gap-x-6 gap-y-3 md:grid-cols-2 xl:grid-cols-3">
+              {/* One alert per row, read straight down: the headline, then its event, sender, issue time and status on one line. */}
+              <ul className="divide-y divide-line border-t border-line">
                 {data.odisha.slice(0, 6).map((alert) => (
-                  <li key={alert.identifier} className={`border-l-2 pl-3 ${alert.active ? "border-navy" : "border-navy-200"}`}>
-                    <p className="text-sm leading-snug text-ink">{alert.headline_en || alert.title}</p>
-                    <p className="mt-1 text-xs text-muted">{[alert.event, alert.severity, alert.sender].filter(Boolean).join(", ")}</p>
-                    <p className="text-xs text-muted">
-                      Issued {formatIst(alert.published_at)}. {alert.active ? "In force" : "Expired"}. <SourceLink href={alert.link}>CAP file</SourceLink>
+                  <li key={alert.identifier} className="py-3">
+                    <p className="max-w-3xl text-sm leading-snug text-ink">{alert.headline_en || alert.title}</p>
+                    <p className="mt-1 text-xs text-muted">
+                      {[alert.event, alert.severity, alert.sender].filter(Boolean).join(", ")}. Issued {formatIst(alert.published_at)}.{" "}
+                      <span className={alert.active ? "font-medium text-ink" : ""}>{alert.active ? "In force" : "Expired"}</span>.{" "}
+                      <span className="whitespace-nowrap">
+                        <SourceLink href={alert.link}>CAP file</SourceLink>
+                      </span>
                     </p>
                   </li>
                 ))}

@@ -28,7 +28,7 @@ export default function HostelPage() {
 
   return (
     <div>
-      <Link to="/report" className="mb-3 inline-flex items-center gap-2 text-[13px] text-muted no-underline hover:text-navy">
+      <Link to="/report" className="mb-3 inline-flex items-center gap-2 text-sm text-muted no-underline hover:text-navy">
         <ArrowLeft size={16} aria-hidden /> Report intake
       </Link>
       <LoadState loading={loading && !data} error={data ? null : error}>
@@ -50,7 +50,7 @@ export default function HostelPage() {
                         <div key={r.date} className="flex h-full flex-1 flex-col items-center justify-end">
                           <span className={`tabular text-sm font-medium ${r.flagged ? "text-high" : "text-navy"}`}>{r.sick}</span>
                           <div
-                            className={`mt-1 w-full max-w-[52px] rounded-t-[3px] ${r.flagged ? "bg-high" : "bg-navy-200"}`}
+                            className={`mt-1 w-full max-w-[52px] rounded-t-xs ${r.flagged ? "bg-high" : "bg-navy-200"}`}
                             style={{ height: `${Math.max(3, (r.sick / max) * 150)}px` }}
                           />
                           <span className="mt-2 text-xs text-muted">{dayFormat.format(new Date(`${r.date}T00:00:00Z`))}</span>
@@ -60,7 +60,7 @@ export default function HostelPage() {
                     </div>
                   </div>
                 )}
-                <p className="mt-3 border-t border-line pt-3 text-[13px] text-muted">Rule: {data.rule.rule_text}</p>
+                <p className="mt-3 border-t border-line pt-3 text-sm text-muted">Rule: {data.rule.rule_text}</p>
                 {data.latest?.flagged && <p className="mt-2 text-sm font-medium text-high">Latest day: {data.latest.flag_reason}.</p>}
               </Panel>
 

@@ -79,11 +79,11 @@ function VoiceNote({ enabled, operator, onText }: { enabled: boolean; operator: 
     }
   };
   return (
-    <div className="rounded border border-line bg-paper px-3 py-3">
-      <p className="text-[13px] font-medium text-ink">Or add a voice note</p>
+    <div className="rounded-md bg-raised px-3 py-3">
+      <p className="text-sm font-medium text-ink">Or add a voice note</p>
       <p className="mt-1 text-xs text-muted">Hindi or English, up to 30 seconds, read by Gnani. Odia speech is not supported.</p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
-        <select className="rounded border border-line-strong bg-card px-2 py-1 text-[13px]" value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language of the voice note">
+        <select className="rounded border border-line-strong bg-card px-2 py-1 text-sm" value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language of the voice note">
           <option value="hi">Hindi</option>
           <option value="en">English</option>
         </select>
@@ -93,7 +93,7 @@ function VoiceNote({ enabled, operator, onText }: { enabled: boolean; operator: 
           capture
           disabled={busy || !operator}
           aria-label="Record or choose a voice note"
-          className="max-w-full text-[13px] file:mr-2 file:rounded file:border file:border-line-strong file:bg-card file:px-2 file:py-1 file:text-[13px] file:font-medium file:text-navy"
+          className="max-w-full text-sm file:mr-2 file:rounded file:border file:border-line-strong file:bg-card file:px-2 file:py-1 file:text-sm file:font-medium file:text-navy"
           onChange={(e) => void upload(e.target.files?.[0])}
         />
       </div>
@@ -171,7 +171,7 @@ function FreeTextReport() {
       >
         <form onSubmit={onSubmit} className="space-y-3">
           <div>
-            <label htmlFor="report-text" className="block text-[13px] font-medium text-ink">
+            <label htmlFor="report-text" className="block text-sm font-medium text-ink">
               What is being reported
             </label>
             <textarea
@@ -188,7 +188,7 @@ function FreeTextReport() {
             <p className="mt-1 text-xs text-muted">Names and phone numbers are masked on the server before anything is stored or read</p>
           </div>
           <div>
-            <label htmlFor="report-source" className="block text-[13px] font-medium text-ink">
+            <label htmlFor="report-source" className="block text-sm font-medium text-ink">
               Who is reporting
             </label>
             <select id="report-source" className="field mt-1" value={source} onChange={(e) => setSource(e.target.value)}>
@@ -208,7 +208,7 @@ function FreeTextReport() {
             }}
           />
           {error && (
-            <p className="rounded border border-critical bg-critical-soft px-3 py-2 text-sm text-critical" role="alert">
+            <p className="rounded-md bg-critical-soft px-3 py-2 text-sm text-critical" role="alert">
               {error}
             </p>
           )}
@@ -232,7 +232,7 @@ function FreeTextReport() {
         </form>
 
         <div className="mt-5 border-t border-line pt-4">
-          <p className="flex items-center gap-2 text-[13px] font-medium text-ink">
+          <p className="flex items-center gap-2 text-sm font-medium text-ink">
             Fill in a sample report <DataBadge simulated />
           </p>
           {[...groups.entries()].map(([group, items]) => (
@@ -243,7 +243,7 @@ function FreeTextReport() {
                   <button
                     key={sample.key}
                     type="button"
-                    className="rounded border border-dashed border-muted bg-card px-2 py-1 text-xs font-medium text-navy hover:bg-navy-50"
+                    className="rounded border border-dashed border-muted bg-card px-2 py-1 text-xs font-medium text-navy hover:bg-raised"
                     onClick={() => {
                       setText(sample.text);
                       setSource(SOURCES.some(([v]) => v === sample.source) ? sample.source : "unknown");
@@ -314,9 +314,9 @@ function HostelForm() {
   return (
     <Panel title="Hostel daily count" aside={<DataBadge simulated />} className="max-w-xl">
       <form onSubmit={submit} className="space-y-4">
-        <p className="text-[13px] text-muted">One entry a day from the warden. Counts and symptoms only: no child's name is ever asked for.</p>
+        <p className="text-sm text-muted">One entry a day from the warden. Counts and symptoms only: no child's name is ever asked for.</p>
         <div>
-          <label htmlFor="hostel" className="block text-[13px] font-medium text-ink">
+          <label htmlFor="hostel" className="block text-sm font-medium text-ink">
             Hostel
           </label>
           <select id="hostel" className="field mt-1" value={key} onChange={(e) => setHostelKey(e.target.value)}>
@@ -334,20 +334,20 @@ function HostelForm() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="present" className="block text-[13px] font-medium text-ink">
+            <label htmlFor="present" className="block text-sm font-medium text-ink">
               Residents present
             </label>
             <input id="present" className="field mt-1" type="number" inputMode="numeric" min={0} max={5000} required value={present} onChange={(e) => setPresent(e.target.value)} />
           </div>
           <div>
-            <label htmlFor="sick" className="block text-[13px] font-medium text-ink">
+            <label htmlFor="sick" className="block text-sm font-medium text-ink">
               Number sick today
             </label>
             <input id="sick" className="field mt-1" type="number" inputMode="numeric" min={0} max={5000} required value={sick} onChange={(e) => setSick(e.target.value)} />
           </div>
         </div>
         <fieldset>
-          <legend className="text-[13px] font-medium text-ink">Symptoms seen</legend>
+          <legend className="text-sm font-medium text-ink">Symptoms seen</legend>
           <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
             {HOSTEL_SYMPTOMS.map(([value, label]) => (
               <label key={value} className="flex items-center gap-2 text-sm text-ink">
@@ -358,13 +358,13 @@ function HostelForm() {
           </div>
         </fieldset>
         <div>
-          <label htmlFor="note" className="block text-[13px] font-medium text-ink">
+          <label htmlFor="note" className="block text-sm font-medium text-ink">
             Note, optional
           </label>
           <input id="note" className="field mt-1" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} placeholder="For example: water tank cleaned yesterday" />
         </div>
         {error && (
-          <p className="rounded border border-critical bg-critical-soft px-3 py-2 text-sm text-critical" role="alert">
+          <p className="rounded-md bg-critical-soft px-3 py-2 text-sm text-critical" role="alert">
             {error}
           </p>
         )}
@@ -374,12 +374,12 @@ function HostelForm() {
         {!operator && <p className="text-xs text-muted">Sending needs operator sign-in. In the field each warden would have their own key.</p>}
       </form>
       {result && (
-        <div className={`mt-4 rounded border px-3 py-3 text-sm ${result.flagged ? "border-high bg-high-soft" : "border-line bg-paper"}`}>
+        <div className={`mt-4 rounded-md px-3 py-3 text-sm ${result.flagged ? "bg-high-soft" : "bg-raised"}`}>
           <p className="font-medium text-ink">
             {result.flagged ? "Flagged: the hostel crossed its threshold." : "Stored. The count is below the threshold."}
           </p>
           {result.rule?.matched.map((line) => (
-            <p key={line} className="mt-1 text-[13px] text-ink">
+            <p key={line} className="mt-1 text-sm text-ink">
               {line}
             </p>
           ))}

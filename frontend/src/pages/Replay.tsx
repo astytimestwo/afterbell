@@ -3,7 +3,7 @@
 // response computed on the server, so it plays with no network after loading.
 
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { DataBadge, ModeChip, SeverityTag, SourceLink } from "../components/Badges";
 import { IncidentView } from "../components/IncidentView";
 import { LoadState, Panel } from "../components/Panel";
@@ -81,14 +81,27 @@ const SPEEDS = [
   { label: "Fast", ms: 1100 },
 ];
 
-function Tile({ label, value, detail, tone = "plain" }: { label: string; value: string; detail: string; tone?: "plain" | "alarm" | "quiet" }) {
+/** A status tile. Its outline follows the provenance rule: dashed for the simulation, solid for what really happened. */
+function Tile({
+  label,
+  value,
+  detail,
+  tone = "plain",
+  simulated,
+}: {
+  label: string;
+  value: string;
+  detail: string;
+  tone?: "plain" | "alarm" | "quiet";
+  simulated: boolean;
+}) {
   const tones = {
-    plain: "border-line bg-card",
+    plain: "border-line-strong bg-card",
     alarm: "border-critical bg-critical-soft",
-    quiet: "border-line bg-paper",
+    quiet: "border-line-strong bg-paper",
   };
   return (
-    <div className={`rounded-md border px-4 py-3 ${tones[tone]}`}>
+    <div className={`rounded-lg border px-4 py-3 ${simulated ? "border-dashed" : ""} ${tones[tone]}`}>
       <p className="text-xs text-muted">{label}</p>
       <p className={`mt-1 font-display text-lg font-medium leading-tight ${tone === "alarm" ? "text-critical" : tone === "quiet" ? "text-muted" : "text-navy"}`}>{value}</p>
       <p className="mt-1 text-xs leading-snug text-muted">{detail}</p>
@@ -168,13 +181,14 @@ export default function Replay() {
                 <h1 className="text-2xl font-medium sm:text-[28px]">Replay: {data.title.replace(/^The /, "the ")}</h1>
                 <p className="mt-1 text-base text-muted">{data.subtitle}: what happened, beside what Sanket would have shown from the first three reports</p>
               </div>
-              <p className="rounded-md border border-navy bg-card px-4 py-3 text-sm font-medium leading-relaxed text-navy" role="note">
+              <p className="rounded-lg border border-navy bg-card px-4 py-3 text-sm font-medium leading-relaxed text-navy" role="note">
                 {data.claim}
               </p>
             </header>
 
             {/* Player: steps through both tracks in time order. */}
-            <section className="sticky top-7 z-[900] rounded-md border border-line-strong bg-card px-4 py-3" aria-label="Replay controls">
+            {/* Sticky under the ribbon from tablet width up; on a phone the wrapped player would cover a third of the screen. */}
+            <section className="rounded-lg border border-line-strong bg-card px-4 py-3 md:sticky md:top-7 md:z-[900]" aria-label="Replay controls">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                 <div className="flex items-center gap-2">
                   <button
@@ -204,14 +218,48 @@ export default function Replay() {
                     max={steps.length - 1}
                     value={position}
                     onChange={(e) => go(Number(e.target.value))}
-                    className="w-full accent-[#e8833a]"
+                    className="scrubber"
+                    style={{ "--p": `${steps.length > 1 ? (position / (steps.length - 1)) * 100 : 0}%` } as CSSProperties}
                     aria-label="Scrub through the replay"
                     aria-valuetext={`Step ${position + 1} of ${steps.length}, ${clockFormat.format(nowMs)}`}
                   />
-                  <div className="flex justify-between text-xs text-muted">
+                  {/* Every step under the track, lined up with the thumb: a filled dot is a real event, a hollow one a simulated step. */}
+                  <div className="relative h-2" aria-hidden>
+                    {steps.map((step, i) => {
+                      const reached = i <= position;
+                      const tone =
+                        i === position
+                          ? step.type === "real"
+                            ? "bg-accent"
+                            : "border-2 border-accent bg-card"
+                          : step.type === "real"
+                            ? reached
+                              ? "bg-navy"
+                              : "bg-line-strong"
+                            : `border bg-card ${reached ? "border-navy" : "border-line-strong"}`;
+                      return (
+                        <span
+                          key={`${step.type}-${i}`}
+                          className={`absolute top-0 h-2 w-2 -translate-x-1/2 rounded-full ${tone}`}
+                          style={{ left: `calc(8px + (100% - 16px) * ${steps.length > 1 ? i / (steps.length - 1) : 0})` }}
+                        />
+                      );
+                    })}
+                  </div>
+                  <div className="mt-2 flex flex-wrap justify-between gap-x-3 text-xs text-muted">
                     <span>{dayFormat.format(steps[0].at)}</span>
-                    <span>
-                      Step {position + 1} of {steps.length}
+                    <span className="flex flex-wrap items-center gap-x-3">
+                      <span className="inline-flex items-center gap-1">
+                        <span className="h-2 w-2 rounded-full bg-navy" aria-hidden />
+                        Real event
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <span className="h-2 w-2 rounded-full border border-navy" aria-hidden />
+                        Simulated step
+                      </span>
+                      <span className="tabular text-ink">
+                        Step {position + 1} of {steps.length}
+                      </span>
                     </span>
                     <span>{dayFormat.format(steps[steps.length - 1].at)}</span>
                   </div>
@@ -224,7 +272,7 @@ export default function Replay() {
                 </div>
                 <label className="flex items-center gap-2 text-xs text-muted">
                   Speed
-                  <select className="rounded border border-line-strong bg-card px-1.5 py-1 text-[13px] text-ink" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
+                  <select className="rounded-md border border-line-strong bg-card px-2 py-1 text-sm text-ink" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
                     {SPEEDS.map((s, i) => (
                       <option key={s.label} value={i}>
                         {s.label}
@@ -246,6 +294,7 @@ export default function Replay() {
                     : "No report has reached the hub"
                 }
                 tone={incident ? "plain" : "quiet"}
+                simulated
               />
               <Tile
                 label="Antidote stock in Odisha (simulated stock, real fact)"
@@ -256,6 +305,7 @@ export default function Replay() {
                     : "The readiness check runs when an incident opens"
                 }
                 tone={incident ? "alarm" : "quiet"}
+                simulated
               />
               <Tile
                 label="Recall list (synthetic people)"
@@ -266,6 +316,7 @@ export default function Replay() {
                     : "Everyone who drank from the same source, including people who feel well"
                 }
                 tone={incident && incident.recall.total > 0 ? "plain" : "quiet"}
+                simulated
               />
               <Tile
                 label="What happened: antidote (real)"
@@ -276,6 +327,7 @@ export default function Replay() {
                     : "Fomepizole was not available in the state. Sources: OTV, New Indian Express."
                 }
                 tone={antidoteReached ? "plain" : "quiet"}
+                simulated={false}
               />
             </div>
 
@@ -329,7 +381,7 @@ export default function Replay() {
                         <p className="mt-1 text-sm font-medium leading-snug text-ink">{f.title}</p>
                         {f.kind === "signal" && f.info.text && (
                           <>
-                            <p className="mt-1 border-l-2 border-line-strong pl-3 text-[13px] leading-snug text-ink">{f.info.text}</p>
+                            <p className="mt-1 border-l-2 border-line-strong pl-3 text-sm leading-snug text-ink">{f.info.text}</p>
                             {reached && f.info.read && (
                               <p className="mt-2 text-xs leading-snug text-muted">
                                 Read by rules: {f.info.read.number_ill ?? "count not stated"} ill
@@ -365,7 +417,7 @@ export default function Replay() {
               {incident ? (
                 <IncidentView data={incident} replayNowMs={Math.min(nowMs, simEndMs)} capByAlert={data.cap_by_alert} signedOutHint={false} />
               ) : (
-                <p className="rounded-md border border-line bg-card px-4 py-6 text-sm text-muted">
+                <p className="rounded-lg border border-line bg-card px-4 py-6 text-sm text-muted">
                   No incident yet. Press Play, or step forward to 06:10 on 3 December, when the first simulated report arrives.
                 </p>
               )}

@@ -1,7 +1,7 @@
-import type { Feature, FeatureCollection, Geometry } from "geojson";
-import type { Layer, PathOptions } from "leaflet";
+import type { Feature, FeatureCollection, Geometry, Position } from "geojson";
+import type { LatLngTuple, Layer, PathOptions } from "leaflet";
 import { useEffect, useMemo, useState } from "react";
-import { AttributionControl, CircleMarker, GeoJSON, MapContainer, TileLayer, Tooltip } from "react-leaflet";
+import { AttributionControl, CircleMarker, GeoJSON, MapContainer, Polygon, TileLayer, Tooltip } from "react-leaflet";
 import { useNavigate } from "react-router-dom";
 import type { DistrictSummary, IncidentSummary } from "../lib/types";
 import { bandColor, severityColor } from "./Badges";
@@ -47,6 +47,24 @@ const SHORT_HAZARD: Record<string, string> = {
 
 const SEVERITY_WORD: Record<string, string> = { critical: "Critical", high: "High", moderate: "Moderate", low: "Low" };
 
+/** A sheet of paper over everything outside Odisha, with one hole per district, so the state is the lit part of the map. */
+function outsideMask(boundaries: FeatureCollection<Geometry, DistrictProps>): LatLngTuple[][] {
+  const ring = (positions: Position[]): LatLngTuple[] => positions.map(([lon, lat]) => [lat, lon]);
+  const holes: LatLngTuple[][] = [];
+  for (const feature of boundaries.features) {
+    const geometry = feature.geometry;
+    if (geometry.type === "Polygon") holes.push(ring(geometry.coordinates[0]));
+    else if (geometry.type === "MultiPolygon") geometry.coordinates.forEach((polygon) => holes.push(ring(polygon[0])));
+  }
+  const sheet: LatLngTuple[] = [
+    [4, 64],
+    [4, 104],
+    [36, 104],
+    [36, 64],
+  ];
+  return [sheet, ...holes];
+}
+
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 }
@@ -70,12 +88,13 @@ export function DistrictMap({
   const navigate = useNavigate();
   const byName = useMemo(() => new Map(districts.map((d) => [d.district, d])), [districts]);
   const maxHistory = useMemo(() => Math.max(1, ...districts.map((d) => d.history?.outbreaks ?? 0)), [districts]);
+  const mask = useMemo(() => (boundaries ? outsideMask(boundaries) : null), [boundaries]);
 
   const styleFor = (feature?: Feature<Geometry, DistrictProps>): PathOptions => {
     const info = feature ? byName.get(feature.properties.district) : undefined;
     const selected = feature && highlight === feature.properties.district;
-    let fill = "#dfe4ee";
-    let fillOpacity = 0.35;
+    let fill = "#ffffff";
+    let fillOpacity = 0.18;
     if (mode === "incidents") {
       if (info && info.open_incidents > 0) {
         fill = severityColor(info.worst_severity);
@@ -120,14 +139,24 @@ export function DistrictMap({
   const layerKey = `${mode}:${highlight ?? ""}:${districts.map((d) => `${d.open_incidents}${d.worst_severity ?? ""}${d.readiness[mode]?.score ?? ""}${d.history?.outbreaks ?? ""}`).join(",")}`;
 
   return (
-    <div className="relative overflow-hidden rounded-md border border-line" style={{ height }}>
-      <MapContainer bounds={ODISHA_BOUNDS} scrollWheelZoom={false} className="h-full w-full" minZoom={6} maxZoom={12} attributionControl={false}>
+    <div className="relative overflow-hidden rounded-lg border border-line" style={{ height }}>
+      <MapContainer
+        bounds={ODISHA_BOUNDS}
+        boundsOptions={{ padding: [8, 8] }}
+        zoomSnap={0.25}
+        scrollWheelZoom={false}
+        className="h-full w-full"
+        minZoom={5.5}
+        maxZoom={12}
+        attributionControl={false}
+      >
         <AttributionControl prefix={false} position="bottomright" />
         <TileLayer
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='Map &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors. Districts: <a href="https://github.com/datameet/maps/tree/master/Districts" target="_blank" rel="noopener noreferrer">DataMeet</a>, CC BY 2.5 IN'
-          opacity={0.55}
+          opacity={0.7}
         />
+        {mask && <Polygon positions={mask} pathOptions={{ stroke: false, fillColor: "#fbfaf6", fillOpacity: 0.72, interactive: false }} />}
         {boundaries && <GeoJSON key={layerKey} data={boundaries} style={styleFor as never} onEachFeature={onEach as never} />}
         {incidents
           .filter((i) => i.lat !== null && i.lon !== null && i.status === "open")

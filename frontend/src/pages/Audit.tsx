@@ -35,7 +35,7 @@ function Quiet({ children }: { children: ReactNode }) {
 }
 
 function Code({ children }: { children: ReactNode }) {
-  return <code className="rounded bg-navy-50 px-1 py-px font-mono text-xs text-navy">{children}</code>;
+  return <code className="rounded bg-raised px-1 py-px font-mono text-xs text-navy">{children}</code>;
 }
 
 function CallRow({ call }: { call: AiCall }) {
@@ -87,7 +87,7 @@ function CallRow({ call }: { call: AiCall }) {
 function CallsTable({ calls }: { calls: AiCall[] }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[1000px] text-left text-[13px]">
+      <table className="w-full min-w-[1000px] text-left text-sm">
         <caption className="sr-only">AI calls, newest first</caption>
         <thead className="text-xs text-muted">
           <tr className="border-b border-line align-bottom">
@@ -123,7 +123,7 @@ function NoCalls({ llmEnabled }: { llmEnabled: boolean }) {
           </Link>{" "}
           will create one.
         </p>
-        <p className="text-[13px] text-muted">
+        <p className="text-sm text-muted">
           Submitting needs operator sign-in; the dry run uses the rule-based reader and makes no AI call. This list checks for new calls every 20
           seconds.
         </p>
@@ -135,7 +135,7 @@ function NoCalls({ llmEnabled }: { llmEnabled: boolean }) {
       <p>
         No AI calls have been made, because the report reader is in rule-based mode. It reads reports with keyword rules and makes no AI calls.
       </p>
-      <p className="text-[13px] text-muted">
+      <p className="text-sm text-muted">
         Setting <Code>PRUNE_API_KEY</Code> and <Code>LLM_MODEL</Code> on the server turns on the gateway.
       </p>
     </div>
@@ -169,7 +169,7 @@ export default function Audit() {
             {extraction && (
               <div className="space-y-2">
                 <ModeChip tone={extraction.mode === "llm" ? "live" : "plain"}>{extraction.label}</ModeChip>
-                <p className="text-[13px] text-ink">
+                <p className="text-sm text-ink">
                   {extraction.model ? (
                     <>
                       Model asked for: <span className="font-medium">{extraction.model}</span>
@@ -187,11 +187,11 @@ export default function Audit() {
                 <p className="text-xs text-muted">Stored reports</p>
                 <dl className="mt-1 grid grid-cols-2 gap-3">
                   <div>
-                    <dt className="text-[13px] text-ink">Read by rules</dt>
+                    <dt className="text-sm text-ink">Read by rules</dt>
                     <dd className="tabular font-display text-2xl font-medium text-navy">{byRules}</dd>
                   </div>
                   <div>
-                    <dt className="text-[13px] text-ink">Read by the LLM</dt>
+                    <dt className="text-sm text-ink">Read by the LLM</dt>
                     <dd className="tabular font-display text-2xl font-medium text-navy">{byLlm}</dd>
                   </div>
                 </dl>
@@ -205,7 +205,7 @@ export default function Audit() {
         </Panel>
 
         <Panel title="Personal details">
-          <p className="text-[13px] leading-relaxed text-ink">
+          <p className="text-sm leading-relaxed text-ink">
             Names and phone numbers are masked on the server before a report is stored or sent to a model. Phone numbers are found by pattern, names
             only where the wording marks them, such as a title or "name is". The gateway reports what it masked as well.
           </p>
@@ -216,9 +216,9 @@ export default function Audit() {
             {loop.data && (
               <>
                 <p className="text-sm font-medium text-ink">{loop.data.label}</p>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted">{loop.data.note}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{loop.data.note}</p>
                 {operator && loop.data.queued > 0 && (
-                  <a className="link mt-2 inline-block text-[13px]" href="/api/v1/learning-loop/export">
+                  <a className="link mt-2 inline-block text-sm" href="/api/v1/learning-loop/export">
                     Download the queued examples
                   </a>
                 )}
@@ -243,7 +243,7 @@ export default function Audit() {
         </LoadState>
       </Panel>
 
-      <p className="mt-4 max-w-3xl text-[13px] leading-relaxed text-muted">
+      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
         Prune's documentation describes the signed receipt as an Ed25519 signature that the gateway makes over a fixed set of receipt fields, among
         them the cache result, token counts, the models and a hash of the request, and says it can be checked against the gateway's published public
         key. Sanket stores the signature and key id as received and does not check them itself.{" "}

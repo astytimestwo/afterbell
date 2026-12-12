@@ -73,12 +73,12 @@ function SortButton({ label, state, action, onClick }: { label: string; state: s
 function BoardLegend({ board }: { board: ReadinessBoard }) {
   return (
     <Panel title="How to read this board">
-      <p className="text-[13px] text-ink">{board.note}</p>
+      <p className="text-sm text-ink">{board.note}</p>
       <div className="mt-3 grid gap-5 border-t border-line pt-3 sm:grid-cols-2">
         <div>
-          <h3 className="text-[13px] font-medium">Bands</h3>
+          <h3 className="text-sm font-medium">Bands</h3>
           {/* Cut-offs follow band() in backend/app/services/readiness.py. */}
-          <ul className="mt-2 space-y-2 text-[13px] text-ink">
+          <ul className="mt-2 space-y-2 text-sm text-ink">
             <li className="flex flex-wrap items-center gap-2">
               <BandTag band="Ready" /> a score of 70 or more out of 100
             </li>
@@ -95,8 +95,8 @@ function BoardLegend({ board }: { board: ReadinessBoard }) {
           </p>
         </div>
         <div>
-          <h3 className="text-[13px] font-medium">What is real and what is simulated</h3>
-          <ul className="mt-2 space-y-2 text-[13px] leading-snug text-ink">
+          <h3 className="text-sm font-medium">What is real and what is simulated</h3>
+          <ul className="mt-2 space-y-2 text-sm leading-snug text-ink">
             <li>
               <DataBadge simulated className="mr-2 align-middle" />
               Every stock figure, and every score and band built from them.
@@ -155,7 +155,7 @@ export default function Readiness() {
     const hazards = data.hazards;
     if (rows.length === 0 || hazards.length === 0) {
       return (
-        <p className="rounded-md border border-line bg-card px-4 py-5 text-sm text-ink">
+        <p className="rounded-lg border border-line bg-card px-4 py-5 text-sm text-ink">
           The server returned no districts to score. Check that the district data loaded on the server, then reload this page.
         </p>
       );
@@ -179,7 +179,7 @@ export default function Readiness() {
     return (
       <>
         {notes.length > 0 && (
-          <p className="mb-4 text-[13px] text-muted" role="status">
+          <p className="mb-4 text-sm text-muted" role="status">
             {notes.join(" ")}
           </p>
         )}
@@ -196,7 +196,7 @@ export default function Readiness() {
               }
               bodyClassName=""
             >
-              <div className="border-b border-line px-4 py-3 text-[13px]">
+              <div className="border-b border-line px-4 py-3 text-sm">
                 <p className="text-xs text-muted">Out of {rows.length} districts:</p>
                 <ul className="mt-1 space-y-0.5 text-ink">
                   {hazards.map((h) => {
@@ -211,7 +211,7 @@ export default function Readiness() {
                 </ul>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[520px] text-left text-[13px]">
+                <table className="w-full min-w-[520px] text-left text-sm">
                   <caption className="sr-only">Readiness score out of 100 and band for each district and hazard. Select a score to open its breakdown.</caption>
                   <thead>
                     <tr className="border-b border-line text-xs text-muted">
@@ -252,10 +252,10 @@ export default function Readiness() {
                     {sorted.map((r) => {
                       const isRow = r.district === row.district;
                       return (
-                        <tr key={r.district} className={`border-b border-line last:border-0 ${isRow ? "bg-navy-50" : ""}`}>
+                        <tr key={r.district} className={`border-b border-line last:border-0 ${isRow ? "bg-raised" : ""}`}>
                           <th
                             scope="row"
-                            className={`sticky left-0 z-[1] py-1 pl-4 pr-2 text-left ${isRow ? "bg-navy-50 font-medium text-navy" : "bg-card font-medium text-ink"}`}
+                            className={`sticky left-0 z-[1] py-1 pl-4 pr-2 text-left ${isRow ? "bg-raised font-medium text-navy" : "bg-card font-medium text-ink"}`}
                           >
                             {r.district}
                           </th>
@@ -276,7 +276,7 @@ export default function Readiness() {
                                   onClick={() => select(r.district, h.key, true)}
                                   aria-current={selected ? "true" : undefined}
                                   aria-label={`${r.district}, ${h.label.toLowerCase()}: ${c.score} of 100, ${c.band.toLowerCase()}`}
-                                  className={`rounded border-2 p-0.5 ${selected ? "border-navy" : "border-transparent hover:border-line-strong"}`}
+                                  className={`rounded-md border-2 px-1 py-0.5 ${selected ? "border-navy" : "border-transparent hover:border-line-strong"}`}
                                 >
                                   <BandTag band={c.band} score={c.score} />
                                 </button>
@@ -298,7 +298,7 @@ export default function Readiness() {
                 <DistrictMap
                   districts={mapDistricts}
                   mode={mapMode}
-                  height={250}
+                  height={300}
                   highlight={row.district}
                   onSelectDistrict={(district) => select(district, hazard.key, false)}
                 />

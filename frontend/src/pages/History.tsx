@@ -138,7 +138,7 @@ function MetricsCard({ data }: { data: MetricsData }) {
           <p className="text-xs text-muted">{m.majority_class.label}</p>
         </div>
       </div>
-      <dl className="grid gap-x-8 gap-y-2 border-t border-line pt-3 text-[13px] sm:grid-cols-2">
+      <dl className="grid gap-x-8 gap-y-2 border-t border-line pt-3 text-sm sm:grid-cols-2">
         <div>
           <dt className="text-xs text-muted">Model</dt>
           <dd className="text-ink">{m.model}</dd>
@@ -159,7 +159,7 @@ function MetricsCard({ data }: { data: MetricsData }) {
       <details className="border-t border-line pt-3">
         <summary className="cursor-pointer text-sm font-medium text-navy">Results for each cause group and the confusion matrix</summary>
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-[13px]">
+          <table className="w-full min-w-[520px] text-left text-sm">
             <thead className="text-xs text-muted">
               <tr className="border-b border-line">
                 <th className="py-2 pr-3 font-medium">Cause group</th>
@@ -220,7 +220,7 @@ function MetricsCard({ data }: { data: MetricsData }) {
         </div>
       </details>
 
-      <div className="grid gap-3 border-t border-line pt-3 text-[13px] sm:grid-cols-2">
+      <div className="grid gap-3 border-t border-line pt-3 text-sm sm:grid-cols-2">
         <div>
           <p className="font-medium text-navy">Adaption model</p>
           {data.adaption && data.adaption.accuracy !== undefined ? (
@@ -259,7 +259,7 @@ export default function History() {
       <div className="min-w-0 space-y-5">
         <LoadState loading={history.loading && !data} error={data ? null : history.error}>
           {data && data.total_rows_all_years === 0 && (
-            <p className="rounded-md border border-line bg-card px-4 py-5 text-sm text-muted">
+            <p className="rounded-lg border border-line bg-card px-4 py-5 text-sm text-muted">
               No outbreak history is loaded on this server yet. It is read from the national weekly reports by <code>backend/scripts/ingest_ncdc.py</code>.
             </p>
           )}
@@ -271,12 +271,12 @@ export default function History() {
                     key={y ?? "all"}
                     onClick={() => setYear(y)}
                     aria-pressed={year === y}
-                    className={`rounded border px-3 py-1 text-[13px] font-medium ${year === y ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"}`}
+                    className={`rounded-md border px-3 py-1 text-sm font-medium ${year === y ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"}`}
                   >
                     {y ?? `All years (${data.years[0]} to ${data.years[data.years.length - 1]})`}
                   </button>
                 ))}
-                <span className="ml-2 text-[13px] text-muted">
+                <span className="ml-2 text-sm text-muted">
                   {data.rows_matching} outbreak{data.rows_matching === 1 ? "" : "s"} reported
                 </span>
               </div>
@@ -292,12 +292,12 @@ export default function History() {
                 <Panel title="By cause group" aside={<DataBadge simulated={false} />}>
                   <ul className="space-y-3">
                     {data.by_group.map((g) => (
-                      <li key={g.group} className="text-[13px]">
+                      <li key={g.group} className="text-sm">
                         <div className="flex justify-between gap-3">
                           <span className="text-ink">{g.label}</span>
                           <span className="tabular font-medium text-navy">{g.outbreaks}</span>
                         </div>
-                        <div className="mt-1 h-1 rounded-full bg-navy-50" aria-hidden>
+                        <div className="mt-1 h-1 rounded-full bg-raised" aria-hidden>
                           <div className="h-1 rounded-full bg-navy-500" style={{ width: `${(g.outbreaks / maxGroup) * 100}%` }} />
                         </div>
                       </li>
@@ -330,7 +330,7 @@ export default function History() {
             bodyClassName=""
           >
             <div className="max-h-[560px] overflow-auto">
-              <table className="w-full min-w-[760px] text-left text-[13px]">
+              <table className="w-full min-w-[760px] text-left text-sm">
                 <thead className="sticky top-0 bg-card text-xs text-muted">
                   <tr className="border-b border-line">
                     <th className="px-4 py-2 font-medium">Began</th>
@@ -369,7 +369,7 @@ export default function History() {
                       </tr>
                       {open === row.outbreak_id && (
                         <tr className="border-b border-line bg-paper">
-                          <td colSpan={7} className="px-4 py-3 text-[13px] leading-relaxed text-ink">
+                          <td colSpan={7} className="px-4 py-3 text-sm leading-relaxed text-ink">
                             <span className="text-xs text-muted">{row.outbreak_id}. As written in the report: </span>
                             {row.narrative || "No narrative in the report."}
                           </td>

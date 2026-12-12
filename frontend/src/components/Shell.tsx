@@ -20,13 +20,11 @@ const NAV = [
 function Wordmark() {
   return (
     <NavLink to="/" className="flex items-center gap-3 no-underline" aria-label="Sanket, home">
-      {/* The mark: a signal going out from one point. The same glyph as the favicon. */}
-      <span className="grid h-9 w-9 place-items-center rounded-md bg-accent text-navy">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-          <circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none" />
-          <path d="M6.9 6.9a7.2 7.2 0 0 0 0 10.2M17.1 6.9a7.2 7.2 0 0 1 0 10.2" />
-        </svg>
-      </span>
+      {/* The mark: a signal going out from one point, drawn straight on the rail exactly as in the favicon. */}
+      <svg viewBox="0 0 32 32" width="32" height="32" className="shrink-0" aria-hidden>
+        <circle cx="16" cy="16" r="3.2" fill="#e8833a" />
+        <path d="M9.2 9.2a9.6 9.6 0 0 0 0 13.6M22.8 9.2a9.6 9.6 0 0 1 0 13.6" fill="none" stroke="#fbfaf6" strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
       <span className="leading-tight">
         <span className="block font-display text-lg font-medium text-white">Sanket</span>
         <span className="block text-xs text-navy-200" lang="or">
@@ -118,7 +116,7 @@ function OperatorBox() {
         id="passcode"
         type="password"
         autoComplete="current-password"
-        className="w-full rounded border border-navy-500 bg-navy-800 px-2 py-2 text-sm text-white"
+        className="w-full rounded-md border border-navy-500 bg-navy-800 px-2 py-2 text-sm text-white"
         value={passcode}
         onChange={(e) => setPasscode(e.target.value)}
         autoFocus
@@ -155,7 +153,7 @@ export function Shell({ children }: { children: ReactNode }) {
               end={end}
               onClick={onNavigate}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded px-3 py-2 text-sm no-underline transition-colors ${
+                `flex items-center gap-3 rounded-md px-3 py-2 text-sm no-underline transition-colors ${
                   isActive ? "bg-navy-700 font-medium text-white" : "text-navy-100 hover:bg-navy-800 hover:text-white"
                 }`
               }
@@ -175,17 +173,18 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Shown on every page: this is a prototype and must never pass for an official system. */}
-      <div className="sticky top-0 z-[1100] bg-accent px-3 py-1 text-center text-[13px] font-medium leading-5 text-navy" role="note">
-        Prototype, not an official alert system. Reports, stock and incidents here are simulated.
+      {/* Shown on every page: this is a prototype and must never pass for an official system.
+          A pale band in the accent's own tint: unmissable, but quieter than the incident it sits above. */}
+      <div className="sticky top-0 z-[1100] bg-accent-soft px-4 py-1 text-center text-sm leading-5 text-navy" role="note">
+        <span className="font-medium">Prototype, not an official alert system.</span> Reports, stock and incidents here are simulated.
       </div>
 
       <div className="flex flex-1 flex-col lg:flex-row">
         {/* Phone and tablet: a top bar with a menu. */}
-        <header className="flex items-center justify-between bg-navy px-4 py-3 lg:hidden">
+        <header className="on-navy flex items-center justify-between bg-navy px-4 py-3 lg:hidden">
           <Wordmark />
           <button
-            className="rounded border border-navy-500 p-2 text-white"
+            className="rounded-md border border-navy-500 p-2 text-white"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -195,7 +194,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </button>
         </header>
         {menuOpen && (
-          <div id="mobile-menu" className="space-y-4 bg-navy px-3 pb-4 lg:hidden">
+          <div id="mobile-menu" className="on-navy space-y-4 bg-navy px-3 pb-4 lg:hidden">
             {navLinks(() => setMenuOpen(false))}
             <div className="border-t border-navy-700 px-3 pt-3">
               <OperatorBox />
@@ -204,12 +203,12 @@ export function Shell({ children }: { children: ReactNode }) {
         )}
 
         {/* Desktop: a fixed rail. */}
-        <aside className="sticky top-7 hidden h-[calc(100vh-28px)] w-60 shrink-0 flex-col bg-navy px-3 py-4 lg:flex">
+        <aside className="on-navy sticky top-7 hidden h-[calc(100vh-28px)] w-60 shrink-0 flex-col bg-navy px-3 py-4 lg:flex">
           <div className="px-3">
             <Wordmark />
-            <p className="mt-3 text-xs leading-snug text-navy-200">Response hub for sudden health emergencies in Odisha</p>
+            <p className="mt-3 text-xs leading-4 text-navy-200">Response hub for sudden health emergencies in Odisha</p>
           </div>
-          <div className="mt-5 flex-1 overflow-y-auto">{navLinks()}</div>
+          <div className="mt-6 flex-1 overflow-y-auto">{navLinks()}</div>
           <div className="space-y-4 border-t border-navy-700 px-3 pt-4">
             <ModeLegend meta={meta.data} />
             <OperatorBox />
