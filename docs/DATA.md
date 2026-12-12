@@ -91,17 +91,19 @@ Of the ten groups, only toxic exposure (methanol, liquor, pesticide and other po
 ## Baseline model
 
 - `backend/scripts/train_baseline.py` trains with scikit-learn, which is a development dependency only (`backend/requirements-dev.txt`): TF-IDF over one- and two-word terms with sublinear counts, then logistic regression.
-- Selection, from `baseline_metrics.json`: eight settings (class weight none or balanced, C of 0.5, 1, 2 or 4) are trained on the earlier training weeks (4,665 rows) and scored on a validation slice, the last fifth of the training weeks (778 rows). The highest macro-F1 wins: balanced weights, C = 0.5 (validation macro-F1 0.5549). The model is then refitted on all 5,443 training rows. The test weeks play no part in the choice.
+- Selection, from `baseline_metrics.json`: eight settings (class weight none or balanced, C of 0.5, 1, 2 or 4) are trained on the earlier training weeks (4,665 rows) and scored on a validation slice, the last fifth of the training weeks (778 rows). The highest macro-F1 wins: balanced weights, C = 1.0 (validation macro-F1 0.5554). The model is then refitted on all 5,443 training rows. The test weeks play no part in the choice.
 - `backend/app/data/ncdc/baseline_model.json` holds the exported numbers: 2,564 terms, their idf values, and weights for 9 classes. `backend/app/ml/baseline.py` applies them in plain Python, so the app needs no machine-learning library.
 - When the app loads the model, `load` in `baseline.py` scores it on `test.jsonl` again, and the app shows those numbers. They match the training run:
 
 | Measure on the held-out weeks (n_test = 1,378) | Value |
 |---|---|
-| Accuracy | 0.7264 |
-| Macro-F1 | 0.5705 |
+| Accuracy | 0.7308 |
+| Macro-F1 | 0.5698 |
 | Accuracy of always answering the largest class (rash illness) | 0.291 |
 
-The model is weak on rare groups: scrub typhus or leptospirosis F1 0.038 (23 test rows), typhoid 0.311 (43), other or unknown fever 0.345 (63). Re-running the training script on 12 December 2026 reproduced `baseline_model.json` and `baseline_metrics.json` byte for byte.
+The model is weak on rare groups: scrub typhus or leptospirosis F1 0.04 (23 test rows), typhoid 0.25 (43), other or unknown fever 0.36 (63). Re-running the two scripts reproduces the committed files byte for byte.
+
+One leak was found and fixed on 12 December 2026 by listing the strongest terms for each cause group in the trained model: the symptom list had "pox" as a word for rash, which let a disease name into the features. It was removed and the model retrained; the numbers above are from after the fix. The strongest terms are now all symptoms, settings, exposures, ages or months.
 
 Methanol and snakebite are set by rules, not by the model (`check_methanol` and `check_snakebite` in `backend/app/services/detection.py`); the model has no toxic-exposure class. `backend/app/ml/registry.py` always loads this baseline. `CAUSE_MODEL_BACKEND=adaption` is accepted by the settings, but no Adaption model or `adaption_metrics.json` is in the repo.
 
@@ -150,6 +152,16 @@ Fetching rules: https only, host `sachet.ndma.gov.in` only, port 443, no credent
 ## The Simulia timeline (real)
 
 `real_track` in `backend/app/data/scenario_simulia.json` holds ten events from 2 to 11 December 2026. Every event has at least one source link. Where outlets disagree, on death counts and on where the antidote was flown from, the text names the outlet. One event has a known time (`time_known: true`): seven deaths reported by about 10:30 on 3 December. The other nine have a date, sometimes a part of the day, but no time; their `sort_ist` value only sets the order. The replay (`backend/app/services/replay.py`) shows them beside the simulated track, and the scenario's `claim` says what it does not claim: that the antidote would have arrived sooner or that lives would have been saved.
+
+Every source was re-opened on 12 December 2026 and three statements from the first notes were changed:
+
+| First note | What the sources say | What the app says now |
+|---|---|---|
+| "At least 13 dead" on 4 December | No source has that figure. The New Indian Express reported 32 that day, with 26 confirmed by the district administration. | The 4 December event gives 32, by outlet, with the confirmed 26. |
+| The antidote was flown in from New Delhi | OTV says New Delhi, late on Friday night. The New Indian Express says Mumbai, at about 1 am on Saturday. Both say it was not available in Odisha. | "Brought in from outside the state on the night of 4 to 5 December", with both outlets named and linked. |
+| Symptoms began 12 to 24 hours after drinking | News reports describe people falling ill soon after drinking on the night of 2 December. The 12 to 24 hour line is from a secondary explainer about methanol in general. | The line is kept only as the general reason for recalling people who feel well, and is marked as coming from a secondary explainer. |
+
+The facts shown on the About screen, with their links, are in `backend/app/data/sources.json`.
 
 ## Simulated data
 

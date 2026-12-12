@@ -23,7 +23,7 @@ Implemented in `backend/app/core/security.py`, with settings read by `get_settin
 | Tick tasks, add notes, close incidents, edit recall lists, draft and approve alerts, transcribe a voice note | The operator cookie and request header |
 
 - The operator passcode comes from `SANKET_OPERATOR_PASSCODE`. `POST /api/v1/auth/login` compares it with `hmac.compare_digest` (`passcode_matches`).
-- A correct passcode gets the cookie `sanket_op` (`issue_session`): a token signed with itsdangerous (`URLSafeTimedSerializer`, salt `sanket-operator-v1`), HttpOnly, SameSite=Strict, Secure in production, path `/`, valid for 12 hours. `read_session` checks the signature and age on every request.
+- A correct passcode gets the cookie `sanket_op` (`issue_session`): a token signed with itsdangerous (`URLSafeTimedSerializer`, salt `sanket-operator-v1`), HttpOnly, SameSite=Strict, Secure in production, path `/`, valid for 12 hours. `read_session` checks the signature and age on every request, and refuses a session that has been signed out.
 - In production with no passcode set, sign-in answers 503 and no one can act as operator.
 - In development (`SANKET_ENV` not `production`), a missing passcode or partner key is replaced by a throwaway one, written to the server log (`lifespan` in `backend/app/main.py`). The Dockerfile sets `SANKET_ENV=production`.
 
@@ -33,7 +33,7 @@ Implemented in `backend/app/core/security.py`, with settings read by `get_settin
 - A page on another site cannot add a custom header without a CORS preflight, and the allowlist refuses other origins. The cookie is also SameSite=Strict, so browsers leave it off cross-site requests.
 - Requests authorised by `X-API-Key` need no such header, because browsers never attach that key on their own.
 - The frontend sends the header on every write (`frontend/src/lib/api.ts`, `frontend/src/pages/Report.tsx`).
-- `POST /api/v1/auth/logout` needs neither cookie nor header and has no rate limit. It only clears the cookie.
+- `POST /api/v1/auth/logout` needs no request header. It clears the cookie and ends the session on the server (`clear_session`), so a copied cookie stops working. The list of ended sessions is held in memory.
 
 ## Partner API keys
 
@@ -53,6 +53,7 @@ Implemented in `backend/app/core/security.py`, with settings read by `get_settin
 | `preview` | 30 per minute | `POST /api/v1/signals/preview`, the public dry run |
 | `transcribe` | 10 per minute | `POST /api/v1/voice/transcribe` |
 | `briefing-audio` | 6 per minute | `GET /api/v1/briefing/audio`, public |
+| `all` | 600 per minute | Every path under `/api/`, reads included (`guard` in `backend/app/main.py`) |
 
 The client address comes from `client_ip`. With `SANKET_TRUSTED_PROXY_HOPS` set to n above 0, it is the n-th entry from the right of `X-Forwarded-For`; entries further left can be forged by the caller. Otherwise it is the socket address. `render.yaml` sets 1, for the host's one proxy.
 
@@ -64,14 +65,14 @@ Every request body is a pydantic model in `backend/app/models/schemas.py`. `Stri
 |---|---|
 | `SignalIn` | Text 3 to 4,000 characters; source, channel and hazard hint from fixed lists; latitude -90 to 90, longitude -180 to 180; count 0 to 100,000; district and block up to 60 characters |
 | `LoginIn` | Passcode 1 to 200 characters |
-| `EventNoteIn`, `CloseIncidentIn` | Notes up to 500 characters; confirmed cause 2 to 60 |
+| `EventNoteIn`, `CloseIncidentIn` | Notes up to 500 characters; confirmed cause from a fixed list of eleven keys, never free text |
 | `RecallAddIn`, `RecallUpdateIn` | Count 1 to 25; village up to 80 characters; status and feeling from fixed lists |
 | `HostelReportIn` | Present and sick 0 to 5,000; up to 20 symptoms, each cut to 40 characters; note up to 500 |
 | `AlertDraftIn` | Template id up to 40 characters |
 
 - Query and path parameters carry ranges too, for example `limit` 1 to 200 on `GET /api/v1/incidents` and alert ids of 1 to 40 characters.
 - LLM output must validate as `ExtractedFields` before use, and unknown symptom keys are dropped.
-- The `guard` middleware in `backend/app/main.py` answers 413 when `Content-Length` is not a number or exceeds 64 KiB (`MAX_JSON_BYTES`), or 3 MiB on `/api/v1/voice` paths (`MAX_UPLOAD_BYTES`). The voice endpoint also rejects a clip over 3 MiB and accepts only listed audio types.
+- The `guard` middleware in `backend/app/main.py` answers 413 when `Content-Length` is not a number or exceeds 64 KiB (`MAX_JSON_BYTES`), or 3 MiB on `/api/v1/voice` paths (`MAX_UPLOAD_BYTES`). The voice endpoint also rejects a clip over 3 MiB and accepts only listed audio types. A request that sends a body with chunked transfer encoding and no `Content-Length` is refused with 411, so the cap cannot be skipped.
 - `validation_error` in `main.py` answers 422 with at most ten problems, each a field path and pydantic's message. The value sent is never echoed; for an unknown field, the response names the field.
 - The single-page-app route serves a file only when its resolved path lies inside `frontend/dist` (`_mount_frontend`).
 
@@ -120,9 +121,9 @@ No request handler fetches a URL taken from user input. The only URLs requested 
 | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains`, in production only |
 | `Cache-Control` | `no-store` on `/api/` responses that set none |
 
-App policy (`CSP_APP`): `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; font-src 'self' data:; connect-src 'self'; media-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`. The only outside host is OpenStreetMap's tile server, for the map.
+App policy (`CSP_APP`): `default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; font-src 'self' data:; connect-src 'self'; media-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`. The only outside host is OpenStreetMap's tile server, for the map. Stylesheets must come from this origin; inline style attributes stay allowed because the map and the charts position things with them.
 
-Docs policy (`CSP_DOCS`), for paths starting with `/api/docs` only: it adds `'unsafe-inline'` and `https://cdn.jsdelivr.net` for scripts and styles, and `https://fastapi.tiangolo.com` for images. The page FastAPI generates there loads Swagger UI from that CDN and its icon from that site, and starts with an inline script. Every other page keeps the app policy.
+Docs policy (`CSP_DOCS`), for paths starting with `/api/docs` only: the same as the app policy for scripts (`script-src 'self'`), with `style-src 'self' 'unsafe-inline'` because the docs viewer writes its own style elements. The viewer (swagger-ui-dist 5.36.0, Apache-2.0) is vendored under `backend/app/static/swagger` and served from this origin with a small start-up script of its own, so the page loads no third-party code and no inline script.
 
 ## CORS
 
@@ -132,7 +133,7 @@ Docs policy (`CSP_DOCS`), for paths starting with `/api/docs` only: it adds `'un
 
 - `.gitignore` excludes `.env` and `.env.*` except `.env.example`, which lists every variable with an empty value. A search of tracked files and git history found only placeholders and the fixed test values in `backend/tests/conftest.py`.
 - `render.yaml` generates `SANKET_SECRET_KEY` on Render and leaves the passcode and API keys to be typed into the dashboard (`sync: false`).
-- The container installs only `backend/requirements.txt`, whose eight direct packages are pinned with `==`.
+- `backend/requirements.txt` pins the eight direct packages with `==`. `backend/requirements.lock`, made from it with `uv pip compile --universal`, pins every package, direct and indirect, and the container installs from that file.
 - `frontend/package-lock.json` is committed, and the `Dockerfile` installs with `npm ci`, which uses the locked versions.
 - The runtime image runs as the unprivileged user `sanket` (uid 10001), which owns only `backend/var`.
 
@@ -142,13 +143,13 @@ Docs policy (`CSP_DOCS`), for paths starting with `/api/docs` only: it adds `'un
 
 | Caught | Missed, checked by calling `redact` |
 |---|---|
-| Ten-digit mobile numbers starting 6 to 9, with an optional +91 or 0, whole or split 5 and 5 | Numbers grouped 3, 3 and 4, such as "987-654-3210" |
-| Landlines: 0, a 2 to 4 digit code, a space or hyphen, then 6 to 8 digits | Numbers written in Devanagari or Odia digits |
-| Twelve-digit numbers, with or without a space or hyphen between groups of four; email addresses | Names with no cue: "Ramesh Kumar has fever" |
-| One to three capitalised words after Mr, Mrs, Ms, Shri, Sri, Smt, Kumari, Dr or Late | Lower-case names: "his name is ramesh" |
-| The same after "name is", "patient name", s/o, d/o, w/o, c/o, "son of", "daughter of", "wife of", "husband of", or a word such as "patient" or "girl" followed by "named" | Names in Devanagari or Odia script |
+| Ten-digit mobile numbers starting 6 to 9, with an optional +91 or 0, written whole or in groups ("98765 43210", "987-654-3210") | Names with no cue: "Ramesh Kumar has fever" |
+| The same numbers written in Devanagari or Odia digits | Lower-case names: "his name is ramesh" |
+| Landlines: 0, a 2 to 4 digit code, a space or hyphen, then 6 to 8 digits | Names in Devanagari or Odia script |
+| Twelve-digit numbers, with or without a space or hyphen between groups of four; email addresses | Phone numbers broken by more than four spaces or hyphens |
+| One to three capitalised words after Mr, Mrs, Ms, Shri, Sri, Smt, Kumari, Dr or Late, or after "name is", "patient name", s/o, d/o, w/o, c/o, "son of", "daughter of", "wife of", "husband of", or a word such as "patient" or "girl" followed by "named" | |
 
-- Not masked: the confirmed cause typed when closing an incident (up to 60 characters) and a block name the gazetteer does not recognise (up to 60). Both are stored as sent.
+- The confirmed cause at closing is one of a fixed list of keys, so it cannot carry free text. A block name the gazetteer does not recognise is masked like other free text before it is stored (`_locate` in `backend/app/services/pipeline.py`).
 - Voice notes go to Gnani as audio, so a name spoken in a clip reaches Gnani before any masking.
 - Recall lists hold synthetic people only. The API takes a count and a village, never a person, and `add_recall_people` in `backend/app/services/incidents.py` writes names like "Test Person 07" and numbers like "00000-00007".
 - The hostel report (`HostelReportIn`) holds a date, counts present and sick, symptoms and an optional note. It has no name field.
@@ -169,30 +170,44 @@ Docs policy (`CSP_DOCS`), for paths starting with `/api/docs` only: it adds `'un
 
 ## Known gaps
 
-- The rate limiter lives in one process's memory and resets on restart. It counts per client address, so a caller with many addresses gets many times the limit. Reads other than the spoken briefing have no limit.
+- The rate limiter lives in one process's memory and resets on restart. It counts per client address, so a caller with many addresses gets many times the limit.
 - One shared operator passcode and no user accounts. Every operator action is logged as "Operator".
-- The session cookie is a signed token with no server-side record. Signing out deletes it in the browser but does not revoke it: a copied cookie works until its 12 hours end or the signing key changes.
+- The list of signed-out sessions is in memory. If `SANKET_SECRET_KEY` is set and the app restarts, a cookie that was signed out before the restart works again until its 12 hours end.
 - The signing key is random per start unless `SANKET_SECRET_KEY` is set, so without it every restart ends all sign-ins.
-- The body size cap reads `Content-Length`. A chunked request has none and is not capped, and FastAPI reads the body before the sign-in and rate-limit checks run. In a local check, 70 KB sent this way to `/api/v1/signals/preview` got 422, not 413.
-- `/api/docs` loads Swagger UI (`swagger-ui-dist@5`) from cdn.jsdelivr.net without integrity hashes, under a policy that allows inline script. A changed file on the CDN would run on the app's origin on that page.
-- The app policy allows inline styles (`style-src 'unsafe-inline'`).
-- `GET /api/v1/briefing/audio` needs no sign-in. With a Gnani key set, a briefing that is not cached costs one text-to-speech call. The text gives each open incident's age, to the minute for its first 48 hours, so visitors can cause about one call per language per minute. Each clip is kept in `backend/var/audio/` with no clean-up.
+- The app policy still allows inline style attributes (`style-src-attr 'unsafe-inline'`), and the docs page allows inline style elements.
+- `GET /api/v1/briefing/audio` needs no sign-in. With a Gnani key set, a briefing that is not cached costs one text-to-speech call. The briefing text changes only when the data behind it changes (an incident opens, a task is done, a deadline passes), the endpoint is limited to 6 calls a minute per address, and the cache keeps the newest 40 clips.
 - SQLite on an ephemeral disk. On a free host the disk is wiped on restart, so reports, incidents and audit rows are lost; seeding restores only the reference data and the demo hostel. The file is neither encrypted nor backed up.
-- Masking is pattern-based and misses the cases listed under personal data.
+- Name masking is pattern-based and misses the cases listed under personal data. Voice notes reach Gnani as audio before any masking.
 - `SANKET_TRUSTED_PROXY_HOPS` must match the real number of proxies. Set too high, or with the app reachable around the proxy, a caller can choose its own address. Left at 0 behind a proxy, all callers share one bucket.
 - An `AiAudit` row is committed with its request, so a request that fails after the call loses its row.
-- Packages below the eight pinned ones (Starlette, pydantic, SQLAlchemy and others) are not pinned, and the Docker base images are named by tag (`node:22-slim`, `python:3.11-slim`), not by digest. A rebuild can pull newer versions.
+- The Docker base images are named by tag (`node:22-slim`, `python:3.11-slim`), not by digest. A rebuild can pull a newer base image.
+
+### Closed after review on 12 December 2026
+
+A review of this document found gaps that have since been fixed, each with a test in `backend/tests/test_security.py` or `test_extraction.py`:
+
+| Gap | Fix |
+|---|---|
+| Signing out did not revoke the session | `clear_session` records the session id; `read_session` refuses it (`test_sign_out_ends_the_session_on_the_server`) |
+| A chunked request skipped the body size cap | Refused with 411 (`test_body_without_a_declared_length_is_refused`) |
+| Reads had no rate limit | A ceiling of 600 calls a minute per address on every API path (`test_every_api_call_counts_towards_a_ceiling`) |
+| The API docs loaded script from a CDN with inline script allowed | The viewer is served from this origin, with no inline script (`test_api_docs_load_no_third_party_code`) |
+| Inline style elements were allowed | `style-src 'self'` |
+| Grouped phone numbers and Devanagari or Odia digits were not masked | Masked (`test_redaction_catches_grouped_and_indic_digit_numbers`) |
+| The confirmed cause and unknown block names were stored unmasked | A fixed list, and masking (`test_closing_takes_only_a_known_cause`, `test_unknown_block_names_are_masked_like_other_free_text`) |
+| The spoken briefing changed every minute, so each visit could cost a call | The text is stable and the audio cache is bounded |
+| Indirect packages were not pinned | `backend/requirements.lock` |
 
 ## Tests
 
-`backend/tests/test_security.py` covers public reads, writes needing an operator or key, the cookie flags and request header, the login limit, validation errors that do not echo input, the 413 cap, the security headers and the plain 404. Other tests that cover the measures above:
+`backend/tests/test_security.py` covers public reads, writes needing an operator or key, the cookie flags and request header, sign-out ending the session, the login limit, the ceiling on all API calls, validation errors that do not echo input, the 413 cap and the 411 refusal, paths that try to leave the build folder, the API docs page, the fixed list of causes, the security headers and the plain 404. Other tests that cover the measures above:
 
 - `backend/tests/test_alerts_api.py`: `test_drafting_needs_operator_sign_in`.
 - `backend/tests/test_voice.py`: `test_voice_note_needs_operator_and_masks_phone_numbers`.
-- `backend/tests/test_extraction.py`: `test_redaction_masks_phones_and_cued_names`.
-- `backend/tests/test_pipeline.py`: `test_recall_list_is_synthetic`, `test_preview_stores_nothing`.
+- `backend/tests/test_extraction.py`: `test_redaction_masks_phones_and_cued_names`, `test_redaction_catches_grouped_and_indic_digit_numbers`, `test_unknown_block_names_are_masked_like_other_free_text`.
+- `backend/tests/test_pipeline.py`: `test_recall_list_is_synthetic`, `test_preview_stores_nothing`, `test_partner_example_page_is_served`.
 - `backend/tests/test_llm_gateway.py`: `test_extraction_goes_through_the_gateway_and_is_audited`, `test_public_dry_run_never_calls_the_gateway`.
 - `backend/tests/test_cap.py`: `test_generated_alert_is_a_valid_exercise` and the XML tests above.
 - `backend/tests/test_sachet.py`: `test_url_allowlist`, `test_links_to_other_hosts_are_never_fetched`, `test_active_alerts_are_rechecked_with_if_none_match` and the XML tests above.
 
-`make test` runs them. On 12 December 2026 all 121 passed with xmlschema (`backend/requirements-dev.txt`) and pdfplumber (`backend/requirements-scripts.txt`) installed. With only the runtime packages and pytest, 107 pass and 2 are skipped.
+`make test` runs them, and CI runs them on every push (`.github/workflows/ci.yml`), along with the lint, the frontend build and a container that is built and started. `pip-audit` on `backend/requirements.txt` and `npm audit` on the frontend reported no known vulnerabilities on 12 December 2026.
