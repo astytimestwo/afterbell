@@ -3334,7 +3334,7 @@
 {"id": "KL/IDK/2025/08/313", "text": "symptoms: fever, swelling; setting: village; exposure: none known; ages: 6-14; month: February", "label": "rash_illness", "year": 2025, "week": 8}
 {"id": "KL/IDK/2025/08/314", "text": "symptoms: fever, swelling; setting: village; exposure: none known; ages: 10-15; month: February", "label": "rash_illness", "year": 2025, "week": 8}
 {"id": "KL/KNR/2025/08/315", "text": "symptoms: fever, jaundice, vomiting, weakness; setting: feast; exposure: none known; ages: 5-35; month: February", "label": "viral_hepatitis", "year": 2025, "week": 8}
-{"id": "KL/KNR/2025/08/316", "text": "symptoms: body ache, fever, swelling; setting: unknown; exposure: none known; ages: not stated; month: February", "label": "rash_illness", "year": 2025, "week": 8}
+{"id": "KL/KNR/2025/08/316", "text": "symptoms: body ache, fever, rash, swelling; setting: unknown; exposure: none known; ages: not stated; month: February", "label": "rash_illness", "year": 2025, "week": 8}
 {"id": "KL/KTM/2025/08/317", "text": "symptoms: fever, swelling; setting: school; exposure: none known; ages: 4-5; month: February", "label": "rash_illness", "year": 2025, "week": 8}
 {"id": "KL/MLP/2025/08/318", "text": "symptoms: loose motion, vomiting; setting: unknown; exposure: none known; ages: 5-15; month: February", "label": "diarrhoeal_waterborne", "year": 2025, "week": 8}
 {"id": "KL/MLP/2025/08/319", "text": "symptoms: jaundice; setting: village; exposure: none known; ages: not stated; month: February", "label": "viral_hepatitis", "year": 2025, "week": 8}
@@ -4970,7 +4970,7 @@
 {"id": "KL/IDU/2025/45/2011", "text": "symptoms: fever, swelling; setting: village; exposure: none known; ages: 3-17; month: October", "label": "rash_illness", "year": 2025, "week": 45}
 {"id": "KL/IDU/2025/45/2012", "text": "symptoms: fever, rash; setting: school; exposure: none known; ages: 15-17; month: November", "label": "rash_illness", "year": 2025, "week": 45}
 {"id": "KL/KAN/2025/45/2013", "text": "symptoms: abdominal pain, nausea, weakness; setting: school; exposure: shared meal; ages: 13-42; month: November", "label": "viral_hepatitis", "year": 2025, "week": 45}
-{"id": "KL/KOL/2025/45/2014", "text": "symptoms: fever; setting: school; exposure: none known; ages: children; month: October", "label": "rash_illness", "year": 2025, "week": 45}
+{"id": "KL/KOL/2025/45/2014", "text": "symptoms: fever, rash; setting: school; exposure: none known; ages: children; month: October", "label": "rash_illness", "year": 2025, "week": 45}
 {"id": "KL/THI/2025/45/2039", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: not stated; month: October", "label": "rash_illness", "year": 2025, "week": 45}
 {"id": "KL/WAY/2025/45/2015", "text": "symptoms: abdominal pain, loose motion, vomiting; setting: village; exposure: none known; ages: 15-59; month: November", "label": "food_poisoning", "year": 2025, "week": 45}
 {"id": "KN/BEL/2025/45/2008", "text": "symptoms: abdominal pain, fever, vomiting; setting: hostel; exposure: water source; ages: 11-16; month: November", "label": "food_poisoning", "year": 2025, "week": 45}
@@ -5338,7 +5338,7 @@
 {"id": "KL/IDU/2026/4/97", "text": "symptoms: fever, headache, rash; setting: village; exposure: none known; ages: 16-17; month: January", "label": "rash_illness", "year": 2026, "week": 4}
 {"id": "KL/KAN/2026/4/98", "text": "symptoms: fever, headache, vomiting; setting: hostel; exposure: water source; ages: 8-48; month: January", "label": "viral_hepatitis", "year": 2026, "week": 4}
 {"id": "KL/KOT/2026/4/99", "text": "symptoms: fever, swelling; setting: school; exposure: none known; ages: 4-6; month: January", "label": "rash_illness", "year": 2026, "week": 4}
-{"id": "KL/KOZ/2026/4/100", "text": "symptoms: fever; setting: unknown; exposure: none known; ages: not stated; month: January", "label": "rash_illness", "year": 2026, "week": 4}
+{"id": "KL/KOZ/2026/4/100", "text": "symptoms: fever, rash; setting: unknown; exposure: none known; ages: not stated; month: January", "label": "rash_illness", "year": 2026, "week": 4}
 {"id": "KL/KOZ/2026/4/101", "text": "symptoms: abdominal pain, loose motion, vomiting; setting: feast; exposure: none known; ages: children; month: January", "label": "food_poisoning", "year": 2026, "week": 4}
 {"id": "KL/MAL/2026/4/102", "text": "symptoms: abdominal pain, nausea, vomiting; setting: village; exposure: water source; ages: children; month: January", "label": "viral_hepatitis", "year": 2026, "week": 4}
 {"id": "KL/MAL/2026/4/120", "text": "symptoms: abdominal pain, nausea, vomiting; setting: village; exposure: water source; ages: children; month: January", "label": "viral_hepatitis", "year": 2026, "week": 4}

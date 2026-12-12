@@ -55,7 +55,7 @@
     },
     "rash": {
       "label": "Rash",
-      "terms": ["rash", "rashes", "skin eruption*", "blisters", "pox", "daane", "दाने"]
+      "terms": ["rash", "rashes", "skin eruption*", "blisters", "vesicular", "maculopapular", "daane", "दाने"]
     },
     "body_ache": {
       "label": "Body ache",

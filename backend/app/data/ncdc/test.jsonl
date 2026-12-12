@@ -178,7 +178,7 @@
 {"id": "KL/ERN/2026/10/381", "text": "symptoms: body ache, fever, jaundice, vomiting; setting: school; exposure: water source; ages: 8-15; month: March", "label": "viral_hepatitis", "year": 2026, "week": 10}
 {"id": "KL/ERN/2026/10/382", "text": "symptoms: body ache, fever, rash; setting: school; exposure: none known; ages: 6-7; month: February", "label": "rash_illness", "year": 2026, "week": 10}
 {"id": "KL/KOT/2026/10/408", "text": "symptoms: not stated; setting: hostel; exposure: water source; ages: 21-22; month: February", "label": "diarrhoeal_waterborne", "year": 2026, "week": 10}
-{"id": "KL/KOZ/2026/10/409", "text": "symptoms: fever, swelling; setting: school; exposure: none known; ages: not stated; month: February", "label": "rash_illness", "year": 2026, "week": 10}
+{"id": "KL/KOZ/2026/10/409", "text": "symptoms: fever, rash, swelling; setting: school; exposure: none known; ages: not stated; month: February", "label": "rash_illness", "year": 2026, "week": 10}
 {"id": "KL/PAL/2026/10/383", "text": "symptoms: fever; setting: village; exposure: none known; ages: 19-60; month: March", "label": "mosquito_borne", "year": 2026, "week": 10}
 {"id": "KL/THR/2026/10/384", "text": "symptoms: fever, rash; setting: school; exposure: none known; ages: 5-14; month: March", "label": "rash_illness", "year": 2026, "week": 10}
 {"id": "KL/THR/2026/10/410", "text": "symptoms: fever, rash; setting: school; exposure: none known; ages: 18-25; month: January", "label": "rash_illness", "year": 2026, "week": 10}
@@ -415,7 +415,7 @@
 {"id": "TN/SIV/2026/15/610", "text": "symptoms: body ache, fever; setting: village; exposure: none known; ages: 11-82; month: April", "label": "scrub_typhus_lepto", "year": 2026, "week": 15}
 {"id": "TN/TIR/2026/15/611", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: 8-37; month: April", "label": "rash_illness", "year": 2026, "week": 15}
 {"id": "UP/FAR/2026/15/612", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: not stated; month: April", "label": "rash_illness", "year": 2026, "week": 15}
-{"id": "UP/PRA/2026/15/622", "text": "symptoms: fever; setting: village; exposure: none known; ages: not stated; month: March", "label": "rash_illness", "year": 2026, "week": 15}
+{"id": "UP/PRA/2026/15/622", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: not stated; month: March", "label": "rash_illness", "year": 2026, "week": 15}
 {"id": "WB/BIR/2026/15/613", "text": "symptoms: not stated; setting: unknown; exposure: water source; ages: 9-60; month: April", "label": "diarrhoeal_waterborne", "year": 2026, "week": 15}
 {"id": "WB/BIR/2026/15/614", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: not stated; month: April", "label": "rash_illness", "year": 2026, "week": 15}
 {"id": "BH/BHO/2026/16/623", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: children; month: April", "label": "rash_illness", "year": 2026, "week": 16}
@@ -493,7 +493,7 @@
 {"id": "AS/LAK/2026/18/695", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: 10-45; month: April", "label": "rash_illness", "year": 2026, "week": 18}
 {"id": "GJ/DOH/2026/18/715", "text": "symptoms: abdominal pain, loose motion, vomiting; setting: feast; exposure: shared meal; ages: not stated; month: April", "label": "food_poisoning", "year": 2026, "week": 18}
 {"id": "GJ/KHE/2026/18/696", "text": "symptoms: abdominal pain, loose motion, vomiting; setting: feast; exposure: shared meal; ages: 2-65; month: April", "label": "food_poisoning", "year": 2026, "week": 18}
-{"id": "HR/KAR/2026/18/697", "text": "symptoms: fever; setting: village; exposure: none known; ages: 5-14; month: April", "label": "rash_illness", "year": 2026, "week": 18}
+{"id": "HR/KAR/2026/18/697", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: 5-14; month: April", "label": "rash_illness", "year": 2026, "week": 18}
 {"id": "HR/KUR/2026/18/698", "text": "symptoms: not stated; setting: unknown; exposure: water source; ages: 5-15; month: May", "label": "diarrhoeal_waterborne", "year": 2026, "week": 18}
 {"id": "JH/GIR/2026/18/716", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: 18-45; month: March", "label": "rash_illness", "year": 2026, "week": 18}
 {"id": "JH/GIR/2026/18/717", "text": "symptoms: loose motion; setting: unknown; exposure: shared meal; ages: children; month: March", "label": "food_poisoning", "year": 2026, "week": 18}
@@ -684,7 +684,7 @@
 {"id": "MH/NAS/20265/22/880", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: not stated; month: May", "label": "rash_illness", "year": 2026, "week": 22}
 {"id": "MH/PAR/2026/22/881", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: 2-14; month: May", "label": "rash_illness", "year": 2026, "week": 22}
 {"id": "MH/THA/2026/22/882", "text": "symptoms: abdominal pain, loose motion, vomiting; setting: village; exposure: shared meal; ages: 11-80; month: May", "label": "food_poisoning", "year": 2026, "week": 22}
-{"id": "MP/SAT/2026/22/877", "text": "symptoms: fever; setting: village; exposure: none known; ages: not stated; month: May", "label": "rash_illness", "year": 2026, "week": 22}
+{"id": "MP/SAT/2026/22/877", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: not stated; month: May", "label": "rash_illness", "year": 2026, "week": 22}
 {"id": "MP/SIN/2026/22/878", "text": "symptoms: fever, rash; setting: village; exposure: none known; ages: 4-20; month: May", "label": "rash_illness", "year": 2026, "week": 22}
 {"id": "OR/MAY/2026/22/884", "text": "symptoms: abdominal pain, loose motion, vomiting; setting: village; exposure: none known; ages: 5-60; month: May", "label": "food_poisoning", "year": 2026, "week": 22}
 {"id": "OR/RAY/2026/22/885", "text": "symptoms: not stated; setting: unknown; exposure: water source; ages: 8-74; month: May", "label": "diarrhoeal_waterborne", "year": 2026, "week": 22}
