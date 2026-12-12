@@ -12,7 +12,8 @@ from pathlib import Path
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 REPO_ROOT = BACKEND_DIR.parent
 DATA_DIR = BACKEND_DIR / "app" / "data"
-VAR_DIR = BACKEND_DIR / "var"
+# Runtime files (the SQLite database, cached audio, the feedback file). Tests point this at a temp folder.
+VAR_DIR = Path(os.environ.get("SANKET_VAR_DIR") or BACKEND_DIR / "var")
 FRONTEND_DIST = REPO_ROOT / "frontend" / "dist"
 
 log = logging.getLogger("sanket")

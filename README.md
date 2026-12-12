@@ -4,6 +4,8 @@
 
 Built for HackOdisha 6.0. Sanket is Odia for "signal".
 
+![The command view: the Odisha map with open incidents, the incident list and the replay](docs/img/command-view.png)
+
 ## The problem
 
 On the evening of 2 December 2026, people in and around Simulia, Balasore district, drank country liquor laced with methanol. By 9 December the toll stood at 42 ([Hindustan Times](https://www.hindustantimes.com/india-news/methanol-found-in-hooch-linked-to-42-deaths-in-odisha-101796786688219.html)).
@@ -22,6 +24,8 @@ Other tools handle one hazard for one kind of user. Sanket is the switchboard be
 4. **Assigns the work.** A playbook becomes a task list with owners and deadlines, and a clock records each step.
 5. **Drafts the public alert in the official format.** English, Hindi and Odia text plus a CAP 1.2 file, always with status `Exercise`. Nothing is sent.
 6. **Replays a real event.** The Simulia timeline, with sources, beside what Sanket would have shown from the first three reports.
+
+![The Simulia replay: real events on the left, simulated reports on the right](docs/img/replay.png)
 
 The replay is exact about its claim: it shows that the antidote gap and the recall list would have been visible within minutes of the first reports. It does not claim that the antidote would have arrived sooner or that lives would have been saved.
 

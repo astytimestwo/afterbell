@@ -10,6 +10,10 @@ BACKEND = Path(__file__).resolve().parents[1]
 if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
 
+import tempfile  # noqa: E402
+
+# Runtime files written by tests (feedback file, cached audio) go to a throwaway folder.
+os.environ["SANKET_VAR_DIR"] = tempfile.mkdtemp(prefix="sanket-test-var-")
 os.environ["SANKET_ENV"] = "development"
 os.environ["DATABASE_URL"] = "sqlite://"
 os.environ["SANKET_OPERATOR_PASSCODE"] = "test-passcode"
