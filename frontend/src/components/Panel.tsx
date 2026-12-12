@@ -17,7 +17,7 @@ export function Panel({
   id?: string;
 }) {
   return (
-    <section id={id} className={`rounded-md border border-line bg-card ${className}`}>
+    <section id={id} className={`min-w-0 rounded-md border border-line bg-card ${className}`}>
       {(title || aside) && (
         <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line px-4 py-2.5">
           <h2 className="text-[15px] font-semibold">{title}</h2>

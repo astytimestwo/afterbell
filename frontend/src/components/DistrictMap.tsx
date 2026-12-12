@@ -38,6 +38,13 @@ function useBoundaries() {
   return { data, failed };
 }
 
+const SHORT_HAZARD: Record<string, string> = {
+  methanol: "suspected methanol",
+  hostel_outbreak: "hostel outbreak",
+  cluster: "community cluster",
+  snakebite: "snakebite",
+};
+
 const SEVERITY_WORD: Record<string, string> = { critical: "Critical", high: "High", moderate: "Moderate", low: "Low" };
 
 function escapeHtml(value: string): string {
@@ -138,8 +145,9 @@ export function DistrictMap({
               }}
               eventHandlers={{ click: () => navigate(`/incidents/${i.id}`) }}
             >
-              <Tooltip direction="right" offset={[10, 0]} permanent className="district-tip">
-                <strong>{i.severity_label}</strong>: {i.hazard_label}
+              {/* Labels open towards the middle of the state so they are never cut off at the map's edge. */}
+              <Tooltip direction={(i.lon as number) > 85.2 ? "left" : "right"} offset={[(i.lon as number) > 85.2 ? -10 : 10, 0]} permanent className="district-tip">
+                <strong>{i.severity_label}</strong>: {SHORT_HAZARD[i.hazard] ?? i.hazard_label}
                 {i.is_simulated ? " (simulated)" : ""}
               </Tooltip>
             </CircleMarker>
