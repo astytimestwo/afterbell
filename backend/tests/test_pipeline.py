@@ -1,0 +1,115 @@
+from conftest import API_KEY
+
+
+def _post(client, sample):
+    body = {k: sample[k] for k in ("text", "source", "channel", "hazard_hint") if k in sample}
+    response = client.post("/api/v1/signals", json=body)
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_three_simulia_reports_open_one_critical_incident(operator, samples):
+    first = _post(operator, samples["simulia-1"])
+    assert first["flagged"] and first["incident_created"]
+    assert first["severity"] == "critical"
+    assert first["rule"]["rule_id"] == "methanol"
+    assert first["is_simulated"] is True
+
+    second = _post(operator, samples["simulia-2"])
+    third = _post(operator, samples["simulia-3"])
+    assert second["incident_id"] == first["incident_id"] and not second["incident_created"]
+    assert third["incident_id"] == first["incident_id"] and not third["incident_created"]
+
+    listed = operator.get("/api/v1/incidents?status=open").json()["incidents"]
+    methanol = [i for i in listed if i["hazard"] == "methanol"]
+    assert len(methanol) == 1
+
+    detail = operator.get(f"/api/v1/incidents/{first['incident_id']}").json()
+    assert detail["severity"] == "critical"
+    assert detail["playbook"]["id"] == "methanol"
+    assert detail["total_ill"] == 12
+    assert detail["total_deaths"] == 1
+    assert len(detail["signals"]) == 3
+    assert detail["likely_cause"]["source"] == "rule"
+
+    reached = {c["stage"] for c in detail["clock"] if c["at"]}
+    assert {"first_signal", "incident_opened", "cause_suspected"} <= reached
+
+    # The antidote gap: no fomepizole anywhere in the state (simulated stock, real fact).
+    panel = detail["readiness"]
+    assert panel["hazard"] == "methanol" and panel["gap"] is True
+    antidote = next(i for i in panel["items"] if i["item"] == "fomepizole")
+    assert antidote["units_statewide"] == 0 and antidote["is_simulated"] is True
+    request_task = next(t for t in detail["tasks"] if t["key"] == "request_antidote")
+    assert "outside Odisha" in request_task["title"]
+
+
+def test_task_completion_moves_the_clock(operator, samples):
+    result = _post(operator, samples["simulia-1"])
+    detail = operator.get(f"/api/v1/incidents/{result['incident_id']}").json()
+    notify = next(t for t in detail["tasks"] if t["key"] == "notify_officials")
+    updated = operator.post(f"/api/v1/incidents/{result['incident_id']}/tasks/{notify['id']}", json={"done": True}).json()
+    stage = next(c for c in updated["clock"] if c["stage"] == "officials_notified")
+    assert stage["at"] is not None
+    assert next(t for t in updated["tasks"] if t["id"] == notify["id"])["status"] == "done"
+
+
+def test_recall_list_is_synthetic(operator, samples):
+    result = _post(operator, samples["simulia-1"])
+    detail = operator.post(f"/api/v1/incidents/{result['incident_id']}/recall", json={"count": 4, "village": "Simulia"}).json()
+    people = detail["recall"]["people"]
+    assert len(people) == 4
+    assert all(p["label"].startswith("Test Person") and p["phone"].startswith("00000-") and p["is_simulated"] for p in people)
+
+
+def test_snakebite_from_partner_app_gets_routing(client, samples):
+    sample = samples["snakebite"]
+    response = client.post(
+        "/api/v1/signals",
+        json={"text": sample["text"], "hazard_hint": "snakebite", "lat": 21.55, "lon": 86.9, "count": 1},
+        headers={"X-API-Key": API_KEY},
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["incident_created"] and body["rule"]["rule_id"] == "snakebite"
+    assert body["district"] == "Balasore"
+    routing = body["routing"]
+    assert routing["facilities"], routing
+    first = routing["facilities"][0]
+    assert first["item"] == "anti_venom" and first["units"] > 0 and first["also"]["ventilator_beds"] > 0
+    assert first["is_simulated"] is True
+
+
+def test_community_cluster_needs_five_people(operator):
+    def report(count):
+        return operator.post(
+            "/api/v1/signals",
+            json={"text": f"{count} people have loose motion and vomiting in Puri district since this morning.", "source": "health_worker"},
+        ).json()
+
+    first = report(2)
+    assert not first["flagged"] and first["incident_id"] is None
+    second = report(4)
+    assert second["flagged"] and second["incident_created"]
+    assert second["rule"]["rule_id"] == "general_cluster"
+    detail = operator.get(f"/api/v1/incidents/{second['incident_id']}").json()
+    assert detail["hazard"] == "cluster" and len(detail["signals"]) == 2 and detail["total_ill"] == 6
+
+
+def test_seeded_hostel_is_flagged(client):
+    hostel = client.get("/api/v1/hostels/sonepur-demo-hostel").json()
+    assert [r["sick"] for r in hostel["reports"]] == [1, 0, 2, 1, 6, 9]
+    assert [r["flagged"] for r in hostel["reports"]] == [False, False, False, False, True, True]
+    assert hostel["incident_id"]
+    detail = client.get(f"/api/v1/incidents/{hostel['incident_id']}").json()
+    assert detail["hazard"] == "hostel_outbreak" and detail["district"] == "Subarnapur"
+    assert detail["is_simulated"] is True and detail["total_ill"] == 9
+    assert detail["flag"]["rule_id"] == "hostel_cluster"
+
+
+def test_preview_stores_nothing(client, samples):
+    before = client.get("/api/v1/incidents").json()["incidents"]
+    body = client.post("/api/v1/signals/preview", json={"text": samples["simulia-1"]["text"]}).json()
+    assert body["stored"] is False and body["flagged"] and body["rule"]["rule_id"] == "methanol"
+    assert body["routing"]["gap"] is True
+    assert client.get("/api/v1/incidents").json()["incidents"] == before

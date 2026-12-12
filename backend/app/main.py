@@ -1,0 +1,181 @@
+"""Sanket: one FastAPI service that serves the API and the built frontend."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+from contextlib import asynccontextmanager, suppress
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from sqlmodel import Session
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from app.api import operator, public
+from app.core.config import FRONTEND_DIST, get_settings
+from app.core.db import get_engine, init_db
+from app.core.security import MAX_JSON_BYTES, MAX_UPLOAD_BYTES, apply_security_headers
+from app.core.timeutil import utcnow
+
+log = logging.getLogger("sanket")
+
+DESCRIPTION = """
+**Prototype, not an official alert system.** Sanket is a response-coordination hub for
+sudden health emergencies in Odisha: many inputs, one incident record, output in the
+official alert format (CAP 1.2, status `Exercise`). Nothing is ever sent anywhere.
+
+Two endpoints make it a hub other apps can use:
+
+- `POST /api/v1/signals` with an `X-API-Key` header: send a report, get back the incident it
+  joined and routing advice.
+- `GET /api/v1/readiness/nearest`: the nearest facilities holding an item.
+
+All stock, reports and incidents are simulated and marked `is_simulated`. Real data: the
+national outbreak reports, the official alert feed, facility names and locations.
+"""
+
+
+def _optional_routers() -> list:
+    """Routers for later milestones are added here as they land."""
+    routers = []
+    for name in ("alerts", "replay", "history", "voice"):
+        with suppress(ImportError):
+            module = __import__(f"app.api.{name}", fromlist=["router"])
+            routers.append(module.router)
+    return routers
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    settings = get_settings()
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    init_db()
+    if settings.seed_on_startup:
+        from app.services.seed import seed_all
+
+        with Session(get_engine()) as session:
+            seed_all(session, utcnow())
+    if settings.operator_passcode_generated:
+        log.warning("No SANKET_OPERATOR_PASSCODE set. Passcode for this local run: %s", settings.operator_passcode)
+    if settings.api_keys_generated:
+        log.warning("No SANKET_API_KEYS set. Partner API key for this local run: %s", next(iter(settings.api_keys)))
+    if settings.is_production and not settings.operator_passcode:
+        log.warning("SANKET_OPERATOR_PASSCODE is not set: operator sign-in is off.")
+
+    tasks: list[asyncio.Task] = []
+    with suppress(ImportError):
+        from app.services import sachet
+
+        if settings.sachet_enabled:
+            tasks.append(asyncio.create_task(sachet.poll_forever()))
+    try:
+        yield
+    finally:
+        for task in tasks:
+            task.cancel()
+        for task in tasks:
+            with suppress(asyncio.CancelledError, Exception):
+                await task
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    app = FastAPI(
+        title="Sanket hub API",
+        version="0.1.0",
+        description=DESCRIPTION,
+        docs_url="/api/docs",
+        redoc_url=None,
+        openapi_url="/api/openapi.json",
+        lifespan=lifespan,
+    )
+
+    app.add_middleware(GZipMiddleware, minimum_size=1024)
+    if settings.allowed_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=list(settings.allowed_origins),
+            allow_credentials=True,
+            allow_methods=["GET", "POST"],
+            allow_headers=["Content-Type", "X-API-Key", "X-Sanket-Request"],
+            max_age=600,
+        )
+
+    @app.middleware("http")
+    async def guard(request: Request, call_next):
+        length = request.headers.get("content-length")
+        limit = MAX_UPLOAD_BYTES if request.url.path.startswith("/api/v1/voice") else MAX_JSON_BYTES
+        if length is not None and (not length.isdigit() or int(length) > limit):
+            response = JSONResponse({"detail": "Request body too large."}, status_code=413)
+        else:
+            try:
+                response = await call_next(request)
+            except Exception:
+                log.exception("Unhandled error on %s %s", request.method, request.url.path)
+                response = JSONResponse({"detail": "Something went wrong on the server."}, status_code=500)
+        apply_security_headers(request, response)
+        return response
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(_request: Request, exc: RequestValidationError):
+        # Say what is wrong without echoing the input back.
+        problems = [
+            {"field": ".".join(str(part) for part in err.get("loc", ()) if part != "body"), "message": err.get("msg", "Invalid value")}
+            for err in exc.errors()[:10]
+        ]
+        return JSONResponse({"detail": "The request is not valid.", "problems": problems}, status_code=422)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(_request: Request, exc: StarletteHTTPException):
+        detail = exc.detail if isinstance(exc.detail, str) else "Request failed."
+        return JSONResponse({"detail": detail}, status_code=exc.status_code, headers=getattr(exc, "headers", None))
+
+    app.include_router(public.router)
+    app.include_router(operator.router)
+    for router in _optional_routers():
+        app.include_router(router)
+
+    @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
+    async def api_not_found(rest: str):
+        raise HTTPException(404, "No such endpoint.")
+
+    _mount_frontend(app)
+    return app
+
+
+def _mount_frontend(app: FastAPI) -> None:
+    index = FRONTEND_DIST / "index.html"
+    if not index.exists():
+
+        @app.get("/", include_in_schema=False)
+        async def no_frontend():
+            return JSONResponse(
+                {
+                    "app": "Sanket",
+                    "notice": "Prototype, not an official alert system",
+                    "detail": "The frontend is not built. Run `npm run build` in frontend/, or open /api/docs.",
+                }
+            )
+
+        return
+
+    assets = FRONTEND_DIST / "assets"
+    if assets.exists():
+        app.mount("/assets", StaticFiles(directory=assets), name="assets")
+    root = FRONTEND_DIST.resolve()
+
+    @app.get("/{path:path}", include_in_schema=False)
+    async def spa(path: str):
+        if path:
+            candidate = (root / path).resolve()
+            # Serve real files from the build folder only; never step outside it.
+            if candidate.is_file() and root in candidate.parents:
+                return FileResponse(candidate)
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})
+
+
+app = create_app()

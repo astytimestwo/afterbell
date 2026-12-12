@@ -1,0 +1,130 @@
+{
+  "_note": "Keyword lists for the rule-based report reader. English, Hindi and Odia, in native script and in Latin transliteration. A trailing * matches any word ending. Latin terms match whole words; Indic-script terms match anywhere. The Hindi and Odia terms are best-effort and need review by a native speaker.",
+  "symptoms": {
+    "vomiting": {
+      "label": "Vomiting",
+      "terms": ["vomit*", "throwing up", "threw up", "emesis", "ulti", "ultiyan", "उल्टी", "banti", "ବାନ୍ତି"]
+    },
+    "loose_motion": {
+      "label": "Loose motion",
+      "terms": ["loose motion*", "loose stool*", "diarrhoea", "diarrhea", "watery stool*", "dysentery", "dast", "दस्त", "jhada", "jhara", "ଝାଡ଼ା", "ଝାଡା", "patla paikhana"]
+    },
+    "abdominal_pain": {
+      "label": "Abdominal pain",
+      "terms": ["stomach pain", "stomach ache", "stomachache", "abdominal pain", "abdomen pain", "pain in abdomen", "pain in the abdomen", "pain in stomach", "pet dard", "pet me dard", "पेट दर्द", "पेट में दर्द", "peta byatha", "peta jantrana", "ପେଟ ବ୍ୟଥା", "ପେଟ ଯନ୍ତ୍ରଣା"]
+    },
+    "nausea": {
+      "label": "Nausea",
+      "terms": ["nausea", "nauseous", "nauseated", "ji machlana", "जी मिचलाना"]
+    },
+    "fever": {
+      "label": "Fever",
+      "terms": ["fever*", "febrile", "pyrexia", "high temperature", "bukhar", "bukhaar", "बुखार", "jwara", "jwar", "jara", "ଜ୍ୱର", "ଜର"]
+    },
+    "headache": {
+      "label": "Headache",
+      "terms": ["headache*", "head ache", "sir dard", "sar dard", "सिर दर्द", "munda byatha", "ମୁଣ୍ଡ ବ୍ୟଥା"]
+    },
+    "dizziness": {
+      "label": "Dizziness",
+      "terms": ["dizzy", "dizziness", "giddiness", "giddy", "chakkar", "चक्कर", "munda bulauchi", "munda bulaiba", "ମୁଣ୍ଡ ବୁଲା"]
+    },
+    "visual_disturbance": {
+      "label": "Visual disturbance",
+      "terms": ["cannot see", "can not see", "can't see", "cant see", "unable to see", "not able to see", "blurred vision", "blurry vision", "blurring of vision", "blurred eyesight", "blur vision", "loss of vision", "lost vision", "vision loss", "blind*", "vision problem*", "eyesight", "dikhai nahi", "dikhayi nahi", "dhundhla", "dhundla", "दिखाई नहीं", "धुंधला", "dekhi paru nahanti", "dekhi parunahanti", "dekha jau nahin", "jhapsa", "ଦେଖି ପାରୁ ନାହାନ୍ତି", "ଦେଖା ଯାଉ ନାହିଁ", "ଝାପ୍ସା", "ଝାପସା"]
+    },
+    "breathlessness": {
+      "label": "Breathlessness",
+      "terms": ["breathless*", "breathing difficulty", "breathing difficulties", "difficulty breathing", "difficulty in breathing", "trouble breathing", "short of breath", "shortness of breath", "gasping", "respiratory distress", "saans lene me", "saans phool", "सांस लेने में", "सांस फूल", "niswas kasta", "niswasa", "ନିଶ୍ୱାସ"]
+    },
+    "unconsciousness": {
+      "label": "Unconsciousness",
+      "terms": ["unconscious*", "unresponsive", "not responding", "collapsed", "fainted", "passed out", "comatose", "coma", "behosh", "behoshi", "बेहोश", "acheta", "achet", "ଅଚେତ"]
+    },
+    "convulsions": {
+      "label": "Convulsions",
+      "terms": ["convulsion*", "seizure*", "fits", "jhatke", "daure", "झटके", "दौरे", "bata", "ବାତ"]
+    },
+    "altered_sensorium": {
+      "label": "Confusion or drowsiness",
+      "terms": ["confused", "confusion", "drowsy", "drowsiness", "disoriented", "altered sensorium", "delirious"]
+    },
+    "jaundice": {
+      "label": "Yellow eyes or jaundice",
+      "terms": ["yellow eyes", "yellow eye", "yellowing", "yellowish eyes", "yellow urine", "yellow skin", "jaundice*", "icterus", "piliya", "peeliya", "पीलिया", "आंखें पीली", "kamala roga", "jaundis", "akhi haladia", "ଆଖି ହଳଦିଆ", "ହଳଦିଆ", "ଜଣ୍ଡିସ", "କାମଳ"]
+    },
+    "rash": {
+      "label": "Rash",
+      "terms": ["rash", "rashes", "skin eruption*", "blisters", "pox", "daane", "दाने"]
+    },
+    "body_ache": {
+      "label": "Body ache",
+      "terms": ["body ache*", "bodyache*", "body pain", "myalgia", "badan dard", "बदन दर्द", "deha byatha"]
+    },
+    "joint_pain": {
+      "label": "Joint pain",
+      "terms": ["joint pain*", "pain in joints", "arthralgia", "jodon me dard"]
+    },
+    "cough": {
+      "label": "Cough",
+      "terms": ["cough*", "khansi", "khaansi", "खांसी", "kasa", "କାଶ"]
+    },
+    "weakness": {
+      "label": "Weakness",
+      "terms": ["weak", "weakness", "fatigue", "kamzori", "kamjori", "कमजोरी", "durbala", "ଦୁର୍ବଳ"]
+    },
+    "swelling": {
+      "label": "Swelling",
+      "terms": ["swelling", "swollen", "sujan", "सूजन", "phula", "ଫୁଲା"]
+    },
+    "bleeding": {
+      "label": "Bleeding",
+      "terms": ["bleeding", "blood in", "khoon", "खून", "rakta", "ରକ୍ତ"]
+    },
+    "bite_mark": {
+      "label": "Bite mark",
+      "terms": ["bite mark*", "fang mark*", "bitten", "snakebite", "snake bite", "kata hai", "काटा", "kamudi", "kamudichi", "କାମୁଡ଼ି", "କାମୁଡି"]
+    }
+  },
+  "syndromes": {
+    "_order": ["jaundice", "fever_with_rash", "neurological", "acute_gastro", "respiratory", "fever"],
+    "jaundice": {"label": "Jaundice", "any": ["jaundice"]},
+    "fever_with_rash": {"label": "Fever with rash", "any": ["rash"]},
+    "neurological": {"label": "Neurological", "any": ["convulsions", "altered_sensorium", "unconsciousness"]},
+    "acute_gastro": {"label": "Vomiting or loose motion", "any": ["loose_motion", "vomiting", "abdominal_pain", "nausea"]},
+    "respiratory": {"label": "Cough or breathlessness", "any": ["cough", "breathlessness"]},
+    "fever": {"label": "Fever", "any": ["fever", "body_ache", "headache", "joint_pain"]}
+  },
+  "exposure": {
+    "_order": ["liquor", "animal_bite", "shared_meal", "water_source"],
+    "liquor": ["liquor", "alcohol", "hooch", "country liquor", "country-made liquor", "spurious liquor", "illicit liquor", "arrack", "toddy", "mahuli", "handia", "desi daru", "daru", "daaru", "sharab", "sharaab", "शराब", "दारू", "desi mada", "mada piba", "mada pi", "mada", "ମଦ"],
+    "animal_bite": ["snake", "snakes", "snakebite", "snake bite", "cobra", "krait", "viper", "saanp", "saamp", "सांप", "sapa", "ସାପ", "dog bite", "scorpion"],
+    "shared_meal": ["meal", "meals", "lunch", "dinner", "breakfast", "feast", "mid-day meal", "midday meal", "mid day meal", "mdm", "prasad", "mess food", "canteen", "ate together", "after eating", "after food", "food poisoning", "khana khane", "खाना खाने", "bhoj", "भोज", "bhoji", "ଭୋଜି", "khadya", "ଖାଦ୍ୟ"],
+    "water_source": ["drinking water", "well water", "tube well", "tubewell", "tube-well", "pond water", "tanker", "tankers", "pipe water", "piped water", "water supply", "contaminated water", "water source", "pani pine", "पानी पीने", "kuan", "कुआं", "pani", "ପାଣି", "kua", "କୂଅ"]
+  },
+  "setting": {
+    "_order": ["hostel", "feast", "worksite", "school", "village"],
+    "hostel": ["hostel", "hostels", "ashram school", "residential school", "boarding school", "boarders", "chhatravas", "छात्रावास", "chhatrabas", "chhatrabasa", "ଛାତ୍ରାବାସ"],
+    "feast": ["feast", "feasts", "wedding", "marriage", "funeral feast", "community meal", "function", "bhoj", "भोज", "bhoji", "ଭୋଜି"],
+    "worksite": ["worksite", "work site", "factory", "plant", "mine", "mines", "brick kiln", "construction site", "labour camp", "labor camp"],
+    "school": ["school", "anganwadi", "college", "vidyalaya", "विद्यालय", "bidyalaya", "ବିଦ୍ୟାଳୟ"],
+    "village": ["village", "villages", "villagers", "hamlet", "gaon", "gaanv", "गांव", "gram", "sahi", "gaan", "ଗାଁ"]
+  },
+  "reporter": {
+    "_order": ["ambulance", "hostel_warden", "health_worker", "hospital"],
+    "ambulance": ["ambulance", "108", "emt", "pilot"],
+    "hostel_warden": ["warden", "matron", "hostel superintendent"],
+    "health_worker": ["asha", "anm", "health worker", "anganwadi worker", "mphw", "chw"],
+    "hospital": ["chc", "phc", "hospital", "health centre", "health center", "medical officer", "doctor", "casualty", "opd", "dhh"]
+  },
+  "numbers": {
+    "a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+    "thirty": 30, "forty": 40, "fifty": 50,
+    "ek": 1, "do": 2, "teen": 3, "char": 4, "chaar": 4, "paanch": 5, "panch": 5, "chhah": 6, "chhe": 6, "saat": 7, "aath": 8, "nau": 9, "das": 10,
+    "jane": 1, "dui": 2, "tini": 3, "chari": 4, "pancha": 5, "chha": 6, "sata": 7, "atha": 8, "naa": 9, "dasa": 10
+  },
+  "person_nouns": ["man", "men", "woman", "women", "people", "person", "persons", "patient", "patients", "student", "students", "child", "children", "boy", "boys", "girl", "girls", "villager", "villagers", "case", "cases", "labourer", "labourers", "laborers", "worker", "workers", "resident", "residents", "boarder", "boarders", "inmate", "inmates", "member", "members", "kids", "youth", "youths", "adults", "elderly", "log", "logon", "mareez", "marij", "bachche", "loka", "lok", "rogi", "pila", "jana", "लोग", "लोगों", "मरीज", "मरीजों", "बच्चे", "बच्चों", "छात्र", "छात्रों", "ଜଣ", "ଲୋକ", "ରୋଗୀ", "ପିଲା"],
+  "ill_terms": ["ill", "sick", "unwell", "admitted", "hospitalised", "hospitalized", "affected", "bimar", "beemar", "asustha"],
+  "death_terms": ["died", "dead", "death", "deaths", "expired", "passed away", "succumbed", "killed", "maut", "mar gaye", "mar gaya", "mrutyu", "mariche", "marichhanti", "मौत", "ମୃତ୍ୟୁ"]
+}

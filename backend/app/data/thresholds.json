@@ -1,0 +1,35 @@
+{
+  "_note": "Detection rules. Rule-based and explainable: every incident shows which rule fired and the numbers behind it. Tune these without a rebuild.",
+  "methanol": {
+    "label": "Suspected methanol poisoning",
+    "rule_text": "Liquor exposure with visual disturbance, breathlessness or unconsciousness; or liquor exposure with three or more people ill, or any death.",
+    "danger_symptoms": ["visual_disturbance", "breathlessness", "unconsciousness"],
+    "min_ill": 3,
+    "min_deaths": 1,
+    "join_window_hours": 24,
+    "join_text": "Signals within 24 hours in the same or a neighbouring block join one incident.",
+    "severity": "critical"
+  },
+  "hostel_cluster": {
+    "label": "Hostel cluster",
+    "rule_text": "Today's sick count is at least 3 and either at least double the hostel's 7-day average or at least 10% of residents present.",
+    "min_sick": 3,
+    "baseline_multiplier": 2.0,
+    "baseline_days": 7,
+    "resident_share": 0.1,
+    "join_window_days": 7,
+    "severity": "high"
+  },
+  "general_cluster": {
+    "label": "Community cluster",
+    "rule_text": "Five or more people with the same syndrome in one block within 48 hours.",
+    "min_people": 5,
+    "window_hours": 48,
+    "severity": "moderate"
+  },
+  "snakebite": {
+    "label": "Snakebite",
+    "rule_text": "Every snakebite report opens a routing request at once. There is no cluster logic.",
+    "severity": "high"
+  }
+}

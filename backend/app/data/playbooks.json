@@ -1,0 +1,198 @@
+{
+  "_note": "Playbooks are decision support for officials: who to notify and what to check. They give no doses and no treatment steps. Clinicians decide treatment. due_minutes counts from the moment the incident opens.",
+  "methanol": {
+    "id": "methanol",
+    "title": "Suspected methanol poisoning",
+    "summary": "Treat a liquor-linked cluster as suspected methanol until it is ruled out. Check the antidote and dialysis position at once, and recall everyone who drank from the same source.",
+    "clinician_note": "Decision support only. Clinicians decide treatment under their own protocol.",
+    "sources": [
+      {"label": "Symptoms often start 12 to 24 hours after drinking (secondary explainer)", "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"},
+      {"label": "AIIMS National Poisons Information Centre", "url": "https://aiims.edu/index.php?option=com_content&view=article&id=10197&Itemid=3809&lang=en"}
+    ],
+    "tasks": [
+      {
+        "key": "notify_officials",
+        "title": "Notify the Chief District Medical Officer and the Collector",
+        "detail": "Share the incident summary: place, number ill, deaths, and that liquor exposure is reported.",
+        "owner_role": "District control room",
+        "due_minutes": 15,
+        "stage": "officials_notified"
+      },
+      {
+        "key": "hospitals_suspect_methanol",
+        "title": "Tell receiving hospitals to treat as suspected methanol until ruled out",
+        "detail": "Hospitals act under their own clinical protocol and should contact the National Poisons Information Centre at AIIMS, New Delhi.",
+        "owner_role": "Chief District Medical Officer",
+        "due_minutes": 30
+      },
+      {
+        "key": "check_antidote",
+        "title": "Check antidote and dialysis availability",
+        "detail": "Use the readiness panel: which facility within reach holds the antidote, and where dialysis is available.",
+        "owner_role": "District drug store",
+        "due_minutes": 30
+      },
+      {
+        "key": "request_antidote",
+        "title": "Request antidote stock from the nearest site that has it",
+        "detail": "Place the request with the nearest stocked facility.",
+        "gap_title": "Request antidote from outside Odisha",
+        "gap_detail": "No facility in Odisha shows antidote stock. Raise an out-of-state request through the state health department now.",
+        "owner_role": "State health control room",
+        "due_minutes": 45,
+        "stage": "antidote_requested",
+        "readiness_item": "fomepizole"
+      },
+      {
+        "key": "start_recall",
+        "title": "Start recall of everyone who drank from the same source",
+        "detail": "Include people who feel well. Symptoms can appear 12 to 24 hours later.",
+        "owner_role": "Block medical officer with health workers",
+        "due_minutes": 60
+      },
+      {
+        "key": "seal_source",
+        "title": "Ask excise and police to seal the source and trace the seller's customers",
+        "detail": "The customer list feeds the recall list.",
+        "owner_role": "Excise and police",
+        "due_minutes": 90
+      },
+      {
+        "key": "draft_alert",
+        "title": "Draft the area alert",
+        "detail": "Use the alert composer. The draft is in the official alert format and is not sent anywhere.",
+        "owner_role": "District information officer",
+        "due_minutes": 60,
+        "stage": "alert_drafted"
+      }
+    ]
+  },
+  "hostel_outbreak": {
+    "id": "hostel_outbreak",
+    "title": "Hostel outbreak",
+    "summary": "A residential hostel has crossed its illness threshold. Get a medical officer on site, check water and kitchen, and keep counting daily.",
+    "clinician_note": "Decision support only. Clinicians decide treatment under their own protocol.",
+    "sources": [
+      {"label": "IHIP, the national surveillance platform", "url": "https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&linkid=454&lid=3977"}
+    ],
+    "tasks": [
+      {
+        "key": "bmo_visit",
+        "title": "Block medical officer visits the hostel",
+        "detail": "Examine the sick children and decide who needs referral.",
+        "owner_role": "Block medical officer",
+        "due_minutes": 1440,
+        "stage": "officials_notified"
+      },
+      {
+        "key": "water_testing",
+        "title": "Test the water source and chlorinate",
+        "detail": "Sample the drinking water and storage tanks. Chlorinate while results are awaited.",
+        "owner_role": "Rural water supply and sanitation",
+        "due_minutes": 1440
+      },
+      {
+        "key": "kitchen_check",
+        "title": "Check the kitchen and food handlers",
+        "detail": "Look at food storage, cooking water and hand-washing.",
+        "owner_role": "Food safety officer",
+        "due_minutes": 1440
+      },
+      {
+        "key": "daily_followup",
+        "title": "Keep daily counts for seven days",
+        "detail": "The warden files the daily form every morning for the next seven days.",
+        "owner_role": "Hostel warden",
+        "due_minutes": 10080
+      },
+      {
+        "key": "report_ihip",
+        "title": "Report into the national surveillance platform (IHIP)",
+        "detail": "The district surveillance unit files the outbreak report.",
+        "owner_role": "District surveillance officer",
+        "due_minutes": 1440
+      },
+      {
+        "key": "draft_alert",
+        "title": "Draft the notice for parents and nearby hostels",
+        "detail": "Use the alert composer. The draft is not sent anywhere.",
+        "owner_role": "District information officer",
+        "due_minutes": 2880,
+        "stage": "alert_drafted"
+      }
+    ]
+  },
+  "cluster": {
+    "id": "cluster",
+    "title": "Community cluster",
+    "summary": "Several people in one block report the same kind of illness. Verify, look for a common source, and keep counting.",
+    "clinician_note": "Decision support only. Clinicians decide treatment under their own protocol.",
+    "sources": [
+      {"label": "IHIP, the national surveillance platform", "url": "https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&linkid=454&lid=3977"}
+    ],
+    "tasks": [
+      {
+        "key": "verify_cluster",
+        "title": "Verify the cluster with the nearest health centre",
+        "detail": "Confirm the count and whether the cases share a meal, a water source or an event.",
+        "owner_role": "Block medical officer",
+        "due_minutes": 360,
+        "stage": "officials_notified"
+      },
+      {
+        "key": "rapid_response",
+        "title": "Send the rapid response team",
+        "detail": "House-to-house check for more cases in the affected area.",
+        "owner_role": "District surveillance officer",
+        "due_minutes": 1440
+      },
+      {
+        "key": "source_check",
+        "title": "Check the suspected common source",
+        "detail": "Water source or food, depending on what the reports say.",
+        "owner_role": "Rural water supply and sanitation",
+        "due_minutes": 1440
+      },
+      {
+        "key": "report_ihip",
+        "title": "Report into the national surveillance platform (IHIP)",
+        "detail": "The district surveillance unit files the outbreak report.",
+        "owner_role": "District surveillance officer",
+        "due_minutes": 1440
+      }
+    ]
+  },
+  "snakebite": {
+    "id": "snakebite",
+    "title": "Snakebite",
+    "summary": "Route the patient straight to the nearest facility that has anti-venom and a ventilator. Time matters more than anything else.",
+    "clinician_note": "Decision support only. Clinicians decide treatment under their own protocol.",
+    "sources": [
+      {"label": "Doctors say the first hour matters and visits to traditional healers cost time", "url": "https://odishatv.in/odisha/snakebite-deaths-raise-alarm-as-delayed-treatment-beyond-golden-hour-claims-lives-in-odisha-12042155"}
+    ],
+    "tasks": [
+      {
+        "key": "route_patient",
+        "title": "Route to the nearest facility with anti-venom and a ventilator",
+        "detail": "See the routing advice on this page.",
+        "owner_role": "Ambulance control room",
+        "due_minutes": 10,
+        "stage": "officials_notified"
+      },
+      {
+        "key": "notify_health_worker",
+        "title": "Notify the local health worker",
+        "detail": "Ask them to stay with the family and confirm the patient has left for hospital.",
+        "owner_role": "Block control room",
+        "due_minutes": 15
+      },
+      {
+        "key": "tell_family",
+        "title": "Tell the family to go straight to hospital",
+        "detail": "No stop at a traditional healer.",
+        "owner_role": "Local health worker",
+        "due_minutes": 15
+      }
+    ]
+  }
+}

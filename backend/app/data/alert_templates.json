@@ -1,0 +1,106 @@
+{
+  "_note": "Three fixed public-alert templates. English is the source text. Hindi and Odia were machine-drafted and are marked needs_review until the team's speaker checks them: after review, change \"review\" to \"reviewed\" and put the reviewer's initials in \"reviewed_by\". Placeholders: {area}, {district}, {since}. No doses, no treatment steps, no phone numbers.",
+  "languages": {
+    "en": {"name": "English", "cap_code": "en-IN"},
+    "hi": {"name": "Hindi", "cap_code": "hi-IN"},
+    "or": {"name": "Odia", "cap_code": "or-IN"}
+  },
+  "templates": {
+    "methanol_recall": {
+      "title": "Methanol recall",
+      "hazards": ["methanol"],
+      "event": "Suspected methanol poisoning from liquor",
+      "category": "Health",
+      "urgency": "Immediate",
+      "severity": "Severe",
+      "certainty": "Possible",
+      "response_type": "Execute",
+      "expires_hours": 48,
+      "radius_km": 25,
+      "texts": {
+        "en": {
+          "review": "source_text",
+          "headline": "Suspected poisonous liquor in {area}. If you drank it, go to hospital now",
+          "description": "Several people in {area}, {district} district have fallen seriously ill after drinking country liquor. The liquor may contain methanol, a poison. Symptoms can start 12 to 24 hours after drinking, so a person who feels well may still be in danger.",
+          "instruction": "If you or anyone you know drank country liquor in this area since {since}, go to the nearest government hospital now, even if you feel well. Do not drink any liquor from the same source. Do not wait for symptoms such as vomiting, blurred vision or breathlessness. Tell the health worker in your village who else drank it."
+        },
+        "hi": {
+          "review": "needs_review",
+          "headline": "{area} में ज़हरीली शराब की आशंका। अगर आपने पी है तो तुरंत अस्पताल जाएँ",
+          "description": "{district} ज़िले के {area} में देसी शराब पीने के बाद कई लोग गंभीर रूप से बीमार हुए हैं। शराब में मेथनॉल नाम का ज़हर हो सकता है। लक्षण पीने के 12 से 24 घंटे बाद भी शुरू हो सकते हैं, इसलिए जो व्यक्ति ठीक महसूस कर रहा है वह भी खतरे में हो सकता है।",
+          "instruction": "अगर आपने या आपके किसी जानने वाले ने {since} के बाद इस इलाके में देसी शराब पी है, तो ठीक महसूस होने पर भी तुरंत नज़दीकी सरकारी अस्पताल जाएँ। उसी जगह की शराब बिल्कुल न पिएँ। उल्टी, धुंधला दिखना या सांस फूलने जैसे लक्षणों का इंतज़ार न करें। अपने गाँव की स्वास्थ्य कार्यकर्ता को बताएँ कि और किसने पी थी।"
+        },
+        "or": {
+          "review": "needs_review",
+          "headline": "{area} ରେ ବିଷାକ୍ତ ମଦ ସନ୍ଦେହ। ଯଦି ଆପଣ ପିଇଛନ୍ତି, ତୁରନ୍ତ ଡାକ୍ତରଖାନା ଯାଆନ୍ତୁ",
+          "description": "{district} ଜିଲ୍ଲାର {area} ରେ ଦେଶୀ ମଦ ପିଇବା ପରେ ଅନେକ ଲୋକ ଗୁରୁତର ଅସୁସ୍ଥ ହୋଇଛନ୍ତି। ମଦରେ ମିଥାନଲ ନାମକ ବିଷ ଥାଇପାରେ। ପିଇବାର ୧୨ ରୁ ୨୪ ଘଣ୍ଟା ପରେ ମଧ୍ୟ ଲକ୍ଷଣ ଦେଖାଦେଇପାରେ, ତେଣୁ ଯିଏ ଭଲ ଅନୁଭବ କରୁଛନ୍ତି ସେ ମଧ୍ୟ ବିପଦରେ ଥାଇପାରନ୍ତି।",
+          "instruction": "ଯଦି ଆପଣ କିମ୍ବା ଆପଣଙ୍କ ଜଣାଶୁଣା କେହି {since} ପରଠାରୁ ଏହି ଅଞ୍ଚଳରେ ଦେଶୀ ମଦ ପିଇଛନ୍ତି, ଭଲ ଲାଗୁଥିଲେ ମଧ୍ୟ ତୁରନ୍ତ ନିକଟସ୍ଥ ସରକାରୀ ଡାକ୍ତରଖାନାକୁ ଯାଆନ୍ତୁ। ସେହି ସ୍ଥାନର ମଦ ଆଦୌ ପିଅନ୍ତୁ ନାହିଁ। ବାନ୍ତି, ଝାପ୍ସା ଦେଖାଯିବା କିମ୍ବା ନିଶ୍ୱାସ ନେବାରେ କଷ୍ଟ ଭଳି ଲକ୍ଷଣ ପାଇଁ ଅପେକ୍ଷା କରନ୍ତୁ ନାହିଁ। ଆଉ କିଏ ପିଇଥିଲେ ତାହା ଆପଣଙ୍କ ଗାଁର ସ୍ୱାସ୍ଥ୍ୟକର୍ମୀଙ୍କୁ ଜଣାନ୍ତୁ।"
+        }
+      }
+    },
+    "hostel_outbreak": {
+      "title": "Hostel outbreak notice",
+      "hazards": ["hostel_outbreak", "cluster"],
+      "event": "Illness cluster at a residential hostel",
+      "category": "Health",
+      "urgency": "Expected",
+      "severity": "Moderate",
+      "certainty": "Possible",
+      "response_type": "Monitor",
+      "expires_hours": 168,
+      "radius_km": 10,
+      "texts": {
+        "en": {
+          "review": "source_text",
+          "headline": "Illness reported among children at a hostel in {area}",
+          "description": "Several children at a residential hostel in {area}, {district} district have fever and other symptoms since {since}. A medical team is checking the children, the drinking water and the kitchen.",
+          "instruction": "Parents need not panic. If your child has fever, vomiting or yellow eyes, take them to the nearest health centre and tell the hostel warden. Follow the hostel staff's guidance on drinking water and hand-washing."
+        },
+        "hi": {
+          "review": "needs_review",
+          "headline": "{area} के एक छात्रावास में बच्चों के बीमार होने की सूचना",
+          "description": "{district} ज़िले के {area} में एक आवासीय छात्रावास के कई बच्चों को {since} से बुखार और अन्य लक्षण हैं। स्वास्थ्य दल बच्चों, पीने के पानी और रसोई की जाँच कर रहा है।",
+          "instruction": "अभिभावक घबराएँ नहीं। अगर आपके बच्चे को बुखार, उल्टी या आँखों में पीलापन है, तो उसे नज़दीकी स्वास्थ्य केंद्र ले जाएँ और छात्रावास के वार्डन को बताएँ। पीने के पानी और हाथ धोने के बारे में छात्रावास कर्मचारियों की सलाह मानें।"
+        },
+        "or": {
+          "review": "needs_review",
+          "headline": "{area} ର ଏକ ଛାତ୍ରାବାସରେ ପିଲାମାନେ ଅସୁସ୍ଥ ହେବାର ସୂଚନା",
+          "description": "{district} ଜିଲ୍ଲାର {area} ରେ ଥିବା ଏକ ଆବାସିକ ଛାତ୍ରାବାସର ଅନେକ ପିଲାଙ୍କୁ {since} ଠାରୁ ଜ୍ୱର ଓ ଅନ୍ୟ ଲକ୍ଷଣ ଦେଖାଦେଇଛି। ସ୍ୱାସ୍ଥ୍ୟ ଦଳ ପିଲାମାନଙ୍କୁ, ପିଇବା ପାଣି ଓ ରୋଷେଇ ଘରକୁ ଯାଞ୍ଚ କରୁଛନ୍ତି।",
+          "instruction": "ଅଭିଭାବକମାନେ ଭୟଭୀତ ହୁଅନ୍ତୁ ନାହିଁ। ଯଦି ଆପଣଙ୍କ ପିଲାର ଜ୍ୱର, ବାନ୍ତି କିମ୍ବା ଆଖି ହଳଦିଆ ହେଉଛି, ତାକୁ ନିକଟସ୍ଥ ସ୍ୱାସ୍ଥ୍ୟକେନ୍ଦ୍ରକୁ ନେଇଯାଆନ୍ତୁ ଏବଂ ଛାତ୍ରାବାସର ୱାର୍ଡେନଙ୍କୁ ଜଣାନ୍ତୁ। ପିଇବା ପାଣି ଓ ହାତ ଧୋଇବା ବିଷୟରେ ଛାତ୍ରାବାସ କର୍ମଚାରୀଙ୍କ ପରାମର୍ଶ ମାନନ୍ତୁ।"
+        }
+      }
+    },
+    "snakebite": {
+      "title": "Snakebite advice",
+      "hazards": ["snakebite"],
+      "event": "Snakebite",
+      "category": "Health",
+      "urgency": "Immediate",
+      "severity": "Severe",
+      "certainty": "Observed",
+      "response_type": "Execute",
+      "expires_hours": 24,
+      "radius_km": 15,
+      "texts": {
+        "en": {
+          "review": "source_text",
+          "headline": "Snakebite in {area}: go straight to hospital",
+          "description": "A snakebite has been reported in {area}, {district} district.",
+          "instruction": "If someone is bitten by a snake, take them straight to the nearest government hospital. Do not lose time at a traditional healer first. The first hour matters."
+        },
+        "hi": {
+          "review": "needs_review",
+          "headline": "{area} में सर्पदंश: सीधे अस्पताल जाएँ",
+          "description": "{district} ज़िले के {area} में सर्पदंश की सूचना मिली है।",
+          "instruction": "अगर किसी को साँप ने काटा है, तो उसे सीधे नज़दीकी सरकारी अस्पताल ले जाएँ। पहले ओझा या झाड़-फूंक करने वाले के पास समय न गँवाएँ। पहला घंटा सबसे ज़रूरी है।"
+        },
+        "or": {
+          "review": "needs_review",
+          "headline": "{area} ରେ ସାପ କାମୁଡ଼ା: ସିଧା ଡାକ୍ତରଖାନା ଯାଆନ୍ତୁ",
+          "description": "{district} ଜିଲ୍ଲାର {area} ରେ ସାପ କାମୁଡ଼ିବାର ସୂଚନା ମିଳିଛି।",
+          "instruction": "କାହାକୁ ସାପ କାମୁଡ଼ିଲେ ତାଙ୍କୁ ସିଧା ନିକଟସ୍ଥ ସରକାରୀ ଡାକ୍ତରଖାନାକୁ ନେଇଯାଆନ୍ତୁ। ପ୍ରଥମେ ଗୁଣିଆ କିମ୍ବା ଝାଡ଼ଫୁଙ୍କ ପାଖରେ ସମୟ ନଷ୍ଟ କରନ୍ତୁ ନାହିଁ। ପ୍ରଥମ ଘଣ୍ଟା ସବୁଠାରୁ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ।"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "_note": "Sample reports for the intake screen and the tests. All simulated.",
+  "samples": [
+    {
+      "key": "simulia-1",
+      "group": "Simulia test reports",
+      "label": "Health worker, Simulia block",
+      "source": "health_worker",
+      "channel": "voice",
+      "text": "ASHA calling from Simulia block, Balasore district. Four men who drank country liquor last night are vomiting and cannot see properly. One is unconscious."
+    },
+    {
+      "key": "simulia-2",
+      "group": "Simulia test reports",
+      "label": "Ambulance log, Khaira block",
+      "source": "ambulance",
+      "channel": "text",
+      "text": "108 ambulance log, Khaira block, Balasore: picked up two patients with vomiting and blurred vision after drinking country liquor yesterday evening. Taking them to the health centre."
+    },
+    {
+      "key": "simulia-3",
+      "group": "Simulia test reports",
+      "label": "Health centre, Simulia",
+      "source": "hospital",
+      "channel": "text",
+      "text": "Simulia community health centre, Balasore: six patients admitted since morning with vomiting, breathlessness and loss of vision after drinking liquor from the same seller. One death."
+    },
+    {
+      "key": "village-feast",
+      "group": "Other examples",
+      "label": "Health worker, village feast",
+      "source": "health_worker",
+      "channel": "text",
+      "text": "ANM reporting from Soro block, Balasore: seven people have loose motion and vomiting since this morning after a wedding feast in the village yesterday."
+    },
+    {
+      "key": "snakebite",
+      "group": "Other examples",
+      "label": "Partner app, snakebite",
+      "source": "partner_app",
+      "channel": "api",
+      "hazard_hint": "snakebite",
+      "text": "Snakebite reported: a farm worker was bitten on the foot by a snake in a paddy field near Remuna, Balasore, twenty minutes ago."
+    },
+    {
+      "key": "hindi",
+      "group": "Other examples",
+      "label": "Hindi, transliterated",
+      "source": "citizen",
+      "channel": "text",
+      "text": "Balasore ke Khaira block me teen logon ko desi daru peene ke baad ulti aur dhundhla dikhai de raha hai, ek behosh hai."
+    },
+    {
+      "key": "odia",
+      "group": "Other examples",
+      "label": "Odia",
+      "source": "health_worker",
+      "channel": "text",
+      "text": "ସୋନପୁର ଛାତ୍ରାବାସରେ ୮ ଜଣ ପିଲାଙ୍କୁ ଜ୍ୱର ଓ ବାନ୍ତି ହେଉଛି, ଆଖି ହଳଦିଆ ଦେଖାଯାଉଛି।"
+    }
+  ]
+}
