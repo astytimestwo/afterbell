@@ -201,6 +201,10 @@ class OfficialAlert(SQLModel, table=True):
     is_odisha: bool = Field(default=False, index=True)
     districts: list[str] = Field(default_factory=list, sa_column=Column(JSON, nullable=False))
     detail_fetched: bool = False
+    category: str | None = None  # CAP category of the English info block (Met, Health ...)
+    etag: str | None = None  # sent back as If-None-Match, as SACHET's integration guide asks
+    in_odisha_feed: bool = False  # seen on the Odisha feed page
+    in_india_feed: bool = Field(default=False, index=True)  # seen on the all-India feed page
 
 
 class OutbreakHistory(SQLModel, table=True):

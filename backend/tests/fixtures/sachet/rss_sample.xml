@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written test fixture in RSS 2.0 form. Not real feed data: SACHET currently serves an HTML page. -->
+<rss version="2.0">
+  <channel>
+    <title>Hand-written RSS fixture</title>
+    <link>https://sachet.ndma.gov.in/cap_public_website/rss/rss_odisha.xml</link>
+    <description>Used to test the parser's RSS fallback.</description>
+    <item>
+      <title>Hand-written test item naming Balasore, Odisha</title>
+      <link>https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1000000000000012</link>
+      <pubDate>Sat, 21 Nov 2026 12:45:09 GMT</pubDate>
+    </item>
+    <item>
+      <title>Hand-written test item naming Patna</title>
+      <link>https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1000000000000016</link>
+      <pubDate>Sat, 12 Dec 2026 11:59:13 GMT</pubDate>
+    </item>
+    <item>
+      <title>Hand-written test item linking to another host (must be skipped)</title>
+      <link>https://example.invalid/cap_public_website/FetchXMLFile?identifier=1000000000000099</link>
+      <pubDate>Sat, 12 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

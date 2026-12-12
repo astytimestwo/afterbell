@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api import operator, public
+from app.api import alerts, operator, public
 from app.core.config import FRONTEND_DIST, get_settings
 from app.core.db import get_engine, init_db
 from app.core.security import MAX_JSON_BYTES, MAX_UPLOAD_BYTES, apply_security_headers
@@ -42,7 +42,7 @@ national outbreak reports, the official alert feed, facility names and locations
 def _optional_routers() -> list:
     """Routers for later milestones are added here as they land."""
     routers = []
-    for name in ("alerts", "replay", "history", "voice"):
+    for name in ("replay", "history", "voice"):
         with suppress(ImportError):
             module = __import__(f"app.api.{name}", fromlist=["router"])
             routers.append(module.router)
@@ -136,6 +136,7 @@ def create_app() -> FastAPI:
 
     app.include_router(public.router)
     app.include_router(operator.router)
+    app.include_router(alerts.router)
     for router in _optional_routers():
         app.include_router(router)
 
