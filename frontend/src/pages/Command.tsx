@@ -2,6 +2,7 @@ import { PlayCircle } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { BandTag, DataBadge, SeverityTag } from "../components/Badges";
+import { BriefingPanel } from "../components/Briefing";
 import { DistrictMap, type MapMode } from "../components/DistrictMap";
 import { LiveClock } from "../components/LiveClock";
 import { OfficialAlertsPanel } from "../components/OfficialAlerts";
@@ -169,8 +170,9 @@ export default function Command() {
         </div>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
         <OfficialAlertsPanel />
+        <BriefingPanel />
       </div>
     </div>
   );

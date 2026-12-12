@@ -50,6 +50,63 @@ function errorText(err: unknown): string {
   return "Could not reach the server.";
 }
 
+/** A recorded voice note in Hindi or English becomes text in the report box. Needs a Gnani key on the server. */
+function VoiceNote({ enabled, operator, onText }: { enabled: boolean; operator: boolean; onText: (text: string) => void }) {
+  const [lang, setLang] = useState("hi");
+  const [state, setState] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  if (!enabled) {
+    return <p className="text-xs text-muted">Voice notes are off: there is no Gnani key on this server. Type the report instead.</p>;
+  }
+  const upload = async (file: File | undefined) => {
+    if (!file) return;
+    setBusy(true);
+    setState("Reading the voice note…");
+    try {
+      const form = new FormData();
+      form.append("audio_file", file);
+      form.append("lang", lang);
+      const response = await fetch("/api/v1/voice/transcribe", { method: "POST", body: form, credentials: "same-origin", headers: { "X-Sanket-Request": "1" } });
+      const body = (await response.json().catch(() => null)) as { transcript?: string; detail?: string } | null;
+      if (!response.ok || !body?.transcript) throw new Error(body?.detail ?? "The voice note could not be read.");
+      onText(body.transcript);
+      setState("Voice note added to the report box. Check it before sending.");
+    } catch (err) {
+      setState(err instanceof Error ? err.message : "The voice note could not be read.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="rounded border border-line bg-paper px-3 py-2.5">
+      <p className="text-[13px] font-medium text-ink">Or add a voice note</p>
+      <p className="mt-0.5 text-xs text-muted">Hindi or English, up to 30 seconds, read by Gnani. Odia speech is not supported.</p>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <select className="rounded border border-line-strong bg-card px-2 py-1 text-[13px]" value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language of the voice note">
+          <option value="hi">Hindi</option>
+          <option value="en">English</option>
+        </select>
+        <input
+          type="file"
+          accept="audio/*"
+          capture
+          disabled={busy || !operator}
+          aria-label="Record or choose a voice note"
+          className="max-w-full text-[13px] file:mr-2 file:rounded file:border file:border-line-strong file:bg-card file:px-2 file:py-1 file:text-[13px] file:font-medium file:text-navy"
+          onChange={(e) => void upload(e.target.files?.[0])}
+        />
+      </div>
+      {!operator && <p className="mt-1.5 text-xs text-muted">Voice notes need operator sign-in.</p>}
+      {state && (
+        <p className="mt-1.5 text-xs text-ink" role="status">
+          {state}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function FreeTextReport() {
   const { operator } = useSession();
   const samples = useApi<Samples>("/samples");
@@ -120,6 +177,14 @@ function FreeTextReport() {
               ))}
             </select>
           </div>
+          <VoiceNote
+            enabled={Boolean(meta.data?.modes.voice.gnani)}
+            operator={operator}
+            onText={(value) => {
+              setText(value);
+              setHint(undefined);
+            }}
+          />
           {error && (
             <p className="rounded border border-critical bg-critical-soft px-3 py-2 text-sm text-critical" role="alert">
               {error}
