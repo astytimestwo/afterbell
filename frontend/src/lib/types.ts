@@ -268,3 +268,48 @@ export type SignalResult = {
   is_simulated: boolean;
   stored: boolean;
 };
+
+/** GET /readiness: every district against every hazard, one full panel per cell. */
+export type ReadinessBoardRow = {
+  district: string;
+  lat: number | null;
+  lon: number | null;
+  hazards: Record<string, ReadinessPanelData>;
+};
+
+export type ReadinessBoard = {
+  hazards: { key: string; label: string }[];
+  districts: ReadinessBoardRow[];
+  reach_km: number;
+  is_simulated: boolean;
+  note: string;
+};
+
+/** One row of GET /audit: an AI call and what the gateway reported about it. */
+export type AiCall = {
+  id: number;
+  at: string;
+  purpose: string;
+  backend: string;
+  model_requested: string | null;
+  model_answered: string | null;
+  input_hash: string;
+  local_redactions: { kind: string; count: number }[];
+  cache_hit: boolean | null;
+  gateway_fields_masked: string[] | null;
+  receipt_signature: string | null;
+  receipt_signing_key_id: string | null;
+  ok: boolean;
+  error: string | null;
+  latency_ms: number | null;
+  signal_id: string | null;
+};
+
+export type AuditLog = {
+  total_calls: number;
+  signals_by_extraction_mode: Record<string, number>;
+  llm_enabled: boolean;
+  calls: AiCall[];
+};
+
+export type LearningLoop = { queued: number; label: string; note: string };
