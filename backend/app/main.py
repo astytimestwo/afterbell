@@ -16,7 +16,7 @@ from sqlmodel import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api import operator, public
-from app.core.config import FRONTEND_DIST, get_settings
+from app.core.config import FRONTEND_DIST, REPO_ROOT, get_settings
 from app.core.db import get_engine, init_db
 from app.core.security import MAX_JSON_BYTES, MAX_UPLOAD_BYTES, apply_security_headers
 from app.core.timeutil import utcnow
@@ -142,6 +142,11 @@ def create_app() -> FastAPI:
     @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
     async def api_not_found(rest: str):
         raise HTTPException(404, "No such endpoint.")
+
+    partner = REPO_ROOT / "examples" / "partner-app"
+    if (partner / "index.html").exists():
+        # The partner example: a separate tiny client served from the same host.
+        app.mount("/partner-app", StaticFiles(directory=partner, html=True), name="partner-app")
 
     _mount_frontend(app)
     return app

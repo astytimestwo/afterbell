@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Partner example: snakebite report to the Sanket hub</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <p class="ribbon">Example partner app for a prototype. Not an official service. Stock figures are simulated.</p>
+    <main>
+      <h1>Snakebite report</h1>
+      <p class="lead">
+        A tiny client that sends one report to the Sanket hub and shows the routing answer: the nearest facility with anti-venom and a ventilator. Any
+        app can do the same with two calls.
+      </p>
+
+      <form id="report">
+        <fieldset>
+          <legend>Hub</legend>
+          <label for="base">Hub address</label>
+          <input id="base" type="url" placeholder="https://your-sanket-host" autocomplete="off" />
+          <label for="key">API key <span class="hint">leave empty for a dry run that stores nothing</span></label>
+          <input id="key" type="password" autocomplete="off" />
+        </fieldset>
+
+        <fieldset>
+          <legend>The bite</legend>
+          <label for="text">What happened</label>
+          <textarea id="text" rows="3">Snakebite reported: a farm worker was bitten on the foot by a snake in a paddy field, twenty minutes ago.</textarea>
+          <div class="row">
+            <div>
+              <label for="lat">Latitude</label>
+              <input id="lat" type="number" step="0.0001" min="17.5" max="22.8" value="21.5516" />
+            </div>
+            <div>
+              <label for="lon">Longitude</label>
+              <input id="lon" type="number" step="0.0001" min="81.2" max="87.7" value="86.8718" />
+            </div>
+          </div>
+          <div class="buttons">
+            <button type="button" id="locate" class="quiet">Use my location</button>
+            <button type="button" class="quiet" data-lat="21.5516" data-lon="86.8718">Near Remuna, Balasore</button>
+            <button type="button" class="quiet" data-lat="20.8454" data-lon="83.9091">Near Sonepur, Subarnapur</button>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="send">Send to the hub</button>
+        <p id="status" role="status"></p>
+      </form>
+
+      <section id="answer" hidden>
+        <h2>Routing answer</h2>
+        <p id="summary"></p>
+        <ol id="facilities"></ol>
+        <p id="incident"></p>
+        <p class="note">Stock figures are simulated. Hospital names and locations are real (OpenStreetMap). Distances are straight-line.</p>
+      </section>
+
+      <section>
+        <h2>The two calls</h2>
+        <pre id="calls"></pre>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

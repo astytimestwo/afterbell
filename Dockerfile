@@ -22,6 +22,7 @@ RUN pip install -r backend/requirements.txt
 
 COPY backend/app backend/app
 COPY backend/scripts backend/scripts
+COPY examples/partner-app examples/partner-app
 COPY --from=frontend /build/frontend/dist frontend/dist
 
 # Run as an unprivileged user. backend/var holds the SQLite file and is rebuilt on every start.

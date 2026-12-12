@@ -113,3 +113,12 @@ def test_preview_stores_nothing(client, samples):
     assert body["stored"] is False and body["flagged"] and body["rule"]["rule_id"] == "methanol"
     assert body["routing"]["gap"] is True
     assert client.get("/api/v1/incidents").json()["incidents"] == before
+
+
+def test_partner_example_page_is_served(client):
+    page = client.get("/partner-app/")
+    assert page.status_code == 200 and "Snakebite report" in page.text
+    assert client.get("/partner-app/app.js").status_code == 200
+    # The page has no inline script, so the strict content policy applies to it too.
+    assert "<script>" not in page.text
+    assert "script-src 'self'" in page.headers["content-security-policy"]
