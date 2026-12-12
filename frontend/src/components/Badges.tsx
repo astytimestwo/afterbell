@@ -6,15 +6,15 @@ import type { Severity } from "../lib/types";
 export function DataBadge({ simulated, className = "" }: { simulated: boolean; className?: string }) {
   return simulated ? (
     <span
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] border border-dashed border-accent-ink px-1.5 py-px text-[11px] font-semibold leading-4 text-accent-ink ${className}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded border border-dashed border-muted px-1.5 py-px text-xs font-medium leading-4 text-muted ${className}`}
       title="Simulated: invented for the prototype, not a fact"
     >
-      <span className="h-1.5 w-1.5 rounded-full border border-accent-ink" aria-hidden />
+      <span className="h-1.5 w-1.5 rounded-full border border-muted" aria-hidden />
       Simulated
     </span>
   ) : (
     <span
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] border border-navy px-1.5 py-px text-[11px] font-semibold leading-4 text-navy ${className}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded border border-navy px-1.5 py-px text-xs font-medium leading-4 text-navy ${className}`}
       title="Real: taken from a published source"
     >
       <span className="h-1.5 w-1.5 rounded-full bg-navy" aria-hidden />
@@ -24,17 +24,17 @@ export function DataBadge({ simulated, className = "" }: { simulated: boolean; c
 }
 
 const SEVERITY: Record<Severity, { label: string; text: string; bg: string; icon: ReactNode }> = {
-  critical: { label: "Critical", text: "text-critical", bg: "bg-critical-soft", icon: <OctagonAlert size={14} aria-hidden /> },
-  high: { label: "High", text: "text-high", bg: "bg-high-soft", icon: <TriangleAlert size={14} aria-hidden /> },
-  moderate: { label: "Moderate", text: "text-moderate", bg: "bg-moderate-soft", icon: <CircleAlert size={14} aria-hidden /> },
-  low: { label: "Low", text: "text-low", bg: "bg-low-soft", icon: <Info size={14} aria-hidden /> },
+  critical: { label: "Critical", text: "text-critical", bg: "bg-critical-soft", icon: <OctagonAlert size={16} aria-hidden /> },
+  high: { label: "High", text: "text-high", bg: "bg-high-soft", icon: <TriangleAlert size={16} aria-hidden /> },
+  moderate: { label: "Moderate", text: "text-moderate", bg: "bg-moderate-soft", icon: <CircleAlert size={16} aria-hidden /> },
+  low: { label: "Low", text: "text-low", bg: "bg-low-soft", icon: <Info size={16} aria-hidden /> },
 };
 
 /** Severity is never colour alone: an icon shape and the word go with it. */
 export function SeverityTag({ severity, className = "" }: { severity: Severity; className?: string }) {
   const s = SEVERITY[severity] ?? SEVERITY.low;
   return (
-    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] px-1.5 py-0.5 text-xs font-semibold ${s.text} ${s.bg} ${className}`}>
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-medium ${s.text} ${s.bg} ${className}`}>
       {s.icon}
       {s.label}
     </span>
@@ -65,7 +65,7 @@ const BAND: Record<string, { text: string; bg: string }> = {
 export function BandTag({ band, score }: { band: string; score?: number }) {
   const b = BAND[band] ?? BAND["Partly ready"];
   return (
-    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] px-1.5 py-0.5 text-xs font-semibold ${b.text} ${b.bg}`}>
+    <span className={`inline-flex items-center gap-2 whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-medium ${b.text} ${b.bg}`}>
       {score !== undefined && <span className="tabular">{score}</span>}
       {band}
     </span>
@@ -85,7 +85,7 @@ export function ModeChip({ children, tone = "plain" }: { children: ReactNode; to
     live: "border-ok text-ok",
     warn: "border-high text-high",
   };
-  return <span className={`inline-flex items-center rounded-[3px] border px-1.5 py-px text-[11px] font-medium leading-4 ${tones[tone]}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded border px-1.5 py-px text-xs font-medium leading-4 ${tones[tone]}`}>{children}</span>;
 }
 
 export function SourceLink({ href, children }: { href: string; children: ReactNode }) {

@@ -19,8 +19,8 @@ export function Panel({
   return (
     <section id={id} className={`min-w-0 rounded-md border border-line bg-card ${className}`}>
       {(title || aside) && (
-        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line px-4 py-2.5">
-          <h2 className="text-[15px] font-semibold">{title}</h2>
+        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line px-4 py-3">
+          <h2 className="text-base font-medium">{title}</h2>
           {aside && <div className="flex flex-wrap items-center gap-2 text-xs text-muted">{aside}</div>}
         </header>
       )}
@@ -33,8 +33,8 @@ export function PageHeader({ title, lead, aside }: { title: string; lead?: React
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="max-w-3xl">
-        <h1 className="text-2xl font-semibold sm:text-[28px]">{title}</h1>
-        {lead && <p className="mt-1.5 text-[15px] text-muted">{lead}</p>}
+        <h1 className="text-2xl font-medium sm:text-[28px]">{title}</h1>
+        {lead && <p className="mt-2 text-base text-muted">{lead}</p>}
       </div>
       {aside}
     </div>

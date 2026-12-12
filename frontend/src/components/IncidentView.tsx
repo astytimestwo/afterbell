@@ -1,7 +1,7 @@
 // The incident page body. The live incident page and the Simulia replay both render
 // this component, so the replay shows exactly what an operator would see.
 
-import { Check, Download, FileText, MapPin, Square } from "lucide-react";
+import { Check, Download, FileText, MapPin } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useNow } from "../lib/clock";
@@ -57,16 +57,16 @@ function ClockTrack({ clock }: { clock: ClockStage[] }) {
         const reached = Boolean(stage.at);
         return (
           <li key={stage.stage} className={`border-t-[3px] pt-2 ${reached ? (index === lastReached ? "border-accent" : "border-navy") : "border-line"}`}>
-            <p className={`text-xs font-semibold leading-tight ${reached ? "text-navy" : "text-muted"}`}>{stage.label}</p>
+            <p className={`text-xs font-medium leading-tight ${reached ? "text-navy" : "text-muted"}`}>{stage.label}</p>
             {reached ? (
-              <p className="tabular mt-0.5 text-xs text-ink">
+              <p className="tabular mt-1 text-xs text-ink">
                 {formatIstTime(stage.at)}
                 <span className="ml-1 text-muted">
                   {stage.minutes_from_first_signal === 0 ? "start" : `+${formatMinutes(stage.minutes_from_first_signal)}`}
                 </span>
               </p>
             ) : (
-              <p className="mt-0.5 text-xs text-muted">Not yet</p>
+              <p className="mt-1 text-xs text-muted">Not yet</p>
             )}
           </li>
         );
@@ -86,26 +86,26 @@ function TaskRow({ task, actions, nowMs, closed }: { task: TaskItem; actions?: I
           disabled={actions.busy || closed}
           aria-pressed={done}
           aria-label={done ? `Reopen: ${task.title}` : `Mark done: ${task.title}`}
-          className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok bg-ok text-white" : "border-line-strong bg-card text-transparent hover:border-navy"}`}
+          className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok bg-ok text-white" : "border-line-strong bg-card text-transparent hover:border-navy"}`}
         >
-          <Check size={14} strokeWidth={3} aria-hidden />
+          <Check size={16} aria-hidden />
         </button>
       ) : (
-        <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok bg-ok text-white" : "border-line-strong text-line-strong"}`}>
-          {done ? <Check size={14} strokeWidth={3} aria-hidden /> : <Square size={0} aria-hidden />}
+        <span className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok bg-ok text-white" : "border-line-strong text-line-strong"}`}>
+          {done && <Check size={16} aria-hidden />}
         </span>
       )}
       <div className="min-w-0 flex-1">
         <p className={`text-sm font-medium leading-snug ${done ? "text-muted line-through decoration-line-strong" : "text-ink"}`}>{task.title}</p>
-        {task.detail && <p className="mt-0.5 text-[13px] leading-snug text-muted">{task.detail}</p>}
-        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted">
+        {task.detail && <p className="mt-1 text-[13px] leading-snug text-muted">{task.detail}</p>}
+        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
           <span>Owner: {task.owner_role}</span>
           {done ? (
             <span className="font-medium text-ok">
               Done {formatIstTime(task.done_at)} by {task.done_by}
             </span>
           ) : (
-            <span className={overdue ? "font-semibold text-critical" : ""}>
+            <span className={overdue ? "font-medium text-critical" : ""}>
               {overdue ? "Overdue: " : ""}
               {relativeDue(task.due_at, nowMs)} ({formatIstTime(task.due_at)})
             </span>
@@ -146,23 +146,23 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
   };
 
   return (
-    <div className="rounded border border-dashed border-accent-ink">
-      <div className="flex flex-wrap items-center gap-2 border-b border-dashed border-accent-ink bg-accent-soft px-3 py-2 text-xs">
-        <span className="font-semibold text-accent-ink">Exercise draft. Not sent anywhere.</span>
+    <div className="rounded border border-dashed border-muted">
+      <div className="flex flex-wrap items-center gap-2 border-b border-dashed border-muted bg-paper px-3 py-2 text-xs">
+        <span className="font-medium text-navy">Exercise draft, not sent anywhere</span>
         <ModeChip tone={alert.status === "approved" ? "live" : "plain"}>
           {alert.status === "approved" ? `Approved by operator ${formatIstTime(alert.approved_at)}` : "Draft, awaiting operator approval"}
         </ModeChip>
         <span className="text-muted">Drafted {formatIst(alert.created_at)}</span>
       </div>
       <div className="p-3">
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Alert language">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Alert language">
           {order.map((code) => (
             <button
               key={code}
               role="tab"
               aria-selected={language === code}
               onClick={() => setLanguage(code)}
-              className={`rounded border px-2.5 py-1 text-[13px] font-medium ${
+              className={`rounded border px-3 py-1 text-[13px] font-medium ${
                 language === code ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"
               }`}
             >
@@ -173,9 +173,9 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
         </div>
         {text && (
           <div lang={language} role="tabpanel" className="mt-3 max-w-2xl">
-            <p className="text-[15px] font-semibold leading-snug text-ink">{text.headline}</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-ink">{text.description}</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-ink">{text.instruction}</p>
+            <p className="text-base font-medium leading-snug text-ink">{text.headline}</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink">{text.description}</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink">{text.instruction}</p>
             {language === "or" && (
               <p lang="en" className="mt-2 text-xs text-muted">
                 Audio is not available for Odia: neither Gnani nor the free speech library we tried has an Odia voice. The text is shown instead.
@@ -184,17 +184,17 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
           </div>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-2 border-t border-dashed border-accent-ink px-3 py-2">
+      <div className="flex flex-wrap items-center gap-2 border-t border-dashed border-muted px-3 py-2">
         <button className="btn btn-quiet !py-1 !text-xs" onClick={() => void toggleCap()}>
-          <FileText size={14} aria-hidden /> {showCap ? "Hide the CAP 1.2 file" : "Show the CAP 1.2 file"}
+          <FileText size={16} aria-hidden /> {showCap ? "Hide the CAP 1.2 file" : "Show the CAP 1.2 file"}
         </button>
         {capXml ? (
           <button className="btn btn-quiet !py-1 !text-xs" onClick={downloadFromMemory}>
-            <Download size={14} aria-hidden /> Download CAP file
+            <Download size={16} aria-hidden /> Download CAP file
           </button>
         ) : (
           <a className="btn btn-quiet !py-1 !text-xs no-underline" href={`/api/v1/alerts/${alert.id}/cap.xml`}>
-            <Download size={14} aria-hidden /> Download CAP file
+            <Download size={16} aria-hidden /> Download CAP file
           </a>
         )}
         {actions && alert.status !== "approved" && (
@@ -205,7 +205,7 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
         <span className="text-xs text-muted">Format-ready for the official channel. Status is Exercise; only authorised agencies can publish there.</span>
       </div>
       {showCap && (
-        <pre className="max-h-80 overflow-auto border-t border-dashed border-accent-ink bg-navy-50 p-3 text-[11.5px] leading-relaxed text-ink" tabIndex={0}>
+        <pre className="max-h-80 overflow-auto border-t border-dashed border-muted bg-navy-50 p-3 text-xs leading-relaxed text-ink" tabIndex={0}>
           {loadedCap ?? "Loading…"}
         </pre>
       )}
@@ -254,9 +254,9 @@ export function IncidentView({
               <DataBadge simulated={data.is_simulated} />
               <ModeChip tone={closed ? "plain" : "warn"}>{closed ? "Closed" : "Open"}</ModeChip>
             </div>
-            <h1 className="mt-2 text-2xl font-semibold leading-tight sm:text-[28px]">{data.title}</h1>
-            <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-sm text-muted">
-              <MapPin size={15} aria-hidden /> {placeLine(data)}
+            <h1 className="mt-2 text-2xl font-medium leading-tight sm:text-[28px]">{data.title}</h1>
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted">
+              <MapPin size={16} aria-hidden /> {placeLine(data)}
             </p>
             <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
               <Fact label="People ill" value={<span className="tabular">{data.total_ill}</span>} />
@@ -270,7 +270,7 @@ export function IncidentView({
             <LiveClock since={data.first_signal_at} until={data.closed_at} size="lg" frozenAtMs={replayNowMs} />
           </div>
         </div>
-        <div className="border-t border-line px-4 py-3.5 sm:px-5">
+        <div className="border-t border-line px-4 py-4 sm:px-5">
           <ClockTrack clock={data.clock} />
         </div>
       </section>
@@ -278,12 +278,12 @@ export function IncidentView({
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(380px,460px)]">
         <div className="min-w-0 space-y-5">
           <Panel title="Why was this flagged?" aside={<ModeChip>{data.flag.basis}</ModeChip>}>
-            <p className="text-sm font-semibold text-navy">{data.flag.label}</p>
+            <p className="text-sm font-medium text-navy">{data.flag.label}</p>
             <p className="mt-1 text-[13px] text-muted">Rule: {data.flag.rule_text}</p>
             <ul className="mt-3 space-y-1">
               {data.flag.matched.map((line) => (
                 <li key={line} className="flex gap-2 text-sm text-ink">
-                  <Check size={16} className="mt-0.5 shrink-0 text-accent-ink" aria-hidden />
+                  <Check size={16} className="mt-0.5 shrink-0 text-muted" aria-hidden />
                   {line}
                 </li>
               ))}
@@ -299,21 +299,21 @@ export function IncidentView({
             title="Likely cause"
             aside={<ModeChip>{cause.source === "rule" ? "Set by a rule" : cause.source === "model" ? `Cause model: ${cause.backend}` : "No suggestion"}</ModeChip>}
           >
-            <p className="text-base font-semibold text-navy">{cause.label}</p>
+            <p className="text-base font-medium text-navy">{cause.label}</p>
             {cause.detail && <p className="mt-1 text-[13px] text-muted">{cause.detail}</p>}
             {cause.top && cause.top.length > 0 && (
-              <ul className="mt-3 space-y-1.5">
+              <ul className="mt-3 space-y-2">
                 {cause.top.map((item) => (
                   <li key={item.group} className="grid grid-cols-[minmax(0,1fr)_3.2rem] items-center gap-3 text-[13px]">
                     <div>
                       <div className="flex justify-between gap-3">
                         <span className="text-ink">{item.label}</span>
                       </div>
-                      <div className="mt-1 h-1.5 rounded-full bg-navy-50" aria-hidden>
-                        <div className="h-1.5 rounded-full bg-navy-500" style={{ width: `${Math.round(item.probability * 100)}%` }} />
+                      <div className="mt-1 h-1 rounded-full bg-navy-50" aria-hidden>
+                        <div className="h-1 rounded-full bg-navy-500" style={{ width: `${Math.round(item.probability * 100)}%` }} />
                       </div>
                     </div>
-                    <span className="tabular text-right font-semibold text-navy">{Math.round(item.probability * 100)}%</span>
+                    <span className="tabular text-right font-medium text-navy">{Math.round(item.probability * 100)}%</span>
                   </li>
                 ))}
               </ul>
@@ -337,7 +337,7 @@ export function IncidentView({
           >
             <div className="border-b border-line px-4 py-3">
               <p className="text-sm text-ink">{data.playbook.summary}</p>
-              <p className="mt-1.5 text-xs font-medium text-accent-ink">{data.playbook.clinician_note}</p>
+              <p className="mt-2 text-xs font-medium text-navy">{data.playbook.clinician_note}</p>
             </div>
             <ul className="divide-y divide-line">
               {data.tasks.map((task) => (
@@ -345,7 +345,7 @@ export function IncidentView({
               ))}
             </ul>
             {data.playbook.sources.length > 0 && (
-              <p className="border-t border-line px-4 py-2.5 text-xs text-muted">
+              <p className="border-t border-line px-4 py-3 text-xs text-muted">
                 Sources:{" "}
                 {data.playbook.sources.map((source, index) => (
                   <span key={source.url}>
@@ -372,10 +372,10 @@ export function IncidentView({
                 Everyone who drank from the same source, including people who feel well. {data.recall.note}
               </p>
               {data.recall.total === 0 ? (
-                <p className="px-4 py-3 text-sm text-ink">No one is on the list yet.</p>
+                <p className="px-4 py-3 text-sm text-ink">No one is on the list yet</p>
               ) : (
                 <>
-                  <p className="flex flex-wrap gap-x-5 gap-y-1 px-4 py-2.5 text-[13px]">
+                  <p className="flex flex-wrap gap-x-5 gap-y-1 px-4 py-3 text-[13px]">
                     {(Object.keys(CONTACT_LABELS) as RecallPerson["contact_status"][]).map((status) => (
                       <span key={status}>
                         {CONTACT_LABELS[status]}: <strong className="tabular">{data.recall.by_status[status] ?? 0}</strong>
@@ -386,19 +386,19 @@ export function IncidentView({
                     <table className="w-full text-left text-[13px]">
                       <thead className="sticky top-0 bg-card text-xs text-muted">
                         <tr className="border-b border-line">
-                          <th className="px-4 py-1.5 font-medium">Person</th>
-                          <th className="py-1.5 pr-3 font-medium">Phone</th>
-                          <th className="py-1.5 pr-3 font-medium">Village</th>
-                          <th className="py-1.5 pr-4 font-medium">Contact status</th>
+                          <th className="px-4 py-2 font-medium">Person</th>
+                          <th className="py-2 pr-3 font-medium">Phone</th>
+                          <th className="py-2 pr-3 font-medium">Village</th>
+                          <th className="py-2 pr-4 font-medium">Contact status</th>
                         </tr>
                       </thead>
                       <tbody>
                         {data.recall.people.map((person) => (
                           <tr key={person.id} className="border-b border-line last:border-0">
-                            <td className="px-4 py-1.5 text-ink">{person.label}</td>
-                            <td className="tabular py-1.5 pr-3 text-muted">{person.phone}</td>
-                            <td className="py-1.5 pr-3 text-ink">{person.village}</td>
-                            <td className="py-1.5 pr-4">
+                            <td className="px-4 py-2 text-ink">{person.label}</td>
+                            <td className="tabular py-2 pr-3 text-muted">{person.phone}</td>
+                            <td className="py-2 pr-3 text-ink">{person.village}</td>
+                            <td className="py-2 pr-4">
                               {actions && !closed ? (
                                 <select
                                   className="rounded border border-line-strong bg-card px-1.5 py-0.5 text-[13px]"
@@ -427,7 +427,7 @@ export function IncidentView({
                 </>
               )}
               {actions && !closed && (
-                <div className="border-t border-line px-4 py-2.5">
+                <div className="border-t border-line px-4 py-3">
                   <button className="btn btn-quiet !py-1 !text-xs" disabled={actions.busy} onClick={() => actions.onAddRecall(5)}>
                     Add 5 synthetic people
                   </button>
@@ -461,7 +461,7 @@ export function IncidentView({
               {data.signals.map((signal) => (
                 <li key={signal.id} className="px-4 py-3">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-                    <span className="font-semibold text-navy">{signal.source_label}</span>
+                    <span className="font-medium text-navy">{signal.source_label}</span>
                     <span>{formatIst(signal.received_at)}</span>
                     <DataBadge simulated={signal.is_simulated} />
                     <ModeChip>{signal.extraction_mode === "llm" ? "Read by LLM" : "Read by rules"}</ModeChip>
@@ -469,8 +469,8 @@ export function IncidentView({
                       <ModeChip>Masked: {signal.redactions.map((r) => `${r.count} ${r.kind}`).join(", ")}</ModeChip>
                     )}
                   </div>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink">{signal.text}</p>
-                  <p className="mt-1.5 text-xs text-muted">
+                  <p className="mt-2 text-sm leading-relaxed text-ink">{signal.text}</p>
+                  <p className="mt-2 text-xs text-muted">
                     Read as: {signal.number_ill ?? "count not stated"} ill{signal.deaths ? `, ${signal.deaths} dead` : ""}; exposure{" "}
                     {signal.extracted.exposure.replace(/_/g, " ")}; symptoms {signal.symptom_labels.join(", ").toLowerCase() || "not stated"}
                     {signal.block || signal.district ? `; place ${[signal.block, signal.district].filter(Boolean).join(", ")}` : ""}.
@@ -490,7 +490,7 @@ export function IncidentView({
             <Panel title="Routing advice" aside={<DataBadge simulated />}>
               <p className="text-sm font-medium text-ink">{data.routing.summary}</p>
               {data.routing.facilities.length > 0 && (
-                <ol className="mt-2.5 space-y-2">
+                <ol className="mt-3 space-y-2">
                   {data.routing.facilities.map((f, index) => (
                     <li key={`${f.facility}-${f.item}-${index}`} className="border-l-2 border-navy-200 pl-3 text-[13px]">
                       <p className="font-medium text-ink">
@@ -538,8 +538,8 @@ export function IncidentView({
           >
             <ol className="max-h-[440px] divide-y divide-line overflow-auto">
               {data.timeline.map((event, index) => (
-                <li key={`${event.at}-${index}`} className="grid grid-cols-[3.4rem_minmax(0,1fr)] gap-3 px-4 py-2.5">
-                  <span className="tabular text-xs font-semibold text-navy">{formatIstTime(event.at)}</span>
+                <li key={`${event.at}-${index}`} className="grid grid-cols-[3.4rem_minmax(0,1fr)] gap-3 px-4 py-3">
+                  <span className="tabular text-xs font-medium text-navy">{formatIstTime(event.at)}</span>
                   <div className="min-w-0">
                     <p className="text-[13px] font-medium leading-snug text-ink">{event.stage === "note" ? event.note : event.label}</p>
                     <p className="text-xs leading-snug text-muted">
@@ -571,7 +571,7 @@ export function IncidentView({
             </Panel>
           )}
           {!actions && signedOutHint && !closed && (
-            <p className="text-xs text-muted">Sign in as operator (bottom of the left rail) to tick tasks, update the recall list or draft the alert.</p>
+            <p className="text-xs text-muted">Sign in as operator (bottom of the left rail) to tick tasks, update the recall list or draft the alert</p>
           )}
         </div>
       </div>

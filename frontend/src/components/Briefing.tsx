@@ -58,20 +58,20 @@ export function BriefingPanel() {
         </>
       }
     >
-      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Briefing language">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Briefing language">
         {(["en", "hi"] as const).map((code) => (
           <button
             key={code}
             onClick={() => setLang(code)}
             aria-pressed={lang === code}
-            className={`rounded border px-2.5 py-1 text-[13px] font-medium ${lang === code ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"}`}
+            className={`rounded border px-3 py-1 text-[13px] font-medium ${lang === code ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"}`}
           >
             {code === "en" ? "English" : "Hindi"}
           </button>
         ))}
         {data?.voice.enabled && (
           <button className="btn btn-quiet !py-1 !text-xs" onClick={() => void play()} disabled={playing}>
-            <Volume2 size={14} aria-hidden /> {playing ? "Playing" : "Play the briefing"}
+            <Volume2 size={16} aria-hidden /> {playing ? "Playing" : "Play the briefing"}
           </button>
         )}
       </div>
@@ -82,7 +82,7 @@ export function BriefingPanel() {
           <p lang={data.language} className="mt-3 text-sm leading-relaxed text-ink">
             {data.text}
           </p>
-          <p className="mt-2.5 text-xs leading-snug text-muted">
+          <p className="mt-3 text-xs leading-snug text-muted">
             {data.built_from} {data.translation_note ?? ""} {data.voice.note}
           </p>
         </>

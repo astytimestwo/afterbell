@@ -23,23 +23,23 @@ export function LiveClock({
     return (
       <div className="tabular font-display leading-none text-navy" role="timer" aria-label={label}>
         {days > 0 && (
-          <span className="mr-2 text-2xl font-medium text-navy-500">
+          <span className="mr-2 text-2xl font-medium text-muted">
             {days}
-            <span className="ml-0.5 text-base">d</span>
+            <span className="ml-1 text-base">d</span>
           </span>
         )}
-        <span className="text-[44px] font-semibold tracking-tight sm:text-[52px]">
+        <span className="text-5xl font-semibold tracking-tight">
           {hh}:{mm}
         </span>
-        <span className="text-[26px] font-medium text-navy-500 sm:text-[30px]">:{ss}</span>
+        <span className="text-2xl font-medium text-muted">:{ss}</span>
       </div>
     );
   }
   return (
-    <span className="tabular whitespace-nowrap font-display font-semibold text-navy" role="timer" aria-label={label}>
+    <span className="tabular whitespace-nowrap font-display font-medium text-navy" role="timer" aria-label={label}>
       {days > 0 ? `${days} d ` : ""}
       {hh}:{mm}
-      <span className="font-medium text-navy-500">:{ss}</span>
+      <span className="font-medium text-muted">:{ss}</span>
     </span>
   );
 }

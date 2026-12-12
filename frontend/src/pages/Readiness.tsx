@@ -58,11 +58,11 @@ function SortButton({ label, state, action, onClick }: { label: string; state: s
       aria-label={action}
       className={`-mx-1 rounded px-1 py-0.5 text-left ${state ? "text-navy" : "text-muted hover:text-navy"}`}
     >
-      <span className={`underline decoration-dotted underline-offset-[3px] ${state ? "font-semibold decoration-navy-500" : "decoration-line-strong"}`}>
+      <span className={`underline decoration-dotted underline-offset-[3px] ${state ? "font-medium decoration-navy-500" : "decoration-line-strong"}`}>
         {label}
       </span>
       {state && (
-        <span className="block text-[11px] font-normal text-muted" aria-hidden>
+        <span className="block text-xs font-normal text-muted" aria-hidden>
           {state}
         </span>
       )}
@@ -76,9 +76,9 @@ function BoardLegend({ board }: { board: ReadinessBoard }) {
       <p className="text-[13px] text-ink">{board.note}</p>
       <div className="mt-3 grid gap-5 border-t border-line pt-3 sm:grid-cols-2">
         <div>
-          <h3 className="text-[13px] font-semibold">Bands</h3>
+          <h3 className="text-[13px] font-medium">Bands</h3>
           {/* Cut-offs follow band() in backend/app/services/readiness.py. */}
-          <ul className="mt-1.5 space-y-1.5 text-[13px] text-ink">
+          <ul className="mt-2 space-y-2 text-[13px] text-ink">
             <li className="flex flex-wrap items-center gap-2">
               <BandTag band="Ready" /> a score of 70 or more out of 100
             </li>
@@ -95,14 +95,14 @@ function BoardLegend({ board }: { board: ReadinessBoard }) {
           </p>
         </div>
         <div>
-          <h3 className="text-[13px] font-semibold">What is real and what is simulated</h3>
-          <ul className="mt-1.5 space-y-2 text-[13px] leading-snug text-ink">
+          <h3 className="text-[13px] font-medium">What is real and what is simulated</h3>
+          <ul className="mt-2 space-y-2 text-[13px] leading-snug text-ink">
             <li>
-              <DataBadge simulated className="mr-1.5 align-middle" />
+              <DataBadge simulated className="mr-2 align-middle" />
               Every stock figure, and every score and band built from them.
             </li>
             <li>
-              <DataBadge simulated={false} className="mr-1.5 align-middle" />
+              <DataBadge simulated={false} className="mr-2 align-middle" />
               Hospital names and locations (OpenStreetMap), district boundaries, the outbreak reports behind the seasonal factor for outbreak
               illness, and the Simulia fact.
             </li>
@@ -255,7 +255,7 @@ export default function Readiness() {
                         <tr key={r.district} className={`border-b border-line last:border-0 ${isRow ? "bg-navy-50" : ""}`}>
                           <th
                             scope="row"
-                            className={`sticky left-0 z-[1] py-1 pl-4 pr-2 text-left ${isRow ? "bg-navy-50 font-semibold text-navy" : "bg-card font-medium text-ink"}`}
+                            className={`sticky left-0 z-[1] py-1 pl-4 pr-2 text-left ${isRow ? "bg-navy-50 font-medium text-navy" : "bg-card font-medium text-ink"}`}
                           >
                             {r.district}
                           </th>
@@ -276,7 +276,7 @@ export default function Readiness() {
                                   onClick={() => select(r.district, h.key, true)}
                                   aria-current={selected ? "true" : undefined}
                                   aria-label={`${r.district}, ${h.label.toLowerCase()}: ${c.score} of 100, ${c.band.toLowerCase()}`}
-                                  className={`rounded-[5px] border-2 p-0.5 ${selected ? "border-navy" : "border-transparent hover:border-line-strong"}`}
+                                  className={`rounded border-2 p-0.5 ${selected ? "border-navy" : "border-transparent hover:border-line-strong"}`}
                                 >
                                   <BandTag band={c.band} score={c.score} />
                                 </button>
@@ -292,7 +292,7 @@ export default function Readiness() {
             </Panel>
           </div>
 
-          <div className="min-w-0 space-y-3 [scrollbar-width:thin] xl:sticky xl:top-[43px] xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:max-h-[calc(100vh-59px)] xl:self-start xl:overflow-y-auto">
+          <div className="min-w-0 space-y-3 [scrollbar-width:thin] xl:sticky xl:top-11 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:max-h-[calc(100vh-60px)] xl:self-start xl:overflow-y-auto">
             {mapMode && (
               <div>
                 <DistrictMap
@@ -302,7 +302,7 @@ export default function Readiness() {
                   highlight={row.district}
                   onSelectDistrict={(district) => select(district, hazard.key, false)}
                 />
-                <p className="mt-1.5 text-xs text-muted">
+                <p className="mt-2 text-xs text-muted">
                   Shaded by {hazard.label.toLowerCase()} band. Select a district on the map to open it.
                 </p>
               </div>
@@ -335,7 +335,7 @@ export default function Readiness() {
     <div>
       <PageHeader
         title="Readiness board"
-        lead="For each district and hazard, this shows whether the treatment needed is within reach today, and selecting a score opens every factor behind it."
+        lead="Whether the treatment each hazard needs is within reach of each district today, with every factor behind each score"
       />
       <LoadState loading={board.loading && !data} error={data ? null : board.error && `${board.error.trim().replace(/\.?$/, ".")} Reload the page to try again.`}>
         {content()}

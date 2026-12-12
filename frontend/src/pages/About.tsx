@@ -15,8 +15,8 @@ function DatasetList({ items }: { items: Dataset[] }) {
     <ul className="divide-y divide-line">
       {items.map((d) => (
         <li key={d.id} className="px-4 py-3">
-          <p className="text-sm font-semibold text-navy">{d.name}</p>
-          <p className="mt-0.5 text-[13px] leading-relaxed text-ink">{d.detail}</p>
+          <p className="text-sm font-medium text-navy">{d.name}</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-ink">{d.detail}</p>
           {(d.licence || d.url) && (
             <p className="mt-1 text-xs text-muted">
               {d.url ? <SourceLink href={d.url}>{d.licence ?? "Source"}</SourceLink> : d.licence}
@@ -39,14 +39,14 @@ export default function About() {
     <div>
       <PageHeader
         title="About the data"
-        lead="What on these screens is real, what is simulated, where every fact comes from, and what this prototype cannot do."
+        lead="What is real, what is simulated, where each fact comes from, and what this prototype cannot do"
       />
       <LoadState loading={sources.loading && !data} error={data ? null : sources.error}>
         {data && (
           <div className="space-y-5">
             <section className="rounded-md border border-navy bg-card px-4 py-4 sm:px-5">
-              <h2 className="text-lg font-semibold">Sanket is a prototype, not an official system</h2>
-              <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink">
+              <h2 className="text-lg font-medium">Sanket is a prototype, not an official system</h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink">
                 Sanket (ସଙ୍କେତ, Odia for "signal") is a response-coordination hub for sudden health emergencies in Odisha, built for a hackathon. It takes in
                 reports from many sources, opens one incident record, shows whether the district is ready to treat it, assigns tasks with deadlines, drafts
                 the public alert in the official format, and keeps a timed record of every step. It is not run by, connected to or endorsed by any
@@ -70,14 +70,14 @@ export default function About() {
             >
               {topics.map((topic) => (
                 <div key={topic} className="border-b border-line last:border-0">
-                  <h3 className="px-4 pt-3.5 text-sm font-semibold">{topic}</h3>
+                  <h3 className="px-4 pt-4 text-sm font-medium">{topic}</h3>
                   <ul className="px-4 pb-3">
                     {data.facts
                       .filter((f) => f.topic === topic)
                       .map((fact) => (
-                        <li key={fact.id} className="mt-2.5 max-w-4xl border-l-2 border-navy-200 pl-3">
+                        <li key={fact.id} className="mt-3 max-w-4xl border-l-2 border-navy-200 pl-3">
                           <p className="text-sm leading-relaxed text-ink">{fact.text}</p>
-                          <p className="mt-0.5 text-xs text-muted">
+                          <p className="mt-1 text-xs text-muted">
                             {fact.sources.map((source, index) => (
                               <span key={source.url}>
                                 {index > 0 ? "; " : ""}
@@ -105,7 +105,7 @@ export default function About() {
                 {modes ? (
                   <dl className="space-y-3 text-sm">
                     <div>
-                      <dt className="font-semibold text-navy">Report reader</dt>
+                      <dt className="font-medium text-navy">Report reader</dt>
                       <dd className="text-ink">
                         {modes.extraction.label}
                         {modes.extraction.mode === "llm"
@@ -114,14 +114,14 @@ export default function About() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-navy">Likely-cause model</dt>
+                      <dt className="font-medium text-navy">Likely-cause model</dt>
                       <dd className="text-ink">
                         {modes.cause_model.available ? `${modes.cause_model.label}. ` : "No model is loaded. "}
                         Its measured results are on the <Link className="link" to="/history">History</Link> screen.
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-navy">Official alert feed</dt>
+                      <dt className="font-medium text-navy">Official alert feed</dt>
                       <dd className="text-ink">
                         {modes.official_feed.state === "live"
                           ? "Live from SACHET."
@@ -131,13 +131,13 @@ export default function About() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-navy">Voice</dt>
+                      <dt className="font-medium text-navy">Voice</dt>
                       <dd className="text-ink">
                         {modes.voice.label}. {modes.voice.note}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-navy">For other apps</dt>
+                      <dt className="font-medium text-navy">For other apps</dt>
                       <dd className="text-ink">
                         The hub API is described at{" "}
                         <a className="link" href="/api/docs">

@@ -88,10 +88,10 @@ function Tile({ label, value, detail, tone = "plain" }: { label: string; value: 
     quiet: "border-line bg-paper",
   };
   return (
-    <div className={`rounded-md border px-3.5 py-3 ${tones[tone]}`}>
+    <div className={`rounded-md border px-4 py-3 ${tones[tone]}`}>
       <p className="text-xs text-muted">{label}</p>
-      <p className={`mt-0.5 font-display text-lg font-semibold leading-tight ${tone === "alarm" ? "text-critical" : tone === "quiet" ? "text-muted" : "text-navy"}`}>{value}</p>
-      <p className="mt-0.5 text-xs leading-snug text-muted">{detail}</p>
+      <p className={`mt-1 font-display text-lg font-medium leading-tight ${tone === "alarm" ? "text-critical" : tone === "quiet" ? "text-muted" : "text-navy"}`}>{value}</p>
+      <p className="mt-1 text-xs leading-snug text-muted">{detail}</p>
     </div>
   );
 }
@@ -165,8 +165,8 @@ export default function Replay() {
           <div className="space-y-5">
             <header className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,560px)] xl:items-end">
               <div>
-                <h1 className="text-2xl font-semibold sm:text-[28px]">Replay: {data.title.replace(/^The /, "the ")}</h1>
-                <p className="mt-1 text-[15px] text-muted">{data.subtitle}. What happened, beside what Sanket would have shown from the first three reports.</p>
+                <h1 className="text-2xl font-medium sm:text-[28px]">Replay: {data.title.replace(/^The /, "the ")}</h1>
+                <p className="mt-1 text-base text-muted">{data.subtitle}: what happened, beside what Sanket would have shown from the first three reports</p>
               </div>
               <p className="rounded-md border border-navy bg-card px-4 py-3 text-sm font-medium leading-relaxed text-navy" role="note">
                 {data.claim}
@@ -174,9 +174,9 @@ export default function Replay() {
             </header>
 
             {/* Player: steps through both tracks in time order. */}
-            <section className="sticky top-[27px] z-[900] rounded-md border border-line bg-card px-4 py-3 shadow-[0_6px_14px_-12px_rgba(20,33,61,0.5)]" aria-label="Replay controls">
+            <section className="sticky top-7 z-[900] rounded-md border border-line-strong bg-card px-4 py-3" aria-label="Replay controls">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <button
                     className="btn btn-accent min-w-[92px]"
                     onClick={() => {
@@ -188,10 +188,10 @@ export default function Replay() {
                     {playing ? "Pause" : position >= steps.length - 1 ? "Replay" : "Play"}
                   </button>
                   <button className="btn btn-quiet !px-2" onClick={() => go(position - 1)} disabled={position === 0} aria-label="Previous step">
-                    <ChevronLeft size={17} />
+                    <ChevronLeft size={16} />
                   </button>
                   <button className="btn btn-quiet !px-2" onClick={() => go(position + 1)} disabled={position >= steps.length - 1} aria-label="Next step">
-                    <ChevronRight size={17} />
+                    <ChevronRight size={16} />
                   </button>
                   <button className="btn btn-quiet !px-2" onClick={() => go(0)} aria-label="Back to the start">
                     <RotateCcw size={16} />
@@ -208,7 +208,7 @@ export default function Replay() {
                     aria-label="Scrub through the replay"
                     aria-valuetext={`Step ${position + 1} of ${steps.length}, ${clockFormat.format(nowMs)}`}
                   />
-                  <div className="flex justify-between text-[11px] text-muted">
+                  <div className="flex justify-between text-xs text-muted">
                     <span>{dayFormat.format(steps[0].at)}</span>
                     <span>
                       Step {position + 1} of {steps.length}
@@ -218,7 +218,7 @@ export default function Replay() {
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-muted">Scenario time</p>
-                  <p className="tabular font-display text-xl font-semibold leading-tight text-navy">
+                  <p className="tabular font-display text-lg font-medium leading-tight text-navy">
                     {current.type === "real" && !current.real.time_known ? current.real.when : `${clockFormat.format(nowMs)} IST`}
                   </p>
                 </div>
@@ -243,7 +243,7 @@ export default function Replay() {
                 detail={
                   incident
                     ? `Opened ${timeFormat.format(new Date(incident.opened_at))} on 3 Dec by a rule. ${incident.signals.length} report${incident.signals.length === 1 ? "" : "s"} joined, ${incident.total_ill} ill, ${incident.total_deaths} dead.`
-                    : "No report has reached the hub."
+                    : "No report has reached the hub"
                 }
                 tone={incident ? "plain" : "quiet"}
               />
@@ -253,7 +253,7 @@ export default function Replay() {
                 detail={
                   incident
                     ? `Visible on the readiness panel from ${timeFormat.format(new Date(data.milestones.gap_visible_at ?? incident.opened_at))} on 3 Dec, with an out-of-state request task.`
-                    : "The readiness check runs when an incident opens."
+                    : "The readiness check runs when an incident opens"
                 }
                 tone={incident ? "alarm" : "quiet"}
               />
@@ -263,7 +263,7 @@ export default function Replay() {
                 detail={
                   incident && incident.recall.total > 0
                     ? `${incident.recall.by_status.contacted ?? 0} contacted, ${incident.recall.by_status.at_hospital ?? 0} at hospital, ${incident.recall.by_status.not_contacted ?? 0} not yet contacted.`
-                    : "Everyone who drank from the same source, including people who feel well."
+                    : "Everyone who drank from the same source, including people who feel well"
                 }
                 tone={incident && incident.recall.total > 0 ? "plain" : "quiet"}
               />
@@ -291,8 +291,8 @@ export default function Replay() {
                         data-current={isCurrent}
                         className={`border-l-[3px] px-4 py-3 ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-navy" : "border-l-transparent opacity-45"}`}
                       >
-                        <p className="text-xs font-semibold text-navy">{event.when}</p>
-                        <p className="mt-0.5 text-sm leading-snug text-ink">{event.text}</p>
+                        <p className="text-xs font-medium text-navy">{event.when}</p>
+                        <p className="mt-1 text-sm leading-snug text-ink">{event.text}</p>
                         <p className="mt-1 text-xs text-muted">
                           Source:{" "}
                           {event.sources.map((source, i) => (
@@ -306,7 +306,7 @@ export default function Replay() {
                     );
                   })}
                 </ol>
-                <p className="border-t border-line px-4 py-2.5 text-xs text-muted">{data.death_count_note}</p>
+                <p className="border-t border-line px-4 py-3 text-xs text-muted">{data.death_count_note}</p>
               </Panel>
 
               <Panel title="With Sanket (simulation)" aside={<DataBadge simulated />} bodyClassName="">
@@ -318,29 +318,29 @@ export default function Replay() {
                       <li
                         key={f.index}
                         data-current={isCurrent}
-                        className={`border-l-[3px] border-dashed px-4 py-3 ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-accent-ink" : "border-l-transparent opacity-45"}`}
+                        className={`border-l-[3px] border-dashed px-4 py-3 ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-muted" : "border-l-transparent opacity-45"}`}
                       >
-                        <p className="text-xs font-semibold text-navy">
+                        <p className="text-xs font-medium text-navy">
                           Thu 3 Dec, {timeFormat.format(new Date(f.at))}
                           <span className="ml-2 font-normal text-muted">
                             {f.kind === "signal" ? "Simulated report" : `Simulated action${f.actor ? `, ${f.actor.toLowerCase()}` : ""}`}
                           </span>
                         </p>
-                        <p className="mt-0.5 text-sm font-medium leading-snug text-ink">{f.title}</p>
+                        <p className="mt-1 text-sm font-medium leading-snug text-ink">{f.title}</p>
                         {f.kind === "signal" && f.info.text && (
                           <>
-                            <p className="mt-1 border-l-2 border-line-strong pl-2.5 text-[13px] italic leading-snug text-ink">{f.info.text}</p>
+                            <p className="mt-1 border-l-2 border-line-strong pl-3 text-[13px] leading-snug text-ink">{f.info.text}</p>
                             {reached && f.info.read && (
-                              <p className="mt-1.5 text-xs leading-snug text-muted">
+                              <p className="mt-2 text-xs leading-snug text-muted">
                                 Read by rules: {f.info.read.number_ill ?? "count not stated"} ill
                                 {f.info.read.deaths ? `, ${f.info.read.deaths} dead` : ""}, {f.info.read.exposure.replace(/_/g, " ")} exposure,{" "}
                                 {f.info.read.symptoms.join(", ").toLowerCase()}. Place: {f.info.read.place}.
                               </p>
                             )}
                             {reached && f.info.rule && (
-                              <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
+                              <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                                 {f.info.incident_created && <SeverityTag severity="critical" />}
-                                <span className="font-semibold text-navy">
+                                <span className="font-medium text-navy">
                                   {f.info.incident_created ? `Rule fired: ${f.info.rule}. Incident opened.` : "Joined the open incident (neighbouring block, within 24 hours)."}
                                 </span>
                               </p>
@@ -352,13 +352,13 @@ export default function Replay() {
                     );
                   })}
                 </ol>
-                <p className="border-t border-line px-4 py-2.5 text-xs text-muted">{data.simulated_note}</p>
+                <p className="border-t border-line px-4 py-3 text-xs text-muted">{data.simulated_note}</p>
               </Panel>
             </div>
 
             <section aria-label="The incident as the operator would see it">
               <div className="mb-3 flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-semibold">The incident page at this moment</h2>
+                <h2 className="text-lg font-medium">The incident page at this moment</h2>
                 <DataBadge simulated />
                 {incident && nowMs > simEndMs && <ModeChip>The simulation ends at {timeFormat.format(simEndMs)} on 3 Dec. Shown as it stood then.</ModeChip>}
               </div>

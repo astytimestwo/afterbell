@@ -79,9 +79,9 @@ function VoiceNote({ enabled, operator, onText }: { enabled: boolean; operator: 
     }
   };
   return (
-    <div className="rounded border border-line bg-paper px-3 py-2.5">
+    <div className="rounded border border-line bg-paper px-3 py-3">
       <p className="text-[13px] font-medium text-ink">Or add a voice note</p>
-      <p className="mt-0.5 text-xs text-muted">Hindi or English, up to 30 seconds, read by Gnani. Odia speech is not supported.</p>
+      <p className="mt-1 text-xs text-muted">Hindi or English, up to 30 seconds, read by Gnani. Odia speech is not supported.</p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <select className="rounded border border-line-strong bg-card px-2 py-1 text-[13px]" value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language of the voice note">
           <option value="hi">Hindi</option>
@@ -97,9 +97,9 @@ function VoiceNote({ enabled, operator, onText }: { enabled: boolean; operator: 
           onChange={(e) => void upload(e.target.files?.[0])}
         />
       </div>
-      {!operator && <p className="mt-1.5 text-xs text-muted">Voice notes need operator sign-in.</p>}
+      {!operator && <p className="mt-2 text-xs text-muted">Voice notes need operator sign-in.</p>}
       {state && (
-        <p className="mt-1.5 text-xs text-ink" role="status">
+        <p className="mt-2 text-xs text-ink" role="status">
           {state}
         </p>
       )}
@@ -177,7 +177,7 @@ function FreeTextReport() {
             <textarea
               id="report-text"
               className="field mt-1 min-h-[132px] resize-y leading-relaxed"
-              placeholder="Type the report in English, Hindi or Odia. For example: who is ill, how many, where, what they ate or drank."
+              placeholder="Who is ill, how many, where, what they ate or drank"
               value={text}
               maxLength={4000}
               onChange={(e) => {
@@ -185,7 +185,7 @@ function FreeTextReport() {
                 setHint(undefined);
               }}
             />
-            <p className="mt-1 text-xs text-muted">Names and phone numbers are masked on the server before anything is stored or read.</p>
+            <p className="mt-1 text-xs text-muted">Names and phone numbers are masked on the server before anything is stored or read</p>
           </div>
           <div>
             <label htmlFor="report-source" className="block text-[13px] font-medium text-ink">
@@ -236,14 +236,14 @@ function FreeTextReport() {
             Fill in a sample report <DataBadge simulated />
           </p>
           {[...groups.entries()].map(([group, items]) => (
-            <div key={group} className="mt-2.5">
+            <div key={group} className="mt-3">
               <p className="text-xs text-muted">{group}</p>
-              <div className="mt-1 flex flex-wrap gap-1.5">
+              <div className="mt-1 flex flex-wrap gap-2">
                 {items.map((sample) => (
                   <button
                     key={sample.key}
                     type="button"
-                    className="rounded border border-dashed border-accent-ink bg-card px-2 py-1 text-xs font-medium text-accent-ink hover:bg-accent-soft"
+                    className="rounded border border-dashed border-muted bg-card px-2 py-1 text-xs font-medium text-navy hover:bg-navy-50"
                     onClick={() => {
                       setText(sample.text);
                       setSource(SOURCES.some(([v]) => v === sample.source) ? sample.source : "unknown");
@@ -313,7 +313,7 @@ function HostelForm() {
 
   return (
     <Panel title="Hostel daily count" aside={<DataBadge simulated />} className="max-w-xl">
-      <form onSubmit={submit} className="space-y-3.5">
+      <form onSubmit={submit} className="space-y-4">
         <p className="text-[13px] text-muted">One entry a day from the warden. Counts and symptoms only: no child's name is ever asked for.</p>
         <div>
           <label htmlFor="hostel" className="block text-[13px] font-medium text-ink">
@@ -348,7 +348,7 @@ function HostelForm() {
         </div>
         <fieldset>
           <legend className="text-[13px] font-medium text-ink">Symptoms seen</legend>
-          <div className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
+          <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
             {HOSTEL_SYMPTOMS.map(([value, label]) => (
               <label key={value} className="flex items-center gap-2 text-sm text-ink">
                 <input type="checkbox" className="h-4 w-4 accent-[#14213d]" checked={symptoms.includes(value)} onChange={() => toggle(value)} />
@@ -374,8 +374,8 @@ function HostelForm() {
         {!operator && <p className="text-xs text-muted">Sending needs operator sign-in. In the field each warden would have their own key.</p>}
       </form>
       {result && (
-        <div className={`mt-4 rounded border px-3 py-2.5 text-sm ${result.flagged ? "border-high bg-high-soft" : "border-line bg-paper"}`}>
-          <p className="font-semibold text-ink">
+        <div className={`mt-4 rounded border px-3 py-3 text-sm ${result.flagged ? "border-high bg-high-soft" : "border-line bg-paper"}`}>
+          <p className="font-medium text-ink">
             {result.flagged ? "Flagged: the hostel crossed its threshold." : "Stored. The count is below the threshold."}
           </p>
           {result.rule?.matched.map((line) => (
@@ -384,7 +384,7 @@ function HostelForm() {
             </p>
           ))}
           {result.incident_id && (
-            <p className="mt-1.5">
+            <p className="mt-2">
               <Link className="link font-medium" to={`/incidents/${result.incident_id}`}>
                 {result.incident_created ? "Open the new incident" : "Open the incident"}
               </Link>

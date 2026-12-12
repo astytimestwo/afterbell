@@ -34,8 +34,8 @@ function IncidentRow({ incident }: { incident: IncidentSummary }) {
             <LiveClock since={incident.first_signal_at} until={incident.closed_at} />
           </span>
         </div>
-        <p className="mt-1.5 font-display text-[15px] font-semibold leading-snug text-navy">{incident.title}</p>
-        <p className="mt-0.5 text-[13px] text-muted">
+        <p className="mt-2 font-display text-base font-medium leading-snug text-navy">{incident.title}</p>
+        <p className="mt-1 text-[13px] text-muted">
           {incident.total_ill} ill{incident.total_deaths > 0 ? `, ${incident.total_deaths} dead` : ""}
           {cause.source !== "none" ? `. Likely cause: ${cause.label.toLowerCase()} (${cause.source === "rule" ? "rule" : "model"})` : ""}
           {incident.status === "closed" ? ". Closed" : ""}
@@ -60,17 +60,17 @@ export default function Command() {
     <div>
       <PageHeader
         title="Command view"
-        lead="Open incidents, how ready each district is to treat them, and the official alerts in force for Odisha."
+        lead="Open incidents, each district's readiness to treat them, and the official alerts in force for Odisha"
       />
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="What the map shows">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="What the map shows">
             {MODES.map((m) => (
               <button
                 key={m.key}
                 onClick={() => setMode(m.key)}
                 aria-pressed={mode === m.key}
-                className={`rounded border px-2.5 py-1 text-[13px] font-medium ${
+                className={`rounded border px-3 py-1 text-[13px] font-medium ${
                   mode === m.key ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"
                 }`}
               >
@@ -88,29 +88,29 @@ export default function Command() {
               onSelectDistrict={setPicked}
             />
           </LoadState>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
             {mode === "incidents" ? (
               <>
-                <span className="flex items-center gap-1.5">
+                <span className="flex items-center gap-2">
                   <SeverityTag severity="critical" /> <SeverityTag severity="high" /> <SeverityTag severity="moderate" /> district shading by worst open incident
                 </span>
-                <span className="flex items-center gap-1.5">
+                <span className="flex items-center gap-2">
                   <DataBadge simulated /> dashed markers and outlines mean simulated
                 </span>
               </>
             ) : mode === "history" ? (
-              <span className="flex flex-wrap items-center gap-1.5">
+              <span className="flex flex-wrap items-center gap-2">
                 <DataBadge simulated={false} /> darker districts had more outbreaks in the national weekly reports, 2024 to 2026. Point at a district for its
                 count, or open <Link className="link" to="/history">History</Link>.
               </span>
             ) : (
-              <span className="flex flex-wrap items-center gap-1.5">
+              <span className="flex flex-wrap items-center gap-2">
                 <BandTag band="Ready" /> <BandTag band="Partly ready" /> <BandTag band="Not ready" /> score out of 100 from stock within reach, distance,
                 support capacity and season. <DataBadge simulated /> stock
               </span>
             )}
             {mode !== "history" && (
-              <span className="flex items-center gap-1.5">
+              <span className="flex items-center gap-2">
                 <DataBadge simulated={false} /> boundaries, hospitals, outbreak history, official alerts
               </span>
             )}
@@ -118,17 +118,17 @@ export default function Command() {
           {pickedDistrict && (
             <div className="rounded-md border border-line bg-card px-4 py-3 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-base font-semibold">{pickedDistrict.district}</h3>
+                <h3 className="text-base font-medium">{pickedDistrict.district}</h3>
                 <Link className="link text-[13px]" to={`/readiness?district=${encodeURIComponent(pickedDistrict.district)}`}>
                   See the readiness breakdown
                 </Link>
               </div>
-              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px]">
+              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-[13px]">
                 <span>
                   {pickedDistrict.open_incidents} open incident{pickedDistrict.open_incidents === 1 ? "" : "s"}
                 </span>
                 {(summary.data?.hazards ?? []).map((h) => (
-                  <span key={h.key} className="flex items-center gap-1.5">
+                  <span key={h.key} className="flex items-center gap-2">
                     {h.label}: <BandTag band={pickedDistrict.readiness[h.key]?.band ?? ""} score={pickedDistrict.readiness[h.key]?.score} />
                   </span>
                 ))}
@@ -159,9 +159,9 @@ export default function Command() {
           </Panel>
 
           <section className="rounded-md bg-navy p-4 text-white">
-            <h2 className="text-[17px] font-semibold text-white">Replay: the Simulia hooch tragedy</h2>
-            <p className="mt-1.5 text-sm text-navy-100">
-              What happened in Balasore from 2 December 2026, beside what Sanket would have shown from the first three reports.
+            <h2 className="text-lg font-medium text-white">Replay: the Simulia hooch tragedy</h2>
+            <p className="mt-2 text-sm text-navy-100">
+              What happened in Balasore from 2 December 2026, beside what Sanket would have shown from the first three reports
             </p>
             <Link to="/replay" className="btn btn-accent mt-3 no-underline">
               <PlayCircle size={16} aria-hidden /> Open the replay

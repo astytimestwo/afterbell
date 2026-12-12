@@ -34,7 +34,7 @@ export function OfficialAlertsPanel() {
       {data && (
         <div className="space-y-3">
           {data.odisha.length === 0 ? (
-            <p className="text-sm text-muted">No Odisha alerts are stored yet.</p>
+            <p className="text-sm text-muted">No Odisha alerts are stored yet</p>
           ) : (
             <>
               <p className="text-sm font-medium text-ink">
@@ -55,7 +55,7 @@ export function OfficialAlertsPanel() {
               </ul>
             </>
           )}
-          <p className="border-t border-line pt-2.5 text-xs leading-relaxed text-muted">
+          <p className="border-t border-line pt-3 text-xs leading-relaxed text-muted">
             {data.note} Source: <SourceLink href={data.source.odisha_feed}>{data.source.name}</SourceLink>.
           </p>
         </div>

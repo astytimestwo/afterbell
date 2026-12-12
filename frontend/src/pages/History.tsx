@@ -92,7 +92,7 @@ function Heatmap({ data }: { data: HistoryData }) {
                   return (
                     <td
                       key={index}
-                      className={`tabular h-7 rounded-[2px] text-center ${count === 0 ? "text-line-strong" : strength > 0.5 ? "font-semibold text-white" : "font-semibold text-navy"}`}
+                      className={`tabular h-7 rounded-xs text-center ${count === 0 ? "text-line-strong" : strength > 0.5 ? "font-medium text-white" : "font-medium text-navy"}`}
                       style={{ backgroundColor: count === 0 ? "#f3f1ea" : `rgba(20, 33, 61, ${strength})` }}
                       title={cell ? `${district}, ${MONTHS[index]}: ${count} outbreak${count === 1 ? "" : "s"}, ${cell.cases} cases, ${cell.deaths} deaths` : `${district}, ${MONTHS[index]}: none reported`}
                     >
@@ -100,7 +100,7 @@ function Heatmap({ data }: { data: HistoryData }) {
                     </td>
                   );
                 })}
-                <td className="tabular pl-2 text-right font-semibold text-navy">{total}</td>
+                <td className="tabular pl-2 text-right font-medium text-navy">{total}</td>
               </tr>
             );
           })}
@@ -124,17 +124,17 @@ function MetricsCard({ data }: { data: MetricsData }) {
       <div className="grid gap-x-8 gap-y-3 sm:grid-cols-3">
         <div>
           <p className="text-xs text-muted">Accuracy on held-out reports</p>
-          <p className="tabular font-display text-3xl font-semibold text-navy">{pct(m.accuracy)}</p>
+          <p className="tabular font-display text-[28px] font-medium text-navy">{pct(m.accuracy)}</p>
           <p className="text-xs text-muted">n = {m.n_test} outbreaks the model never saw</p>
         </div>
         <div>
           <p className="text-xs text-muted">Macro-F1</p>
-          <p className="tabular font-display text-3xl font-semibold text-navy">{m.macro_f1.toFixed(3)}</p>
+          <p className="tabular font-display text-[28px] font-medium text-navy">{m.macro_f1.toFixed(3)}</p>
           <p className="text-xs text-muted">Average over cause groups, so rare groups count as much as common ones</p>
         </div>
         <div>
           <p className="text-xs text-muted">For comparison: always guessing the commonest group</p>
-          <p className="tabular font-display text-3xl font-semibold text-muted">{pct(m.majority_class.accuracy)}</p>
+          <p className="tabular font-display text-[28px] font-medium text-muted">{pct(m.majority_class.accuracy)}</p>
           <p className="text-xs text-muted">{m.majority_class.label}</p>
         </div>
       </div>
@@ -157,34 +157,34 @@ function MetricsCard({ data }: { data: MetricsData }) {
       </dl>
 
       <details className="border-t border-line pt-3">
-        <summary className="cursor-pointer text-sm font-semibold text-navy">Results for each cause group and the confusion matrix</summary>
+        <summary className="cursor-pointer text-sm font-medium text-navy">Results for each cause group and the confusion matrix</summary>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[520px] text-left text-[13px]">
             <thead className="text-xs text-muted">
               <tr className="border-b border-line">
-                <th className="py-1.5 pr-3 font-medium">Cause group</th>
-                <th className="py-1.5 pr-3 text-right font-medium">Test outbreaks</th>
-                <th className="py-1.5 pr-3 text-right font-medium">Precision</th>
-                <th className="py-1.5 pr-3 text-right font-medium">Recall</th>
-                <th className="py-1.5 text-right font-medium">F1</th>
+                <th className="py-2 pr-3 font-medium">Cause group</th>
+                <th className="py-2 pr-3 text-right font-medium">Test outbreaks</th>
+                <th className="py-2 pr-3 text-right font-medium">Precision</th>
+                <th className="py-2 pr-3 text-right font-medium">Recall</th>
+                <th className="py-2 text-right font-medium">F1</th>
               </tr>
             </thead>
             <tbody>
               {m.per_class.map((c) => (
                 <tr key={c.group} className="border-b border-line last:border-0">
-                  <td className="py-1.5 pr-3 text-ink">{c.label}</td>
-                  <td className="tabular py-1.5 pr-3 text-right">{c.support}</td>
-                  <td className="tabular py-1.5 pr-3 text-right">{c.precision.toFixed(2)}</td>
-                  <td className="tabular py-1.5 pr-3 text-right">{c.recall.toFixed(2)}</td>
-                  <td className="tabular py-1.5 text-right font-semibold text-navy">{c.f1.toFixed(2)}</td>
+                  <td className="py-2 pr-3 text-ink">{c.label}</td>
+                  <td className="tabular py-2 pr-3 text-right">{c.support}</td>
+                  <td className="tabular py-2 pr-3 text-right">{c.precision.toFixed(2)}</td>
+                  <td className="tabular py-2 pr-3 text-right">{c.recall.toFixed(2)}</td>
+                  <td className="tabular py-2 text-right font-medium text-navy">{c.f1.toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p className="mt-4 text-xs text-muted">Confusion matrix. Rows are the reported cause group, columns are what the model suggested.</p>
-        <div className="mt-1.5 overflow-x-auto">
-          <table className="border-separate border-spacing-[2px] text-[11px]">
+        <div className="mt-2 overflow-x-auto">
+          <table className="border-separate border-spacing-[2px] text-xs">
             <thead>
               <tr>
                 <th />
@@ -206,7 +206,7 @@ function MetricsCard({ data }: { data: MetricsData }) {
                     {row.map((value, c) => (
                       <td
                         key={c}
-                        className={`tabular h-7 rounded-[2px] text-center ${r === c ? "font-semibold" : ""} ${value / rowMax > 0.55 ? "text-white" : "text-ink"}`}
+                        className={`tabular h-7 rounded-xs text-center ${r === c ? "font-medium" : ""} ${value / rowMax > 0.55 ? "text-white" : "text-ink"}`}
                         style={{ backgroundColor: value === 0 ? "#f3f1ea" : r === c ? `rgba(20,33,61,${0.2 + 0.7 * (value / rowMax)})` : `rgba(181,71,8,${0.12 + 0.6 * (value / rowMax)})` }}
                       >
                         {value}
@@ -222,7 +222,7 @@ function MetricsCard({ data }: { data: MetricsData }) {
 
       <div className="grid gap-3 border-t border-line pt-3 text-[13px] sm:grid-cols-2">
         <div>
-          <p className="font-semibold text-navy">Adaption model</p>
+          <p className="font-medium text-navy">Adaption model</p>
           {data.adaption && data.adaption.accuracy !== undefined ? (
             <p className="text-ink">
               Accuracy {pct(data.adaption.accuracy)}, macro-F1 {data.adaption.macro_f1?.toFixed(3)} on the same {data.adaption.n_test} held-out outbreaks.
@@ -233,7 +233,7 @@ function MetricsCard({ data }: { data: MetricsData }) {
           )}
         </div>
         <div>
-          <p className="font-semibold text-navy">What the model does not cover</p>
+          <p className="font-medium text-navy">What the model does not cover</p>
           <p className="text-muted">{data.rules_note}</p>
         </div>
       </div>
@@ -253,7 +253,7 @@ export default function History() {
     <div>
       <PageHeader
         title="History"
-        lead="Outbreaks in Odisha recorded in the national weekly outbreak reports, and how well the likely-cause model does on reports it has never seen."
+        lead="Outbreaks in Odisha from the national weekly reports, and how the likely-cause model does on reports it has never seen"
         aside={<DataBadge simulated={false} />}
       />
       <div className="min-w-0 space-y-5">
@@ -265,13 +265,13 @@ export default function History() {
           )}
           {data && data.total_rows_all_years > 0 && (
             <>
-              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Year">
+              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Year">
                 {[null, ...data.years].map((y) => (
                   <button
                     key={y ?? "all"}
                     onClick={() => setYear(y)}
                     aria-pressed={year === y}
-                    className={`rounded border px-2.5 py-1 text-[13px] font-medium ${year === y ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"}`}
+                    className={`rounded border px-3 py-1 text-[13px] font-medium ${year === y ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"}`}
                   >
                     {y ?? `All years (${data.years[0]} to ${data.years[data.years.length - 1]})`}
                   </button>
@@ -290,15 +290,15 @@ export default function History() {
                   </p>
                 </Panel>
                 <Panel title="By cause group" aside={<DataBadge simulated={false} />}>
-                  <ul className="space-y-2.5">
+                  <ul className="space-y-3">
                     {data.by_group.map((g) => (
                       <li key={g.group} className="text-[13px]">
                         <div className="flex justify-between gap-3">
                           <span className="text-ink">{g.label}</span>
-                          <span className="tabular font-semibold text-navy">{g.outbreaks}</span>
+                          <span className="tabular font-medium text-navy">{g.outbreaks}</span>
                         </div>
-                        <div className="mt-1 h-1.5 rounded-full bg-navy-50" aria-hidden>
-                          <div className="h-1.5 rounded-full bg-navy-500" style={{ width: `${(g.outbreaks / maxGroup) * 100}%` }} />
+                        <div className="mt-1 h-1 rounded-full bg-navy-50" aria-hidden>
+                          <div className="h-1 rounded-full bg-navy-500" style={{ width: `${(g.outbreaks / maxGroup) * 100}%` }} />
                         </div>
                       </li>
                     ))}
@@ -359,7 +359,7 @@ export default function History() {
                           <span className="block text-xs text-muted">{row.cause_group_label}</span>
                         </td>
                         <td className="tabular py-2 pr-3 text-right">{row.cases ?? "n/a"}</td>
-                        <td className={`tabular py-2 pr-3 text-right ${row.deaths ? "font-semibold text-critical" : ""}`}>{row.deaths ?? "n/a"}</td>
+                        <td className={`tabular py-2 pr-3 text-right ${row.deaths ? "font-medium text-critical" : ""}`}>{row.deaths ?? "n/a"}</td>
                         <td className="py-2 pr-3 text-muted">{row.status ?? ""}</td>
                         <td className="whitespace-nowrap py-2 pr-4 text-xs">
                           <SourceLink href={row.source_url}>

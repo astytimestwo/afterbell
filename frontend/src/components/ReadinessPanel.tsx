@@ -5,18 +5,18 @@ import { BandTag, DataBadge, SourceLink } from "./Badges";
 function FactorRow({ label, points, max, detail, basis }: { label: string; points: number; max: number; detail: string; basis: string }) {
   const share = max > 0 ? Math.max(0, Math.min(1, points / max)) : 0;
   return (
-    <li className="py-2.5">
+    <li className="py-3">
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-[13px] font-medium text-ink">{label}</span>
-        <span className="tabular shrink-0 text-[13px] font-semibold text-navy">
+        <span className="tabular shrink-0 text-[13px] font-medium text-navy">
           {points} <span className="font-normal text-muted">of {max}</span>
         </span>
       </div>
-      <div className="mt-1.5 h-1.5 rounded-full bg-navy-50" aria-hidden>
-        <div className="h-1.5 rounded-full bg-navy-500" style={{ width: `${share * 100}%` }} />
+      <div className="mt-2 h-1 rounded-full bg-navy-50" aria-hidden>
+        <div className="h-1 rounded-full bg-navy-500" style={{ width: `${share * 100}%` }} />
       </div>
-      <p className="mt-1.5 text-xs leading-snug text-muted">
-        {detail} <span className="whitespace-nowrap font-medium text-navy-500">Basis: {basis.toLowerCase()}.</span>
+      <p className="mt-2 text-xs leading-snug text-muted">
+        {detail} <span className="whitespace-nowrap font-medium text-muted">Basis: {basis.toLowerCase()}.</span>
       </p>
     </li>
   );
@@ -32,7 +32,7 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
             {panel.label}
             {panel.district ? `, ${panel.district}` : ""}
           </p>
-          <p className="tabular font-display text-4xl font-semibold leading-none text-navy">
+          <p className="tabular font-display text-[28px] font-medium leading-none text-navy">
             {panel.score}
             <span className="ml-1 text-lg font-medium text-muted">of 100</span>
           </p>
@@ -41,20 +41,20 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
       </div>
 
       {panel.gap && panel.gap_text && (
-        <div className="rounded border border-critical bg-critical-soft px-3 py-2.5" role="alert">
+        <div className="rounded border border-critical bg-critical-soft px-3 py-3" role="alert">
           <p className="flex items-start gap-2 text-sm font-semibold text-critical">
-            <TriangleAlert size={17} className="mt-0.5 shrink-0" aria-hidden />
+            <TriangleAlert size={16} className="mt-1 shrink-0" aria-hidden />
             <span>{panel.gap_text}</span>
           </p>
-          <p className="mt-1 pl-[25px] text-xs text-critical">
-            <DataBadge simulated className="mr-1.5 align-middle" />
-            Stock figures in this prototype are simulated.
+          <p className="mt-1 pl-6 text-xs text-critical">
+            <DataBadge simulated className="mr-2 align-middle" />
+            Stock figures in this prototype are simulated
           </p>
         </div>
       )}
       {panel.real_fact && (
         <p className="border-l-2 border-navy pl-3 text-[13px] leading-snug text-ink">
-          <DataBadge simulated={false} className="mr-1.5 align-middle" />
+          <DataBadge simulated={false} className="mr-2 align-middle" />
           {panel.real_fact.text} Sources:{" "}
           {panel.real_fact.sources.map((source, index) => (
             <span key={source.url}>
@@ -71,21 +71,21 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
           <caption className="sr-only">Stock that matters for this hazard</caption>
           <thead className="text-xs text-muted">
             <tr className="border-b border-line">
-              <th className="py-1.5 pr-3 font-medium">Item</th>
-              <th className="py-1.5 pr-3 text-right font-medium">In {panel.reach_km} km</th>
-              <th className="py-1.5 pr-3 text-right font-medium">In state</th>
-              <th className="py-1.5 font-medium">Nearest stocked site</th>
+              <th className="py-2 pr-3 font-medium">Item</th>
+              <th className="py-2 pr-3 text-right font-medium">In {panel.reach_km} km</th>
+              <th className="py-2 pr-3 text-right font-medium">In state</th>
+              <th className="py-2 font-medium">Nearest stocked site</th>
             </tr>
           </thead>
           <tbody>
             {panel.items.map((item) => (
               <tr key={item.item} className="border-b border-line last:border-0">
                 <td className="py-2 pr-3 font-medium text-ink">{item.label}</td>
-                <td className={`tabular py-2 pr-3 text-right font-semibold ${item.units_in_reach === 0 ? "text-critical" : "text-navy"}`}>
+                <td className={`tabular py-2 pr-3 text-right font-medium ${item.units_in_reach === 0 ? "text-critical" : "text-navy"}`}>
                   {item.units_in_reach}
                   {item.units_in_reach === 0 && <span className="ml-1 font-medium">none</span>}
                 </td>
-                <td className={`tabular py-2 pr-3 text-right ${item.units_statewide === 0 ? "font-semibold text-critical" : "text-ink"}`}>
+                <td className={`tabular py-2 pr-3 text-right ${item.units_statewide === 0 ? "font-medium text-critical" : "text-ink"}`}>
                   {item.units_statewide}
                 </td>
                 <td className="py-2 text-ink">
@@ -106,13 +106,13 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
         </table>
       </div>
       <p className="text-xs text-muted">
-        <DataBadge simulated className="mr-1.5 align-middle" />
+        <DataBadge simulated className="mr-2 align-middle" />
         All stock figures. Hospital names and locations are real (OpenStreetMap). Distances are straight-line.
       </p>
 
       {!compact && (
         <div>
-          <h3 className="text-sm font-semibold">How the score is built</h3>
+          <h3 className="text-sm font-medium">How the score is built</h3>
           <ul className="mt-1 divide-y divide-line">
             {panel.factors.map((f) => (
               <FactorRow key={f.key} label={f.label} points={f.points} max={f.max} detail={f.detail} basis={f.basis} />

@@ -154,7 +154,7 @@ export function DistrictMap({
           ))}
       </MapContainer>
       {failed && (
-        <div className="absolute inset-x-0 bottom-0 z-[500] bg-critical-soft px-3 py-1.5 text-xs text-critical">
+        <div className="absolute inset-x-0 bottom-0 z-[500] bg-critical-soft px-3 py-2 text-xs text-critical">
           District boundaries could not be loaded.
         </div>
       )}

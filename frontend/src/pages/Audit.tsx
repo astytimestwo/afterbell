@@ -35,7 +35,7 @@ function Quiet({ children }: { children: ReactNode }) {
 }
 
 function Code({ children }: { children: ReactNode }) {
-  return <code className="rounded-[3px] bg-navy-50 px-1 py-px font-mono text-[12px] text-navy">{children}</code>;
+  return <code className="rounded bg-navy-50 px-1 py-px font-mono text-xs text-navy">{children}</code>;
 }
 
 function CallRow({ call }: { call: AiCall }) {
@@ -44,21 +44,21 @@ function CallRow({ call }: { call: AiCall }) {
   const signature = call.receipt_signature;
   return (
     <tr className="border-b border-line align-top last:border-0">
-      <td className="tabular whitespace-nowrap py-2.5 pl-4 pr-3 text-ink">{formatIst(call.at)}</td>
-      <td className="whitespace-nowrap py-2.5 pr-3 text-ink">
+      <td className="tabular whitespace-nowrap py-3 pl-4 pr-3 text-ink">{formatIst(call.at)}</td>
+      <td className="whitespace-nowrap py-3 pr-3 text-ink">
         {purposeLabel(call.purpose)}
         {call.signal_id && <span className="block text-xs text-muted">Report {call.signal_id}</span>}
       </td>
-      <td className="whitespace-nowrap py-2.5 pr-3 text-ink">{call.model_requested ?? <Quiet>Not set</Quiet>}</td>
-      <td className="whitespace-nowrap py-2.5 pr-3 text-ink">{call.model_answered ?? <Quiet>Not reported</Quiet>}</td>
-      <td className="whitespace-nowrap py-2.5 pr-3 text-ink">{call.cache_hit === null ? <Quiet>Not reported</Quiet> : call.cache_hit ? "Hit" : "Miss"}</td>
-      <td className="min-w-[7.5rem] py-2.5 pr-3 text-ink">
+      <td className="whitespace-nowrap py-3 pr-3 text-ink">{call.model_requested ?? <Quiet>Not set</Quiet>}</td>
+      <td className="whitespace-nowrap py-3 pr-3 text-ink">{call.model_answered ?? <Quiet>Not reported</Quiet>}</td>
+      <td className="whitespace-nowrap py-3 pr-3 text-ink">{call.cache_hit === null ? <Quiet>Not reported</Quiet> : call.cache_hit ? "Hit" : "Miss"}</td>
+      <td className="min-w-[7.5rem] py-3 pr-3 text-ink">
         {local.length > 0 ? local.map((r) => `${r.count} ${r.kind}`).join(", ") : <Quiet>Nothing</Quiet>}
       </td>
-      <td className="min-w-[7.5rem] py-2.5 pr-3 text-ink">
+      <td className="min-w-[7.5rem] py-3 pr-3 text-ink">
         {gateway === null ? <Quiet>Not reported</Quiet> : gateway.length > 0 ? gateway.join(", ") : <Quiet>Nothing</Quiet>}
       </td>
-      <td className="whitespace-nowrap py-2.5 pr-3">
+      <td className="whitespace-nowrap py-3 pr-3">
         {signature ? (
           <>
             <span className="font-mono text-xs text-ink" title={signature}>
@@ -70,14 +70,14 @@ function CallRow({ call }: { call: AiCall }) {
           <Quiet>None</Quiet>
         )}
       </td>
-      <td className="py-2.5 pr-4">
+      <td className="py-3 pr-4">
         {call.ok ? (
           <span className="whitespace-nowrap">
-            <span className="font-semibold text-ok">OK</span>
+            <span className="font-medium text-ok">OK</span>
             {call.latency_ms !== null && <span className="tabular text-muted"> {call.latency_ms} ms</span>}
           </span>
         ) : (
-          <span className="block min-w-[10rem] max-w-[18rem] break-words font-semibold text-critical">Failed{call.error ? `: ${call.error}` : ""}</span>
+          <span className="block min-w-[10rem] max-w-[18rem] break-words font-medium text-critical">Failed{call.error ? `: ${call.error}` : ""}</span>
         )}
       </td>
     </tr>
@@ -115,7 +115,7 @@ function CallsTable({ calls }: { calls: AiCall[] }) {
 function NoCalls({ llmEnabled }: { llmEnabled: boolean }) {
   if (llmEnabled) {
     return (
-      <div className="space-y-1.5 px-4 py-5 text-sm text-ink">
+      <div className="space-y-2 px-4 py-5 text-sm text-ink">
         <p>
           No AI calls have been made yet. Submitting a report from{" "}
           <Link className="link" to="/report">
@@ -131,7 +131,7 @@ function NoCalls({ llmEnabled }: { llmEnabled: boolean }) {
     );
   }
   return (
-    <div className="space-y-1.5 px-4 py-5 text-sm text-ink">
+    <div className="space-y-2 px-4 py-5 text-sm text-ink">
       <p>
         No AI calls have been made, because the report reader is in rule-based mode. It reads reports with keyword rules and makes no AI calls.
       </p>
@@ -161,13 +161,13 @@ export default function Audit() {
 
   return (
     <div>
-      <PageHeader title="Audit" lead="Every AI call Sanket makes is listed here with what the gateway reported about it." />
+      <PageHeader title="Audit" lead="Every AI call Sanket makes, with what the gateway reported about it" />
 
       <div className="grid gap-5 md:grid-cols-3">
         <Panel title="Report reader">
           <LoadState loading={meta.loading && !meta.data} error={meta.data ? null : failure(meta.error, "The page tries again every minute.")}>
             {extraction && (
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <ModeChip tone={extraction.mode === "llm" ? "live" : "plain"}>{extraction.label}</ModeChip>
                 <p className="text-[13px] text-ink">
                   {extraction.model ? (
@@ -188,15 +188,15 @@ export default function Audit() {
                 <dl className="mt-1 grid grid-cols-2 gap-3">
                   <div>
                     <dt className="text-[13px] text-ink">Read by rules</dt>
-                    <dd className="tabular font-display text-2xl font-semibold text-navy">{byRules}</dd>
+                    <dd className="tabular font-display text-2xl font-medium text-navy">{byRules}</dd>
                   </div>
                   <div>
                     <dt className="text-[13px] text-ink">Read by the LLM</dt>
-                    <dd className="tabular font-display text-2xl font-semibold text-navy">{byLlm}</dd>
+                    <dd className="tabular font-display text-2xl font-medium text-navy">{byLlm}</dd>
                   </div>
                 </dl>
                 <p className="mt-2 text-xs text-muted">
-                  <DataBadge simulated className="mr-1.5 align-middle" />
+                  <DataBadge simulated className="mr-2 align-middle" />
                   Every stored report is a test report.
                 </p>
               </div>
@@ -216,7 +216,7 @@ export default function Audit() {
             {loop.data && (
               <>
                 <p className="text-sm font-medium text-ink">{loop.data.label}</p>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{loop.data.note}</p>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted">{loop.data.note}</p>
                 {operator && loop.data.queued > 0 && (
                   <a className="link mt-2 inline-block text-[13px]" href="/api/v1/learning-loop/export">
                     Download the queued examples

@@ -41,12 +41,12 @@ export function SignalResultCard({ result }: { result: SignalResult }) {
         <Cell label="Onset" value={f.onset_text ?? "Not stated"} />
         <div className="col-span-2 sm:col-span-3">
           <dt className="text-xs text-muted">Symptoms, normalised</dt>
-          <dd className="mt-1 flex flex-wrap gap-1.5">
+          <dd className="mt-1 flex flex-wrap gap-2">
             {f.symptoms.length === 0 ? (
               <span className="text-sm text-ink">None recognised</span>
             ) : (
               f.symptoms.map((s) => (
-                <span key={s} className="rounded-[3px] bg-navy-50 px-1.5 py-0.5 text-xs font-medium text-navy">
+                <span key={s} className="rounded bg-navy-50 px-1.5 py-0.5 text-xs font-medium text-navy">
                   {s.replace(/_/g, " ")}
                 </span>
               ))
@@ -56,16 +56,16 @@ export function SignalResultCard({ result }: { result: SignalResult }) {
       </dl>
 
       {result.flagged && result.rule ? (
-        <div className="rounded border border-navy bg-navy-50 px-3 py-2.5">
+        <div className="rounded border border-navy bg-navy-50 px-3 py-3">
           <div className="flex flex-wrap items-center gap-2">
             {result.severity && <SeverityTag severity={result.severity} />}
-            <p className="text-sm font-semibold text-navy">{result.rule.label}</p>
+            <p className="text-sm font-medium text-navy">{result.rule.label}</p>
             <ModeChip>{result.rule.basis}</ModeChip>
           </div>
           <ul className="mt-2 space-y-1">
             {result.rule.matched.map((line) => (
               <li key={line} className="flex gap-2 text-[13px] text-ink">
-                <Check size={15} className="mt-0.5 shrink-0 text-accent-ink" aria-hidden />
+                <Check size={16} className="mt-0.5 shrink-0 text-muted" aria-hidden />
                 {line}
               </li>
             ))}
@@ -82,7 +82,7 @@ export function SignalResultCard({ result }: { result: SignalResult }) {
           )}
         </div>
       ) : (
-        <p className="rounded border border-line bg-paper px-3 py-2.5 text-sm text-ink">
+        <p className="rounded border border-line bg-paper px-3 py-3 text-sm text-ink">
           No rule fired. {result.stored ? "The report is stored and counts toward the community-cluster rule for its block." : ""}
         </p>
       )}
@@ -91,7 +91,7 @@ export function SignalResultCard({ result }: { result: SignalResult }) {
         <div>
           <p className="text-sm font-medium text-ink">{result.routing.summary}</p>
           {result.routing.facilities.length > 0 && (
-            <ol className="mt-2 space-y-1.5">
+            <ol className="mt-2 space-y-2">
               {result.routing.facilities.slice(0, 3).map((r, i) => (
                 <li key={`${r.facility}-${i}`} className="border-l-2 border-navy-200 pl-3 text-[13px] text-ink">
                   {r.facility}, {r.district}

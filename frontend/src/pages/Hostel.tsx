@@ -28,40 +28,40 @@ export default function HostelPage() {
 
   return (
     <div>
-      <Link to="/report" className="mb-3 inline-flex items-center gap-1.5 text-[13px] text-muted no-underline hover:text-navy">
-        <ArrowLeft size={15} aria-hidden /> Report intake
+      <Link to="/report" className="mb-3 inline-flex items-center gap-2 text-[13px] text-muted no-underline hover:text-navy">
+        <ArrowLeft size={16} aria-hidden /> Report intake
       </Link>
       <LoadState loading={loading && !data} error={data ? null : error}>
         {data && (
           <>
             <PageHeader
               title={data.name}
-              lead={`${data.block ? `${data.block} block, ` : ""}${data.district} district. ${data.residents} residents.`}
+              lead={`${data.block ? `${data.block} block, ` : ""}${data.district} district, ${data.residents} residents`}
               aside={<DataBadge simulated={data.is_simulated} />}
             />
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
               <Panel title="Children sick, last 14 days" aside={<DataBadge simulated />}>
                 {data.reports.length === 0 ? (
-                  <p className="text-sm text-muted">No daily counts have been filed.</p>
+                  <p className="text-sm text-muted">No daily counts have been filed</p>
                 ) : (
                   <div className="overflow-x-auto">
                     <div className="flex min-w-[360px] items-end gap-2" style={{ height: 220 }} role="img" aria-label={`Daily sick counts: ${data.reports.map((r) => `${r.date} ${r.sick}`).join(", ")}`}>
                       {data.reports.map((r) => (
                         <div key={r.date} className="flex h-full flex-1 flex-col items-center justify-end">
-                          <span className={`tabular text-sm font-semibold ${r.flagged ? "text-high" : "text-navy"}`}>{r.sick}</span>
+                          <span className={`tabular text-sm font-medium ${r.flagged ? "text-high" : "text-navy"}`}>{r.sick}</span>
                           <div
                             className={`mt-1 w-full max-w-[52px] rounded-t-[3px] ${r.flagged ? "bg-high" : "bg-navy-200"}`}
                             style={{ height: `${Math.max(3, (r.sick / max) * 150)}px` }}
                           />
-                          <span className="mt-1.5 text-[11px] text-muted">{dayFormat.format(new Date(`${r.date}T00:00:00Z`))}</span>
-                          <span className={`h-4 text-[11px] font-semibold ${r.flagged ? "text-high" : "text-transparent"}`}>{r.flagged ? "Flagged" : "."}</span>
+                          <span className="mt-2 text-xs text-muted">{dayFormat.format(new Date(`${r.date}T00:00:00Z`))}</span>
+                          <span className={`h-4 text-xs font-medium ${r.flagged ? "text-high" : "text-transparent"}`}>{r.flagged ? "Flagged" : "."}</span>
                         </div>
                       ))}
                     </div>
                   </div>
                 )}
                 <p className="mt-3 border-t border-line pt-3 text-[13px] text-muted">Rule: {data.rule.rule_text}</p>
-                {data.latest?.flagged && <p className="mt-1.5 text-sm font-medium text-high">Latest day: {data.latest.flag_reason}.</p>}
+                {data.latest?.flagged && <p className="mt-2 text-sm font-medium text-high">Latest day: {data.latest.flag_reason}.</p>}
               </Panel>
 
               <div className="space-y-5">
@@ -74,7 +74,7 @@ export default function HostelPage() {
                       </Link>
                     </p>
                   ) : (
-                    <p className="text-sm text-muted">No incident has been opened for this hostel.</p>
+                    <p className="text-sm text-muted">No incident has been opened for this hostel</p>
                   )}
                 </Panel>
                 {data.real_history && (
