@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local database and generated files
+*.db
+*.sqlite
+*.sqlite3
+backend/var/
+
+# Downloaded source files (re-fetched by the scripts)
+backend/scripts/_cache/
+
+# Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Tools
+.remember/
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
