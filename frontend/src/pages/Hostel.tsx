@@ -79,7 +79,7 @@ export default function HostelPage() {
                 </Panel>
                 {data.real_history && (
                   <Panel title="The same district, earlier this year" aside={<DataBadge simulated={false} />}>
-                    <p className="text-sm leading-relaxed text-ink">{data.real_history.text.replace(/^Real:\s*/, "")}</p>
+                    <p className="text-sm leading-relaxed text-ink">{data.real_history.text}</p>
                     <p className="mt-2 text-xs text-muted">
                       Outbreak id {data.real_history.outbreak_id}. <SourceLink href={data.real_history.source_url}>{data.real_history.source_label}</SourceLink>
                     </p>

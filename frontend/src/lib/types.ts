@@ -146,7 +146,7 @@ export type ReadinessPanelData = {
   gap_text: string | null;
   reach_km: number;
   is_simulated: boolean;
-  real_fact: { text: string; source_label: string; source_url: string } | null;
+  real_fact: { text: string; sources: { label: string; url: string }[] } | null;
 };
 
 export type Routing = { summary: string; facilities: FacilityRoute[]; gap: boolean; is_simulated: boolean };

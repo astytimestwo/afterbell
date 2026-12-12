@@ -1,5 +1,5 @@
 {
-  "_note": "The Simulia replay. real_track holds only events from published sources, each with its link; where a source gives a date but no time, time_known is false and the event is placed at midday for ordering only. simulated_track is invented: reports injected at plausible times and run through the real pipeline, plus simulated operator actions. Nothing on the simulated track claims the antidote arrived sooner or that lives were saved.",
+  "_note": "The Simulia replay. real_track holds only events from published sources, each with its link; where a source gives a date but no time, time_known is false and the event is placed at midday for ordering only. simulated_track is invented: reports injected at plausible times and run through the real pipeline, plus simulated operator actions. Nothing on the simulated track claims the antidote arrived sooner or that lives were saved. Every real event was re-opened at its source on 12 December 2026; where outlets disagree (death counts, where the antidote was flown from) the text says which outlet says what.",
   "id": "simulia",
   "title": "The Simulia hooch tragedy",
   "subtitle": "Balasore district, Odisha, December 2026",
@@ -9,55 +9,101 @@
   "real_track": [
     {
       "key": "drinking",
-      "sort_ist": "2026-12-02T19:00",
+      "sort_ist": "2026-12-02T20:00",
       "when": "Wed 2 Dec, evening",
       "time_known": false,
-      "text": "People in and around Simulia, Balasore district, drink country liquor from a local outlet.",
-      "sources": [{"label": "Shanmugam IAS Academy explainer", "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"}]
+      "text": "Country liquor sold in the Simulia area of Balasore district is drunk. People complain of chest and stomach pain soon after.",
+      "sources": [
+        {
+          "label": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/methanol-found-in-hooch-linked-to-42-deaths-in-odisha-101796786688219.html"
+        },
+        {
+          "label": "New Indian Express, 3 Dec",
+          "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/03/suspected-hooch-tragedy-claims-12-lives-in-odishas-balasore-cm-majhi-orders-rdc-probe"
+        }
+      ]
     },
     {
       "key": "seven-deaths",
-      "sort_ist": "2026-12-03T10:30",
+      "sort_ist": "2026-12-03T10:27",
       "when": "Thu 3 Dec, by about 10:30",
       "time_known": true,
-      "text": "The Collector reports seven deaths. Excise teams are on site. The minister says the cause could be food poisoning or liquor.",
-      "sources": [{"label": "Sambad English", "url": "https://sambadenglish.com/latest-news/spurious-liquor-claims-seven-lives-in-odishas-baleshwar-12861640"}]
+      "text": "The excise minister says the Collector has reported seven deaths so far. Two official teams are at the spot. The cause, he says, could be food poisoning or liquor.",
+      "sources": [
+        {
+          "label": "Sambad English",
+          "url": "https://sambadenglish.com/latest-news/spurious-liquor-claims-seven-lives-in-odishas-baleshwar-12861640"
+        }
+      ]
     },
     {
       "key": "inquiry",
       "sort_ist": "2026-12-03T12:00",
       "when": "Thu 3 Dec",
       "time_known": false,
-      "text": "An administrative inquiry is ordered. The state human rights commission takes up the case.",
-      "sources": [{"label": "Shanmugam IAS Academy explainer", "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"}]
+      "text": "The Chief Minister orders an administrative inquiry. The state human rights commission takes up the case on its own motion.",
+      "sources": [
+        {
+          "label": "Shanmugam IAS Academy explainer",
+          "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"
+        }
+      ]
     },
     {
-      "key": "thirteen-dead",
-      "sort_ist": "2026-12-04T12:00",
+      "key": "toll-32",
+      "sort_ist": "2026-12-04T16:00",
       "when": "Fri 4 Dec",
       "time_known": false,
-      "text": "At least 13 dead. A Crime Branch probe is ordered and seven excise officials are suspended.",
-      "sources": [{"label": "Shanmugam IAS Academy explainer", "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"}]
+      "text": "The toll reaches 32 by the New Indian Express's count; the district administration confirms 26 and starts a door-to-door survey in Simulia and Khaira. A Crime Branch probe is ordered and seven officials are suspended.",
+      "sources": [
+        {
+          "label": "New Indian Express, 4 Dec",
+          "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/04/odisha-cm-orders-crime-branch-probe-into-balasore-hooch-tragedy-as-death-toll-rises-to-32"
+        },
+        {
+          "label": "Shanmugam IAS Academy explainer",
+          "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"
+        }
+      ]
     },
     {
       "key": "fomepizole-arrives",
-      "sort_ist": "2026-12-04T23:00",
-      "when": "Fri 4 Dec, late night",
+      "sort_ist": "2026-12-04T23:30",
+      "when": "Night of Fri 4 Dec to Sat 5 Dec",
       "time_known": false,
       "highlight": "antidote",
-      "text": "Fomepizole, the antidote, was not available in Odisha. It arrives at SCB hospital, Cuttack, from New Delhi.",
-      "sources": [{"label": "OTV", "url": "https://odishatv.in/odisha/odisha-hooch-tragedy-life-saving-fomepizole-injection-rushed-from-delhi-for-critical-patients-12868503"}]
+      "text": "Fomepizole, the antidote, was not available in Odisha. It is brought in from outside the state: from New Delhi late on Friday night by OTV's account, from Mumbai at about 1 am on Saturday by the New Indian Express's.",
+      "sources": [
+        {
+          "label": "OTV",
+          "url": "https://odishatv.in/odisha/odisha-hooch-tragedy-life-saving-fomepizole-injection-rushed-from-delhi-for-critical-patients-12868503"
+        },
+        {
+          "label": "New Indian Express, 5 Dec",
+          "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/05/odisha-hooch-tragedy-toll-rises-to-36-as-accused-liquor-trader-dies-in-judicial-custody"
+        }
+      ]
     },
     {
       "key": "toll-36",
       "sort_ist": "2026-12-05T12:00",
       "when": "Sat 5 Dec",
       "time_known": false,
-      "text": "The toll reaches 36. A family of three dies. A judicial inquiry is ordered and suspensions rise to 11.",
+      "text": "The toll reaches 36 by the New Indian Express's count; SCB hospital's records say 33. Three members of one family die within hours of one another. A judicial inquiry is ordered and suspensions rise to 11.",
       "sources": [
-        {"label": "New Indian Express, 5 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/05/odisha-hooch-tragedy-toll-rises-to-36-as-accused-liquor-trader-dies-in-judicial-custody"},
-        {"label": "New Indian Express, 8 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/08/death-on-demand-serving-poison-to-the-poor-at-doorsteps-in-odisha"},
-        {"label": "Shanmugam IAS Academy explainer", "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"}
+        {
+          "label": "New Indian Express, 5 Dec",
+          "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/05/odisha-hooch-tragedy-toll-rises-to-36-as-accused-liquor-trader-dies-in-judicial-custody"
+        },
+        {
+          "label": "New Indian Express, 8 Dec",
+          "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/08/death-on-demand-serving-poison-to-the-poor-at-doorsteps-in-odisha"
+        },
+        {
+          "label": "Shanmugam IAS Academy explainer",
+          "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"
+        }
       ]
     },
     {
@@ -65,31 +111,48 @@
       "sort_ist": "2026-12-06T12:00",
       "when": "Sun 6 Dec",
       "time_known": false,
-      "text": "The toll is 37. Nine more patients are referred to SCB hospital. Residents of Khaira block a road with six bodies.",
+      "text": "The toll is 37 by the New Indian Express's count; the official toll is 35. Nine more patients are referred to SCB hospital. Residents of Khaira block a road with the bodies of six victims.",
       "sources": [
-        {"label": "New Indian Express, 6 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/06/odisha-hooch-tragedy-death-toll-mounts-to-37-nine-more-patients-referred-to-cuttacks-scb-hospital"},
-        {"label": "New Indian Express, 7 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/07/odishas-khaira-rages-over-hooch-deaths-locals-block-road-with-6-bodies"}
+        {
+          "label": "New Indian Express, 6 Dec",
+          "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/06/odisha-hooch-tragedy-death-toll-mounts-to-37-nine-more-patients-referred-to-cuttacks-scb-hospital"
+        },
+        {
+          "label": "New Indian Express, 7 Dec",
+          "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/07/odishas-khaira-rages-over-hooch-deaths-locals-block-road-with-6-bodies"
+        }
       ]
     },
     {
       "key": "last-admissions",
       "sort_ist": "2026-12-07T18:00",
-      "when": "Mon 7 Dec",
+      "when": "Mon 7 Dec, evening",
       "time_known": false,
       "highlight": "arrivals",
-      "text": "The last new patients are admitted at SCB hospital.",
-      "sources": [{"label": "New Indian Express, 12 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/12/odisha-death-toll-rises-to-21-at-scb-mch-16-in-icu"}]
+      "text": "The last new patient linked to the tragedy is admitted at SCB hospital.",
+      "sources": [
+        {
+          "label": "New Indian Express, 12 Dec",
+          "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/12/odisha-death-toll-rises-to-21-at-scb-mch-16-in-icu"
+        }
+      ]
     },
     {
       "key": "methanol-confirmed",
-      "sort_ist": "2026-12-09T12:00",
-      "when": "About 9 Dec",
+      "sort_ist": "2026-12-09T09:00",
+      "when": "Wed 9 Dec",
       "time_known": false,
       "highlight": "cause",
-      "text": "Forensic reports confirm methanol. The toll is 42. The opposition calls a statewide shutdown.",
+      "text": "Forensic and post-mortem reports confirm methanol in the liquor. The toll is 42, with 71 still in hospital. The opposition had called a statewide shutdown for this day.",
       "sources": [
-        {"label": "Hindustan Times", "url": "https://www.hindustantimes.com/india-news/methanol-found-in-hooch-linked-to-42-deaths-in-odisha-101796786688219.html"},
-        {"label": "New Indian Express, 7 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/07/bjd-calls-odisha-bandh-on-dec-9-shunt-out-excise-min-says-naveen-patnaik"}
+        {
+          "label": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/methanol-found-in-hooch-linked-to-42-deaths-in-odisha-101796786688219.html"
+        },
+        {
+          "label": "New Indian Express, 7 Dec (shutdown call)",
+          "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/07/bjd-calls-odisha-bandh-on-dec-9-shunt-out-excise-min-says-naveen-patnaik"
+        }
       ]
     },
     {
@@ -97,8 +160,13 @@
       "sort_ist": "2026-12-11T12:00",
       "when": "Fri 11 Dec",
       "time_known": false,
-      "text": "SCB hospital: 21 dead of 84 admitted, 16 still in intensive care.",
-      "sources": [{"label": "New Indian Express, 12 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/12/odisha-death-toll-rises-to-21-at-scb-mch-16-in-icu"}]
+      "text": "SCB hospital: 84 admitted, 21 dead, 33 still under treatment, 16 of them in intensive care.",
+      "sources": [
+        {
+          "label": "New Indian Express, 12 Dec",
+          "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/12/odisha-death-toll-rises-to-21-at-scb-mch-16-in-icu"
+        }
+      ]
     }
   ],
   "simulated_track": [
@@ -172,7 +240,10 @@
     {
       "at_ist": "2026-12-03T07:45",
       "kind": "recall_status",
-      "updates": {"contacted": 9, "at_hospital": 4},
+      "updates": {
+        "contacted": 9,
+        "at_hospital": 4
+      },
       "actor": "Health workers",
       "title": "Recall progress: 9 people contacted, 4 brought to hospital"
     }

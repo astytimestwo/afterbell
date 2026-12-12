@@ -269,11 +269,11 @@ export default function Replay() {
               />
               <Tile
                 label="What happened: antidote (real)"
-                value={antidoteReached ? "Reached SCB hospital from New Delhi" : "Not in Odisha"}
+                value={antidoteReached ? "Brought in from outside the state" : "Not in Odisha"}
                 detail={
                   antidoteReached && antidote
-                    ? `${antidote.when}. Source: ${antidote.sources[0].label}.`
-                    : "Fomepizole was not available in the state. Source: OTV."
+                    ? `${antidote.when}. Sources: ${antidote.sources.map((s) => s.label).join(", ")}.`
+                    : "Fomepizole was not available in the state. Sources: OTV, New Indian Express."
                 }
                 tone={antidoteReached ? "plain" : "quiet"}
               />

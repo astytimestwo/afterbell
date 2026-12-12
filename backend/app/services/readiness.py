@@ -20,9 +20,17 @@ from app.models.schemas import FacilityRoute, RoutingAdvice
 from app.models.tables import STOCK_ITEMS, Facility, OutbreakHistory, Stock
 
 SIMULIA_FACT = {
-    "text": "During the Simulia tragedy fomepizole was not available in Odisha and was brought from New Delhi late on 4 December 2026.",
-    "source_label": "OTV",
-    "source_url": "https://odishatv.in/odisha/odisha-hooch-tragedy-life-saving-fomepizole-injection-rushed-from-delhi-for-critical-patients-12868503",
+    "text": "During the Simulia tragedy fomepizole was not available in Odisha. It was brought in from outside the state on the night of 4 to 5 December 2026, two days after the liquor was drunk.",
+    "sources": [
+        {
+            "label": "OTV (from New Delhi, late on Friday night)",
+            "url": "https://odishatv.in/odisha/odisha-hooch-tragedy-life-saving-fomepizole-injection-rushed-from-delhi-for-critical-patients-12868503",
+        },
+        {
+            "label": "New Indian Express (from Mumbai, about 1 am on Saturday)",
+            "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/05/odisha-hooch-tragedy-toll-rises-to-36-as-accused-liquor-trader-dies-in-judicial-custody",
+        },
+    ],
 }
 
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")

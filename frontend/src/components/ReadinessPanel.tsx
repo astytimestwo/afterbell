@@ -55,7 +55,14 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
       {panel.real_fact && (
         <p className="border-l-2 border-navy pl-3 text-[13px] leading-snug text-ink">
           <DataBadge simulated={false} className="mr-1.5 align-middle" />
-          {panel.real_fact.text.replace(/^Real:\s*/, "")} <SourceLink href={panel.real_fact.source_url}>Source: {panel.real_fact.source_label}</SourceLink>
+          {panel.real_fact.text} Sources:{" "}
+          {panel.real_fact.sources.map((source, index) => (
+            <span key={source.url}>
+              {index > 0 ? "; " : ""}
+              <SourceLink href={source.url}>{source.label}</SourceLink>
+            </span>
+          ))}
+          .
         </p>
       )}
 
