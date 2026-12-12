@@ -108,3 +108,19 @@ def test_seeded_hostel_incident_carries_the_model_suggestion(client):
     cause = detail["likely_cause"]
     assert cause["source"] == "model" and cause["group"] == "viral_hepatitis"
     assert any(c["stage"] == "cause_suspected" and c["at"] for c in detail["clock"])
+
+
+def test_adaption_scoring_uses_the_same_held_out_rows():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("adaption_eval", DATA_DIR.parents[1] / "scripts" / "adaption_eval.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    test_rows = baseline.read_jsonl(NCDC / "test.jsonl")
+    perfect = module.score([f" {row['label']}\n" for row in test_rows], "test model")
+    assert perfect["n_test"] == len(test_rows) and perfect["accuracy"] == 1.0 and perfect["unrecognised_outputs"] == 0
+    assert module.to_label("Cause group: viral hepatitis.", ["viral_hepatitis", "typhoid"]) == ("viral_hepatitis", True)
+    assert module.to_label("no idea", ["viral_hepatitis"]) == ("other_unknown_fever", False)
+    with pytest.raises(SystemExit):
+        module.score(["typhoid"], "too short")
