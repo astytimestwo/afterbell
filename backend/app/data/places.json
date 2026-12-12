@@ -1,0 +1,677 @@
+{
+  "source": "OpenStreetMap contributors, ODbL (Nominatim)",
+  "fetched_at": "2026-12-12T12:37:42Z",
+  "_note": "District headquarters towns and the blocks of Balasore and Subarnapur, each block placed at its headquarters town or village. neighbours lists the other blocks of the same district within 25 km great-circle distance: an approximation of adjacency, not the official boundary. located_at names the OSM feature the point comes from: a settlement (city, town or village) or, where OSM has no settlement of that name, the tehsil ('county boundary'). Aliases are spellings seen in OpenStreetMap or on https://en.wikipedia.org/wiki/List_of_districts_of_Odisha. Built by backend/scripts/build_facilities.py.",
+  "places": [
+    {
+      "name": "Angul",
+      "kind": "district_hq",
+      "district": "Angul",
+      "lat": 20.83824,
+      "lon": 85.09739,
+      "aliases": [
+        "Anugola"
+      ],
+      "osm_type": "node",
+      "osm_id": 245691299,
+      "located_at": "town"
+    },
+    {
+      "name": "Balangir",
+      "kind": "district_hq",
+      "district": "Balangir",
+      "lat": 20.70415,
+      "lon": 83.49029,
+      "aliases": [
+        "Bolangir"
+      ],
+      "osm_type": "node",
+      "osm_id": 5746377450,
+      "located_at": "town"
+    },
+    {
+      "name": "Balasore",
+      "kind": "district_hq",
+      "district": "Balasore",
+      "lat": 21.50171,
+      "lon": 86.92167,
+      "aliases": [
+        "Baleshwar"
+      ],
+      "osm_type": "node",
+      "osm_id": 1370641379,
+      "located_at": "town"
+    },
+    {
+      "name": "Bargarh",
+      "kind": "district_hq",
+      "district": "Bargarh",
+      "lat": 21.3335,
+      "lon": 83.61905,
+      "aliases": [
+        "Baragada",
+        "Baragarh"
+      ],
+      "osm_type": "node",
+      "osm_id": 245694333,
+      "located_at": "town"
+    },
+    {
+      "name": "Bhadrak",
+      "kind": "district_hq",
+      "district": "Bhadrak",
+      "lat": 21.06333,
+      "lon": 86.50537,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 2431253279,
+      "located_at": "city"
+    },
+    {
+      "name": "Boudh",
+      "kind": "district_hq",
+      "district": "Boudh",
+      "lat": 20.84156,
+      "lon": 84.32133,
+      "aliases": [
+        "Baudh"
+      ],
+      "osm_type": "node",
+      "osm_id": 2275459338,
+      "located_at": "town"
+    },
+    {
+      "name": "Cuttack",
+      "kind": "district_hq",
+      "district": "Cuttack",
+      "lat": 20.4686,
+      "lon": 85.8792,
+      "aliases": [
+        "Kataka"
+      ],
+      "osm_type": "node",
+      "osm_id": 245688972,
+      "located_at": "city"
+    },
+    {
+      "name": "Deogarh",
+      "kind": "district_hq",
+      "district": "Deogarh",
+      "lat": 21.53708,
+      "lon": 84.73012,
+      "aliases": [
+        "Debagada",
+        "Debagarh"
+      ],
+      "osm_type": "node",
+      "osm_id": 566196808,
+      "located_at": "town"
+    },
+    {
+      "name": "Dhenkanal",
+      "kind": "district_hq",
+      "district": "Dhenkanal",
+      "lat": 20.66138,
+      "lon": 85.60096,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 6465270685,
+      "located_at": "town"
+    },
+    {
+      "name": "Paralakhemundi",
+      "kind": "district_hq",
+      "district": "Gajapati",
+      "lat": 18.78067,
+      "lon": 84.08908,
+      "aliases": [
+        "Parlakimidi"
+      ],
+      "osm_type": "node",
+      "osm_id": 2412822046,
+      "located_at": "town"
+    },
+    {
+      "name": "Chhatrapur",
+      "kind": "district_hq",
+      "district": "Ganjam",
+      "lat": 19.35616,
+      "lon": 84.98124,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 4416094104,
+      "located_at": "town"
+    },
+    {
+      "name": "Jagatsinghpur",
+      "kind": "district_hq",
+      "district": "Jagatsinghpur",
+      "lat": 20.25939,
+      "lon": 86.16609,
+      "aliases": [
+        "Jagatsinghapur"
+      ],
+      "osm_type": "node",
+      "osm_id": 2441357738,
+      "located_at": "town"
+    },
+    {
+      "name": "Jajpur",
+      "kind": "district_hq",
+      "district": "Jajpur",
+      "lat": 20.85227,
+      "lon": 86.33857,
+      "aliases": [
+        "Jajapur"
+      ],
+      "osm_type": "node",
+      "osm_id": 245691345,
+      "located_at": "town"
+    },
+    {
+      "name": "Jharsuguda",
+      "kind": "district_hq",
+      "district": "Jharsuguda",
+      "lat": 21.86536,
+      "lon": 84.02397,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 2480890771,
+      "located_at": "town"
+    },
+    {
+      "name": "Bhawanipatna",
+      "kind": "district_hq",
+      "district": "Kalahandi",
+      "lat": 19.9105,
+      "lon": 83.16783,
+      "aliases": [
+        "Bhabanipatana"
+      ],
+      "osm_type": "node",
+      "osm_id": 2468104991,
+      "located_at": "town"
+    },
+    {
+      "name": "Phulbani",
+      "kind": "district_hq",
+      "district": "Kandhamal",
+      "lat": 20.47623,
+      "lon": 84.23485,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 245689050,
+      "located_at": "town"
+    },
+    {
+      "name": "Kendrapara",
+      "kind": "district_hq",
+      "district": "Kendrapara",
+      "lat": 20.50421,
+      "lon": 86.41599,
+      "aliases": [
+        "Kendrapada"
+      ],
+      "osm_type": "node",
+      "osm_id": 245689350,
+      "located_at": "town"
+    },
+    {
+      "name": "Keonjhar",
+      "kind": "district_hq",
+      "district": "Keonjhar",
+      "lat": 21.63762,
+      "lon": 85.60886,
+      "aliases": [
+        "Kendujhar",
+        "Kendujhargarh"
+      ],
+      "osm_type": "node",
+      "osm_id": 904988271,
+      "located_at": "city"
+    },
+    {
+      "name": "Khordha",
+      "kind": "district_hq",
+      "district": "Khordha",
+      "lat": 20.17277,
+      "lon": 85.61386,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 5722967600,
+      "located_at": "town"
+    },
+    {
+      "name": "Koraput",
+      "kind": "district_hq",
+      "district": "Koraput",
+      "lat": 18.81095,
+      "lon": 82.71413,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 570821211,
+      "located_at": "town"
+    },
+    {
+      "name": "Malkangiri",
+      "kind": "district_hq",
+      "district": "Malkangiri",
+      "lat": 18.35835,
+      "lon": 81.89824,
+      "aliases": [],
+      "osm_type": "relation",
+      "osm_id": 10117695,
+      "located_at": "county boundary"
+    },
+    {
+      "name": "Baripada",
+      "kind": "district_hq",
+      "district": "Mayurbhanj",
+      "lat": 21.93425,
+      "lon": 86.73088,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 245701571,
+      "located_at": "city"
+    },
+    {
+      "name": "Nabarangpur",
+      "kind": "district_hq",
+      "district": "Nabarangpur",
+      "lat": 19.23236,
+      "lon": 82.54945,
+      "aliases": [
+        "Nabarangapur"
+      ],
+      "osm_type": "node",
+      "osm_id": 245679511,
+      "located_at": "town"
+    },
+    {
+      "name": "Nayagarh",
+      "kind": "district_hq",
+      "district": "Nayagarh",
+      "lat": 20.12728,
+      "lon": 85.10441,
+      "aliases": [
+        "Nayagada"
+      ],
+      "osm_type": "node",
+      "osm_id": 2275459369,
+      "located_at": "town"
+    },
+    {
+      "name": "Nuapada",
+      "kind": "district_hq",
+      "district": "Nuapada",
+      "lat": 20.80852,
+      "lon": 82.53402,
+      "aliases": [
+        "Nawapara",
+        "Nuaparha Tanwat"
+      ],
+      "osm_type": "node",
+      "osm_id": 245691064,
+      "located_at": "town"
+    },
+    {
+      "name": "Puri",
+      "kind": "district_hq",
+      "district": "Puri",
+      "lat": 19.80761,
+      "lon": 85.82525,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 245685894,
+      "located_at": "city"
+    },
+    {
+      "name": "Rayagada",
+      "kind": "district_hq",
+      "district": "Rayagada",
+      "lat": 19.1696,
+      "lon": 83.418,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 245678278,
+      "located_at": "town"
+    },
+    {
+      "name": "Sambalpur",
+      "kind": "district_hq",
+      "district": "Sambalpur",
+      "lat": 21.47054,
+      "lon": 83.97615,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 806277894,
+      "located_at": "city"
+    },
+    {
+      "name": "Sonepur",
+      "kind": "district_hq",
+      "district": "Subarnapur",
+      "lat": 20.84539,
+      "lon": 83.90908,
+      "aliases": [
+        "Sonpur",
+        "Subarnapur"
+      ],
+      "osm_type": "node",
+      "osm_id": 245691342,
+      "located_at": "town"
+    },
+    {
+      "name": "Sundargarh",
+      "kind": "district_hq",
+      "district": "Sundargarh",
+      "lat": 22.11997,
+      "lon": 84.03699,
+      "aliases": [
+        "Sundaragada"
+      ],
+      "osm_type": "node",
+      "osm_id": 245702738,
+      "located_at": "town"
+    },
+    {
+      "name": "Bahanaga",
+      "kind": "block",
+      "district": "Balasore",
+      "lat": 21.34099,
+      "lon": 86.76525,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 4697935889,
+      "located_at": "village",
+      "neighbours": [
+        "Balasore Sadar",
+        "Nilagiri",
+        "Remuna",
+        "Soro"
+      ]
+    },
+    {
+      "name": "Balasore Sadar",
+      "kind": "block",
+      "district": "Balasore",
+      "lat": 21.50171,
+      "lon": 86.92167,
+      "aliases": [
+        "Baleshwar Sadar"
+      ],
+      "osm_type": "node",
+      "osm_id": 1370641379,
+      "located_at": "town",
+      "neighbours": [
+        "Bahanaga",
+        "Basta",
+        "Nilagiri",
+        "Remuna"
+      ]
+    },
+    {
+      "name": "Baliapal",
+      "kind": "block",
+      "district": "Balasore",
+      "lat": 21.65311,
+      "lon": 87.28724,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 245696548,
+      "located_at": "village",
+      "neighbours": [
+        "Basta",
+        "Bhograi",
+        "Jaleswar"
+      ]
+    },
+    {
+      "name": "Basta",
+      "kind": "block",
+      "district": "Balasore",
+      "lat": 21.67888,
+      "lon": 87.06462,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 245698750,
+      "located_at": "village",
+      "neighbours": [
+        "Balasore Sadar",
+        "Baliapal",
+        "Jaleswar"
+      ]
+    },
+    {
+      "name": "Bhograi",
+      "kind": "block",
+      "district": "Balasore",
+      "lat": 21.65551,
+      "lon": 87.35577,
+      "aliases": [
+        "Bhogarai"
+      ],
+      "osm_type": "node",
+      "osm_id": 7151132758,
+      "located_at": "village",
+      "neighbours": [
+        "Baliapal",
+        "Jaleswar"
+      ]
+    },
+    {
+      "name": "Jaleswar",
+      "kind": "block",
+      "district": "Balasore",
+      "lat": 21.80421,
+      "lon": 87.22454,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 570047173,
+      "located_at": "town",
+      "neighbours": [
+        "Baliapal",
+        "Basta",
+        "Bhograi"
+      ]
+    },
+    {
+      "name": "Khaira",
+      "kind": "block",
+      "district": "Balasore",
+      "lat": 21.28196,
+      "lon": 86.46382,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 7150922071,
+      "located_at": "village",
+      "neighbours": [
+        "Oupada",
+        "Simulia",
+        "Soro"
+      ]
+    },
+    {
+      "name": "Nilagiri",
+      "kind": "block",
+      "district": "Balasore",
+      "lat": 21.46157,
+      "lon": 86.76701,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 2430894527,
+      "located_at": "village",
+      "neighbours": [
+        "Bahanaga",
+        "Balasore Sadar",
+        "Remuna",
+        "Soro"
+      ]
+    },
+    {
+      "name": "Oupada",
+      "kind": "block",
+      "district": "Balasore",
+      "lat": 21.32684,
+      "lon": 86.50605,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 7150933330,
+      "located_at": "village",
+      "neighbours": [
+        "Khaira",
+        "Simulia",
+        "Soro"
+      ]
+    },
+    {
+      "name": "Remuna",
+      "kind": "block",
+      "district": "Balasore",
+      "lat": 21.54273,
+      "lon": 86.85518,
+      "aliases": [],
+      "osm_type": "relation",
+      "osm_id": 10093627,
+      "located_at": "county boundary",
+      "neighbours": [
+        "Bahanaga",
+        "Balasore Sadar",
+        "Nilagiri"
+      ]
+    },
+    {
+      "name": "Simulia",
+      "kind": "block",
+      "district": "Balasore",
+      "lat": 21.16861,
+      "lon": 86.57704,
+      "aliases": [
+        "Similia"
+      ],
+      "osm_type": "node",
+      "osm_id": 7150918788,
+      "located_at": "village",
+      "neighbours": [
+        "Khaira",
+        "Oupada",
+        "Soro"
+      ]
+    },
+    {
+      "name": "Soro",
+      "kind": "block",
+      "district": "Balasore",
+      "lat": 21.28172,
+      "lon": 86.6877,
+      "aliases": [
+        "Sora"
+      ],
+      "osm_type": "node",
+      "osm_id": 245694079,
+      "located_at": "village",
+      "neighbours": [
+        "Bahanaga",
+        "Khaira",
+        "Nilagiri",
+        "Oupada",
+        "Simulia"
+      ]
+    },
+    {
+      "name": "Binika",
+      "kind": "block",
+      "district": "Subarnapur",
+      "lat": 21.02478,
+      "lon": 83.81196,
+      "aliases": [
+        "Binka"
+      ],
+      "osm_type": "node",
+      "osm_id": 2051378373,
+      "located_at": "town",
+      "neighbours": [
+        "Sonepur",
+        "Ullunda"
+      ]
+    },
+    {
+      "name": "Birmaharajpur",
+      "kind": "block",
+      "district": "Subarnapur",
+      "lat": 20.86812,
+      "lon": 84.04749,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 5304082045,
+      "located_at": "town",
+      "neighbours": [
+        "Sonepur",
+        "Ullunda"
+      ]
+    },
+    {
+      "name": "Dunguripali",
+      "kind": "block",
+      "district": "Subarnapur",
+      "lat": 21.04448,
+      "lon": 83.55217,
+      "aliases": [
+        "Dungripali"
+      ],
+      "osm_type": "node",
+      "osm_id": 7873747213,
+      "located_at": "town",
+      "neighbours": []
+    },
+    {
+      "name": "Sonepur",
+      "kind": "block",
+      "district": "Subarnapur",
+      "lat": 20.84539,
+      "lon": 83.90908,
+      "aliases": [
+        "Sonpur",
+        "Subarnapur"
+      ],
+      "osm_type": "node",
+      "osm_id": 245691342,
+      "located_at": "town",
+      "neighbours": [
+        "Binika",
+        "Birmaharajpur",
+        "Ullunda"
+      ]
+    },
+    {
+      "name": "Tarbha",
+      "kind": "block",
+      "district": "Subarnapur",
+      "lat": 20.73235,
+      "lon": 83.67393,
+      "aliases": [],
+      "osm_type": "node",
+      "osm_id": 6306731457,
+      "located_at": "village",
+      "neighbours": []
+    },
+    {
+      "name": "Ullunda",
+      "kind": "block",
+      "district": "Subarnapur",
+      "lat": 20.95725,
+      "lon": 83.88338,
+      "aliases": [
+        "Ulunda"
+      ],
+      "osm_type": "node",
+      "osm_id": 7148148517,
+      "located_at": "village",
+      "neighbours": [
+        "Binika",
+        "Birmaharajpur",
+        "Sonepur"
+      ]
+    }
+  ]
+}
