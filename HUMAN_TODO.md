@@ -47,4 +47,4 @@ Last updated: 12 Dec 2026, 17:50 IST.
 | URL of the Odisha-only SACHET feed | Being looked up; the all-India feed filtered by district is the fallback |
 | Whether Prune can turn caching off per request | Being read now |
 | Whether `edge-tts` has an Odia voice | Resolved: it does not |
-| A licensed Odisha district boundary file | Resolved: DataMeet's Census 2011 districts, CC BY 4.0 |
+| A licensed Odisha district boundary file | Resolved: DataMeet district map (Census 2011 districts), Creative Commons Attribution 2.5 India |
