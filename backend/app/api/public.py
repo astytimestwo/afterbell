@@ -14,10 +14,10 @@ from app.core.config import DATA_DIR, get_settings
 from app.core.db import get_session
 from app.core.geo import gazetteer, in_odisha_bounds
 from app.core.security import rate_limit
-from app.core.timeutil import ist_date, iso_z, utcnow
+from app.core.timeutil import ist_date, iso_z, to_ist, utcnow
 from app.ml import registry
 from app.models.schemas import NearestResponse, SignalIn, SignalResult
-from app.models.tables import STOCK_ITEMS, AiAudit, Hostel, HostelReport, Incident, Meta, Signal
+from app.models.tables import STOCK_ITEMS, AiAudit, Hostel, HostelReport, Incident, Meta, OutbreakHistory, Signal
 from app.services import incidents, llm, pipeline, readiness
 from app.services.detection import thresholds
 from app.services.extraction import lexicon
@@ -90,6 +90,10 @@ def district_summary(session: SessionDep) -> dict:
     now = utcnow()
     board = readiness.board(session, now)
     open_incidents = session.exec(select(Incident).where(Incident.status == "open")).all()
+    # Real outbreak history per district, for the history shading on the map.
+    month = to_ist(now).month
+    month_counts = readiness.history_month_counts(session)
+    history_totals = dict(session.exec(select(OutbreakHistory.district, func.count()).group_by(OutbreakHistory.district)).all())
     by_district: dict[str, dict] = {}
     for row in board["districts"]:
         by_district[row["district"]] = {
@@ -100,6 +104,7 @@ def district_summary(session: SessionDep) -> dict:
             "worst_severity": None,
             "incident_ids": [],
             "readiness": {key: {"score": cell["score"], "band": cell["band"]} for key, cell in row["hazards"].items()},
+            "history": {"outbreaks": history_totals.get(row["district"], 0), "this_month": month_counts.get((row["district"], month), 0)},
         }
     for incident in open_incidents:
         entry = by_district.get(incident.district or "")
@@ -115,7 +120,8 @@ def district_summary(session: SessionDep) -> dict:
         "hazards": board["hazards"],
         "attribution": "District boundaries: DataMeet India community, Census 2011 districts, CC BY 2.5 IN",
         "is_simulated": True,
-        "note": "Incidents and stock are simulated. Boundaries and facility locations are real.",
+        "history_source": "NCDC weekly outbreak reports, 2024 to 2026 (real)",
+        "note": "Incidents and stock are simulated. Boundaries, facility locations and outbreak history are real.",
     }
 
 
@@ -242,6 +248,17 @@ def get_hostel(key: str, session: SessionDep) -> dict:
     if hostel is None:
         raise HTTPException(404, "Hostel not found.")
     return _hostel_payload(session, hostel)
+
+
+@lru_cache(maxsize=1)
+def _sources() -> dict:
+    data = json.loads((DATA_DIR / "sources.json").read_text(encoding="utf-8"))
+    return {key: value for key, value in data.items() if not key.startswith("_")}
+
+
+@router.get("/sources", tags=["system"], summary="What is real, what is simulated, every source, and the limits")
+def sources() -> dict:
+    return _sources()
 
 
 @router.get("/samples", tags=["intake"], summary="Sample reports for the intake screen (all simulated)")

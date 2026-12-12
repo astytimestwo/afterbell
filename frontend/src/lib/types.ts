@@ -203,6 +203,7 @@ export type DistrictSummary = {
   worst_severity: Severity | null;
   incident_ids: string[];
   readiness: Record<string, { score: number; band: string }>;
+  history?: { outbreaks: number; this_month: number };
 };
 
 export type Meta = {

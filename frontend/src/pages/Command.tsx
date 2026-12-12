@@ -15,6 +15,7 @@ type IncidentList = { incidents: IncidentSummary[]; now: string };
 
 const MODES: { key: MapMode; label: string }[] = [
   { key: "incidents", label: "Open incidents" },
+  { key: "history", label: "Outbreak history" },
   { key: "methanol", label: "Methanol readiness" },
   { key: "snakebite", label: "Snakebite readiness" },
   { key: "outbreak", label: "Outbreak readiness" },
@@ -96,15 +97,22 @@ export default function Command() {
                   <DataBadge simulated /> dashed markers and outlines mean simulated
                 </span>
               </>
+            ) : mode === "history" ? (
+              <span className="flex flex-wrap items-center gap-1.5">
+                <DataBadge simulated={false} /> darker districts had more outbreaks in the national weekly reports, 2024 to 2026. Point at a district for its
+                count, or open <Link className="link" to="/history">History</Link>.
+              </span>
             ) : (
               <span className="flex flex-wrap items-center gap-1.5">
                 <BandTag band="Ready" /> <BandTag band="Partly ready" /> <BandTag band="Not ready" /> score out of 100 from stock within reach, distance,
                 support capacity and season. <DataBadge simulated /> stock
               </span>
             )}
-            <span className="flex items-center gap-1.5">
-              <DataBadge simulated={false} /> boundaries, hospitals, outbreak history, official alerts
-            </span>
+            {mode !== "history" && (
+              <span className="flex items-center gap-1.5">
+                <DataBadge simulated={false} /> boundaries, hospitals, outbreak history, official alerts
+              </span>
+            )}
           </div>
           {pickedDistrict && (
             <div className="rounded-md border border-line bg-card px-4 py-3 text-sm">

@@ -1,0 +1,187 @@
+{
+  "_note": "Every real-world fact Sanket states, with its source. Each link was re-opened on 12 December 2026 and the wording follows the page. Facts that could not be confirmed were dropped. The README and the About screen read from this file.",
+  "checked_on": "2026-12-12",
+  "facts": [
+    {
+      "id": "simulia-methanol",
+      "topic": "The Simulia tragedy",
+      "text": "Forensic and post-mortem reports confirmed methanol in the country liquor sold in the Simulia area of Balasore district. The toll stood at 42 on 9 December 2026, with 71 people still in hospital.",
+      "sources": [{"label": "Hindustan Times, 9 Dec 2026", "url": "https://www.hindustantimes.com/india-news/methanol-found-in-hooch-linked-to-42-deaths-in-odisha-101796786688219.html"}]
+    },
+    {
+      "id": "simulia-fomepizole",
+      "topic": "The Simulia tragedy",
+      "text": "Fomepizole, the antidote, was not available in Odisha. It was brought in from outside the state on the night of 4 to 5 December, two days after the liquor was drunk. OTV says it came from New Delhi late on Friday night; the New Indian Express says it was flown in from Mumbai and arrived at about 1 am on Saturday.",
+      "sources": [
+        {"label": "OTV", "url": "https://odishatv.in/odisha/odisha-hooch-tragedy-life-saving-fomepizole-injection-rushed-from-delhi-for-critical-patients-12868503"},
+        {"label": "New Indian Express, 5 Dec 2026", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/05/odisha-hooch-tragedy-toll-rises-to-36-as-accused-liquor-trader-dies-in-judicial-custody"}
+      ]
+    },
+    {
+      "id": "simulia-first-official",
+      "topic": "The Simulia tragedy",
+      "text": "On the morning of 3 December the excise minister said the Collector had reported seven deaths so far, and that the cause could be food poisoning or liquor.",
+      "sources": [{"label": "Sambad English, 3 Dec 2026", "url": "https://sambadenglish.com/latest-news/spurious-liquor-claims-seven-lives-in-odishas-baleshwar-12861640"}]
+    },
+    {
+      "id": "simulia-scb",
+      "topic": "The Simulia tragedy",
+      "text": "At SCB Medical College and Hospital, Cuttack, as reported on 12 December: 84 patients admitted, 21 dead, 15 left against medical advice, 33 still under treatment, 16 of them in intensive care. No new patient had been admitted since the evening of Monday 7 December. Eight patients had needed dialysis.",
+      "sources": [{"label": "New Indian Express, 12 Dec 2026", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/12/odisha-death-toll-rises-to-21-at-scb-mch-16-in-icu"}]
+    },
+    {
+      "id": "simulia-hospitalised",
+      "topic": "The Simulia tragedy",
+      "text": "About 350 people were admitted to hospitals after drinking the liquor.",
+      "sources": [{"label": "The Hindu", "url": "https://www.thehindu.com/news/national/odisha/odisha-hooch-tragedy-toll-increases-as-more-die-during-treatment/article71783373.ece"}]
+    },
+    {
+      "id": "methanol-onset",
+      "topic": "The Simulia tragedy",
+      "text": "Symptoms of methanol poisoning often begin 12 to 24 hours after drinking, which is why people who feel well are recalled too. This comes from a secondary explainer, not a medical source. In Simulia, news reports describe people falling ill soon after drinking.",
+      "sources": [{"label": "Shanmugam IAS Academy explainer", "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"}]
+    },
+    {
+      "id": "natural-hazard-deaths",
+      "topic": "Why snakebite routing",
+      "text": "Lightning, drowning and snakebite killed 6,578 people in Odisha across 2023-24 and 2024-25: 3,860 drowned, 2,118 died of snakebite and 600 were killed by lightning. The state paid Rs 263.12 crore in ex gratia, at Rs 4 lakh for each death.",
+      "sources": [{"label": "The Pioneer", "url": "https://dailypioneer.com/india/lightning-drowning-snakebites-kill-6578-in-odisha-in-two-years"}]
+    },
+    {
+      "id": "snakebite-golden-hour",
+      "topic": "Why snakebite routing",
+      "text": "Snakebite deaths in Odisha: 1,147 in 2023-24 and 971 in 2024-25. Health experts call the first 45 minutes to one hour after a venomous bite the golden hour, and a chief district medical officer says a lot of time is lost when families turn to sorcery instead of a doctor.",
+      "sources": [{"label": "OTV", "url": "https://odishatv.in/odisha/snakebite-deaths-raise-alarm-as-delayed-treatment-beyond-golden-hour-claims-lives-in-odisha-12042155"}]
+    },
+    {
+      "id": "hostels",
+      "topic": "Why hostel reporting",
+      "text": "Odisha's welfare department runs about 6,700 hostels with 5.7 lakh boarders. A March 2025 report counted 26 student deaths in eight months, and 336 auxiliary nurse midwives hired to visit six to seven schools each, once a fortnight.",
+      "sources": [{"label": "New Indian Express, 9 Mar 2025", "url": "https://www.newindianexpress.com/states/odisha/2025/Mar/09/houses-of-horrors"}]
+    },
+    {
+      "id": "sonepur-hepatitis",
+      "topic": "Why hostel reporting",
+      "text": "Subarnapur (Sonepur) district reported a hepatitis A and E outbreak in the week of 24 to 30 August 2026: 12 cases, with fever and yellow eyes, most aged 5 to 14.",
+      "sources": [{"label": "NCDC weekly outbreak report, week 35 of 2026", "url": "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2026/week35_1793611737.pdf"}]
+    },
+    {
+      "id": "health-sentinel",
+      "topic": "What already exists",
+      "text": "Health Sentinel, an AI system that scans news for outbreak signals, has run with the National Centre for Disease Control since April 2022 and supports 13 languages including Odia. Sanket does not scan news.",
+      "sources": [{"label": "Health Sentinel paper, arXiv", "url": "https://arxiv.org/html/2506.19548v2"}]
+    },
+    {
+      "id": "ihip",
+      "topic": "What already exists",
+      "text": "IHIP, the national disease surveillance platform, was soft-launched in selected districts of seven states including Odisha in November 2018, with real-time reporting from a mobile app and an integrated dashboard.",
+      "sources": [{"label": "Integrated Disease Surveillance Programme", "url": "https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&linkid=454&lid=3977"}]
+    },
+    {
+      "id": "sachet",
+      "topic": "What already exists",
+      "text": "SACHET is the National Disaster Management Authority's alert portal. The alerts on it are issued by national agencies such as the weather and water authorities and by state disaster management authorities. Sanket reads its public feed and cannot publish to it.",
+      "sources": [{"label": "SACHET, About", "url": "https://sachet.ndma.gov.in/About"}]
+    },
+    {
+      "id": "gnani-languages",
+      "topic": "Voice",
+      "text": "Gnani's speech-to-text and text-to-speech models cover ten Indian languages. Odia is not one of them, so Odia alerts are shown as text.",
+      "sources": [{"label": "Gnani documentation", "url": "https://docs.gnani.ai/resources/indian-languages"}]
+    }
+  ],
+  "datasets": [
+    {
+      "id": "boundaries",
+      "name": "District boundaries",
+      "kind": "real",
+      "detail": "The 30 districts of Odisha from the DataMeet district map (Census 2011), simplified for the web.",
+      "licence": "Creative Commons Attribution 2.5 India",
+      "url": "https://github.com/datameet/maps/tree/master/Districts"
+    },
+    {
+      "id": "facilities",
+      "name": "Hospital names and locations",
+      "kind": "real",
+      "detail": "41 public hospitals in Odisha from OpenStreetMap, fetched on 12 December 2026: district headquarters hospitals, medical colleges and a few health centres in Balasore and Subarnapur. Names are kept exactly as mapped.",
+      "licence": "Open Database Licence, OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "outbreaks",
+      "name": "Outbreak history",
+      "kind": "real",
+      "detail": "6,821 outbreak rows parsed from 142 weekly outbreak reports of the National Centre for Disease Control, week 1 of 2024 to week 38 of 2026, all of India. The 521 Odisha rows feed the history map; all rows feed the likely-cause model.",
+      "licence": "Government of India publication",
+      "url": "https://ncdc.mohfw.gov.in/includes/WeeklyOutbreaks.php"
+    },
+    {
+      "id": "official-alerts",
+      "name": "Official alerts",
+      "kind": "real",
+      "detail": "SACHET's public Odisha and all-India alert feeds, fetched every five minutes and cached. Each item links to its CAP file.",
+      "licence": "Public feed of the National Disaster Management Authority",
+      "url": "https://sachet.ndma.gov.in/CapFeed"
+    },
+    {
+      "id": "timeline",
+      "name": "The Simulia timeline",
+      "kind": "real",
+      "detail": "Ten events from published news reports, each shown with its source link in the replay. Where outlets disagree, the text names the outlet.",
+      "licence": "News reports, linked",
+      "url": null
+    },
+    {
+      "id": "stock",
+      "name": "Drug stock, dialysis slots and beds",
+      "kind": "simulated",
+      "detail": "Invented numbers, the same on every start. Fomepizole is zero at every facility, which matches what was reported during Simulia.",
+      "licence": null,
+      "url": null
+    },
+    {
+      "id": "reports",
+      "name": "Reports, incidents and tasks",
+      "kind": "simulated",
+      "detail": "Every report entered here is a test report. Incidents, their clocks and the completed tasks come from those test reports.",
+      "licence": null,
+      "url": null
+    },
+    {
+      "id": "hostel",
+      "name": "The hostel and its daily counts",
+      "kind": "simulated",
+      "detail": "One invented residential school hostel in Subarnapur with six days of counts.",
+      "licence": null,
+      "url": null
+    },
+    {
+      "id": "recall",
+      "name": "People on recall lists",
+      "kind": "simulated",
+      "detail": "Synthetic entries with obviously fake names and phone numbers. No real person is ever stored.",
+      "licence": null,
+      "url": null
+    },
+    {
+      "id": "alerts-out",
+      "name": "Drafted alerts and their delivery",
+      "kind": "simulated",
+      "detail": "Alerts are drafted and previewed only. The CAP file carries the status Exercise and a sender on an .invalid domain. Nothing is sent.",
+      "licence": null,
+      "url": null
+    }
+  ],
+  "limits": [
+    "Sanket is a hackathon prototype built in 36 hours. It is not an official system and is not connected to any government channel.",
+    "The replay shows what would have been visible on screen. It does not claim that the antidote would have arrived sooner or that lives would have been saved.",
+    "The rule-based report reader works from keyword lists in English, Hindi and Odia. It misses unusual wording, and its Hindi and Odia terms have not been reviewed by a native speaker.",
+    "Names are masked only where the wording gives them away, such as a title or the words \"name is\". Phone numbers are masked reliably.",
+    "The likely-cause model is right about seven times in ten on held-out reports and is weak on rare groups. It suggests; it does not diagnose. It knows nothing about methanol or snakebite, which are set by rules.",
+    "Hindi and Odia alert texts were machine-drafted and are marked as needing review until a speaker checks them.",
+    "Playbooks are decision support. They say who to notify and what to check, and give no doses or treatment steps. Clinicians decide treatment.",
+    "Distances are straight lines between points, not road distances. Block adjacency is approximated by distance.",
+    "Outbreak history ends at week 38 of 2026, the last report published when the data was read.",
+    "The database is rebuilt on every restart, so reports entered on the live demo do not persist."
+  ]
+}

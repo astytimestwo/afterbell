@@ -7,7 +7,7 @@ import type { DistrictSummary, IncidentSummary } from "../lib/types";
 import { bandColor, severityColor } from "./Badges";
 
 type DistrictProps = { district: string; label_lat: number; label_lon: number };
-export type MapMode = "incidents" | "methanol" | "snakebite" | "outbreak";
+export type MapMode = "incidents" | "history" | "methanol" | "snakebite" | "outbreak";
 
 const ODISHA_BOUNDS: [[number, number], [number, number]] = [
   [17.75, 81.3],
@@ -62,6 +62,7 @@ export function DistrictMap({
   const { data: boundaries, failed } = useBoundaries();
   const navigate = useNavigate();
   const byName = useMemo(() => new Map(districts.map((d) => [d.district, d])), [districts]);
+  const maxHistory = useMemo(() => Math.max(1, ...districts.map((d) => d.history?.outbreaks ?? 0)), [districts]);
 
   const styleFor = (feature?: Feature<Geometry, DistrictProps>): PathOptions => {
     const info = feature ? byName.get(feature.properties.district) : undefined;
@@ -73,6 +74,10 @@ export function DistrictMap({
         fill = severityColor(info.worst_severity);
         fillOpacity = 0.42;
       }
+    } else if (mode === "history") {
+      const count = info?.history?.outbreaks ?? 0;
+      fill = "#14213d";
+      fillOpacity = count === 0 ? 0.04 : 0.12 + 0.6 * (count / maxHistory);
     } else if (info?.readiness[mode]) {
       fill = bandColor(info.readiness[mode].band);
       fillOpacity = 0.38;
@@ -91,6 +96,10 @@ export function DistrictMap({
             ? `${info.open_incidents} open incident${info.open_incidents === 1 ? "" : "s"}, worst: ${SEVERITY_WORD[info.worst_severity ?? "low"]} (simulated)`
             : "No open incidents",
         );
+      } else if (mode === "history") {
+        const count = info.history?.outbreaks ?? 0;
+        lines.push(`${count} outbreak${count === 1 ? "" : "s"} reported, 2024 to 2026 (real)`);
+        if (info.history) lines.push(`${info.history.this_month} of them began in this calendar month`);
       } else {
         const cell = info.readiness[mode];
         if (cell) lines.push(`Readiness ${cell.score} of 100: ${escapeHtml(cell.band)} (simulated stock)`);
@@ -101,7 +110,7 @@ export function DistrictMap({
   };
 
   // Remount the layer when the data behind the tooltips changes.
-  const layerKey = `${mode}:${highlight ?? ""}:${districts.map((d) => `${d.open_incidents}${d.worst_severity ?? ""}${d.readiness[mode]?.score ?? ""}`).join(",")}`;
+  const layerKey = `${mode}:${highlight ?? ""}:${districts.map((d) => `${d.open_incidents}${d.worst_severity ?? ""}${d.readiness[mode]?.score ?? ""}${d.history?.outbreaks ?? ""}`).join(",")}`;
 
   return (
     <div className="relative overflow-hidden rounded-md border border-line" style={{ height }}>

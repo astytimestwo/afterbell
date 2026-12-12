@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import { Shell } from "./components/Shell";
 import { SessionProvider } from "./lib/session";
+import About from "./pages/About";
 import Audit from "./pages/Audit";
 import Command from "./pages/Command";
 import History from "./pages/History";
@@ -24,7 +25,7 @@ export default function App() {
           <Route path="/report" element={<Report />} />
           <Route path="/hostels/:key" element={<HostelPage />} />
           <Route path="/audit" element={<Audit />} />
-          <Route path="/about" element={<Placeholder title="About the data" />} />
+          <Route path="/about" element={<About />} />
           <Route path="*" element={<Placeholder title="Page not found" />} />
         </Routes>
       </Shell>
