@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+      - run: pip install -r backend/requirements-dev.txt
+      - run: ruff check backend
+      - run: python -m pytest -q
+        working-directory: backend
+
+  frontend:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+
+  container:
+    name: Container builds and starts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t sanket .
+      - name: Start it with no keys and check the health endpoint, the app and the replay
+        run: |
+          docker run -d --name sanket -p 8000:8000 -e SACHET_ENABLED=0 sanket
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/api/v1/health; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8000/api/v1/health
+          curl -fsS http://127.0.0.1:8000/ | grep -q "<title>Sanket"
+          curl -fsS http://127.0.0.1:8000/api/v1/replay/simulia | grep -q '"runs_offline":true'
+          curl -fsS http://127.0.0.1:8000/api/v1/model/metrics | grep -q '"available":true'
+          curl -fsS http://127.0.0.1:8000/partner-app/ | grep -q "Snakebite report"
+          docker logs sanket | tail -20
