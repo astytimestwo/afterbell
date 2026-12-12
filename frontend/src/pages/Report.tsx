@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { DataBadge, ModeChip } from "../components/Badges";
 import { PageHeader, Panel } from "../components/Panel";
 import { SignalResultCard } from "../components/SignalResultCard";
@@ -109,6 +109,7 @@ function VoiceNote({ enabled, operator, onText }: { enabled: boolean; operator: 
 
 function FreeTextReport() {
   const { operator } = useSession();
+  const navigate = useNavigate();
   const samples = useApi<Samples>("/samples");
   const meta = useApi<Meta>("/meta");
   const [text, setText] = useState("");
@@ -139,6 +140,27 @@ function FreeTextReport() {
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
     void send(operator);
+  };
+
+  // For demos: send the three Simulia test reports one after another, then open the incident they form.
+  const runSimulia = async () => {
+    const three = (samples.data?.samples ?? []).filter((s) => s.group === "Simulia test reports");
+    if (three.length === 0) return;
+    setBusy(true);
+    setError(null);
+    try {
+      let last: SignalResult | null = null;
+      for (const sample of three) {
+        setText(sample.text);
+        last = await apiPost<SignalResult>("/signals", { text: sample.text, source: sample.source, channel: sample.channel });
+        setResult(last);
+      }
+      if (last?.incident_id) navigate(`/incidents/${last.incident_id}`);
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -199,6 +221,14 @@ function FreeTextReport() {
             </button>
           </div>
           {!operator && <p className="text-xs text-muted">Submitting needs operator sign-in (bottom of the left rail). The dry run is open to everyone.</p>}
+          {operator && (
+            <p className="text-xs text-muted">
+              <button type="button" className="link font-medium" disabled={busy} onClick={() => void runSimulia()}>
+                Send the three Simulia test reports in one go
+              </button>{" "}
+              and open the incident they form.
+            </p>
+          )}
         </form>
 
         <div className="mt-5 border-t border-line pt-4">

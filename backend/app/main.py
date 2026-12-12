@@ -20,6 +20,7 @@ from app.core.config import FRONTEND_DIST, REPO_ROOT, get_settings
 from app.core.db import get_engine, init_db
 from app.core.security import MAX_JSON_BYTES, MAX_UPLOAD_BYTES, apply_security_headers
 from app.core.timeutil import utcnow
+from app.services import replay as replay_service
 
 log = logging.getLogger("sanket")
 
@@ -39,6 +40,13 @@ national outbreak reports, the official alert feed, facility names and locations
 """
 
 
+def _warm_replay() -> None:
+    try:
+        replay_service.get_replay("simulia")
+    except Exception:  # the app must start even if the scenario file is broken
+        log.exception("The replay could not be prepared at startup.")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
@@ -55,6 +63,9 @@ async def lifespan(app: FastAPI):
         log.warning("No SANKET_API_KEYS set. Partner API key for this local run: %s", next(iter(settings.api_keys)))
     if settings.is_production and not settings.operator_passcode:
         log.warning("SANKET_OPERATOR_PASSCODE is not set: operator sign-in is off.")
+
+    # Build the replay now, off the request path, so the first visitor does not wait for it.
+    asyncio.get_running_loop().run_in_executor(None, _warm_replay)
 
     tasks: list[asyncio.Task] = []
     with suppress(ImportError):

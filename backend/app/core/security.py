@@ -222,3 +222,6 @@ def apply_security_headers(request: Request, response: Response) -> None:
         headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     if path.startswith("/api/") and "cache-control" not in headers:
         headers["Cache-Control"] = "no-store"
+    elif path.startswith("/assets/") and response.status_code == 200:
+        # Build output with a content hash in each file name: safe to cache for a long time.
+        headers["Cache-Control"] = "public, max-age=31536000, immutable"
