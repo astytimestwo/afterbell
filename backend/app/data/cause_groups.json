@@ -1,0 +1,71 @@
+{
+  "_note": "Maps the disease named in a national outbreak report to one of ten cause groups. The first group in `order` whose match term appears in the disease name wins, so specific groups come before general ones (food poisoning before other poisoning, encephalitis before mosquito-borne). `strip_terms` are disease names removed from a narrative before features are built, so the model cannot simply read the diagnosis. Symptom words such as fever, jaundice, rash and diarrhoea are kept: they describe what is seen before any lab result.",
+  "order": [
+    "food_poisoning",
+    "toxic_exposure",
+    "encephalitis",
+    "viral_hepatitis",
+    "typhoid",
+    "scrub_typhus_lepto",
+    "mosquito_borne",
+    "rash_illness",
+    "diarrhoeal_waterborne",
+    "other_unknown_fever"
+  ],
+  "groups": {
+    "food_poisoning": {
+      "label": "Food poisoning",
+      "match": ["food poisoning", "food borne", "foodborne", "food-borne", "mushroom poisoning", "mushroom", "botulism"]
+    },
+    "toxic_exposure": {
+      "label": "Toxic exposure",
+      "match": ["methanol", "hooch", "liquor", "alcohol", "poisoning", "poison", "pesticide", "chemical", "gas leak", "toxic", "epidemic dropsy"]
+    },
+    "encephalitis": {
+      "label": "Encephalitis",
+      "match": ["encephalitis", "aes", "acute encephalitis", "japanese encephalitis", "chandipura", "nipah", "meningitis", "west nile"]
+    },
+    "viral_hepatitis": {
+      "label": "Viral hepatitis or jaundice",
+      "match": ["hepatitis", "jaundice"]
+    },
+    "typhoid": {
+      "label": "Typhoid",
+      "match": ["typhoid", "enteric fever", "paratyphoid"]
+    },
+    "scrub_typhus_lepto": {
+      "label": "Scrub typhus or leptospirosis",
+      "match": ["scrub typhus", "scrub", "leptospirosis", "rickettsi", "spotted fever"]
+    },
+    "mosquito_borne": {
+      "label": "Mosquito-borne illness",
+      "match": ["dengue", "chikungunya", "malaria", "zika", "filaria"]
+    },
+    "rash_illness": {
+      "label": "Rash illness",
+      "match": ["measles", "chickenpox", "chicken pox", "varicella", "mumps", "rubella", "hand foot", "hfmd", "monkeypox", "mpox", "fever with rash"]
+    },
+    "diarrhoeal_waterborne": {
+      "label": "Diarrhoeal or water-borne illness",
+      "match": ["diarrh", "cholera", "gastroenteritis", "dysentery", "shigell", "add", "acute gastro", "water borne", "waterborne", "norovirus", "rotavirus"]
+    },
+    "other_unknown_fever": {
+      "label": "Other or unknown fever",
+      "match": []
+    }
+  },
+  "strip_terms": [
+    "food poisoning", "food borne illness", "foodborne illness", "mushroom poisoning", "botulism",
+    "methanol poisoning", "acute encephalitis syndrome", "japanese encephalitis", "encephalitis", "chandipura", "nipah", "meningitis",
+    "viral hepatitis", "hepatitis a and e", "hepatitis a & e", "hepatitis a", "hepatitis e", "hepatitis b", "hepatitis",
+    "typhoid", "enteric fever", "paratyphoid",
+    "scrub typhus", "leptospirosis", "rickettsial",
+    "dengue", "chikungunya", "malaria", "zika", "falciparum", "vivax",
+    "measles", "chickenpox", "chicken pox", "varicella", "mumps", "rubella", "hand foot and mouth disease", "hfmd", "monkeypox", "mpox",
+    "acute diarrhoeal disease", "acute diarrheal disease", "cholera", "gastroenteritis", "dysentery", "shigellosis", "norovirus", "rotavirus",
+    "diphtheria", "pertussis", "influenza", "h1n1", "h3n2", "anthrax", "kyasanur forest disease", "kfd", "rabies", "covid", "kala azar", "kala-azar", "brucellosis", "melioidosis", "cchf"
+  ],
+  "lab_sentence_cues": [
+    "sample", "samples", "specimen", "tested", "test ", "tests", "positive", "negative", "result", "results", "laboratory", " lab ", "lab.", "culture", "elisa", "igm", "igg", "pcr", "rt-pcr", "rdt", "ns1", "serum", "sera", "serolog", "stool", "blood", "csf", "confirmed", "confirmation", "diagnos", "isolated", "isolation", "growth of", "niv", "dphl", "idsp lab", "referral lab", "h2s", "coliform", "widal", "weil", "mac elisa", "sent to", "found to be", "detected"
+  ]
+}
