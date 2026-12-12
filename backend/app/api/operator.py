@@ -71,8 +71,8 @@ def login(payload: LoginIn, response: Response) -> dict:
 
 
 @router.post("/auth/logout", tags=["auth"])
-def logout(response: Response) -> dict:
-    clear_session(response)
+def logout(request: Request, response: Response) -> dict:
+    clear_session(response, request)
     return {"operator": False}
 
 

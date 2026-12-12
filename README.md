@@ -175,7 +175,7 @@ The nearest facilities holding the item, each marked simulated. The example clie
 - A hackathon prototype built in 36 hours. Not an official system, and not connected to any government channel.
 - All stock, reports and incidents are simulated. The readiness score is only as good as the stock data behind it, and here that data is invented.
 - The rule-based reader works from keyword lists and misses unusual wording. Its Hindi and Odia terms, and the Hindi and Odia alert texts, were machine-drafted and are marked as needing review.
-- Names are masked only where the wording gives them away. Phone numbers are masked reliably.
+- Phone numbers in the usual formats are masked. Names are masked only where the wording gives them away.
 - Playbooks are decision support: who to notify and what to check. No doses, no treatment steps. Clinicians decide treatment.
 - Distances are straight lines, and neighbouring blocks are approximated by distance.
 - The database is rebuilt on every restart.

@@ -81,3 +81,19 @@ def test_redaction_masks_phones_and_cued_names():
     kinds = {item["kind"]: item["count"] for item in result.items}
     assert kinds["phone"] == 2
     assert kinds["name"] == 2
+
+
+def test_redaction_catches_grouped_and_indic_digit_numbers():
+    result = redact("Call 987-654-3210 or 98765 43210, Hindi ९८७६५४३२१०, Odia ୯୮୭୬୫୪୩୨୧୦. Counts were 1, 0, 2, 1, 6, 9 and 12 of 115 present.")
+    for number in ("987-654-3210", "98765 43210", "९८७६५४३२१०", "୯୮୭୬୫୪୩୨୧୦"):
+        assert number not in result.text
+    assert {item["kind"]: item["count"] for item in result.items}["phone"] == 4
+    assert "1, 0, 2, 1, 6, 9 and 12 of 115 present" in result.text  # ordinary counts are left alone
+
+
+def test_unknown_block_names_are_masked_like_other_free_text(operator):
+    body = operator.post(
+        "/api/v1/signals",
+        json={"text": "Two people have fever.", "district": "Puri", "block": "Mr Ramesh Das 9876543210"},
+    ).json()
+    assert "9876543210" not in (body["block"] or "") and "Ramesh" not in (body["block"] or "")

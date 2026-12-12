@@ -137,8 +137,23 @@ class TaskUpdateIn(StrictModel):
     done: bool = True
 
 
+ConfirmedCause = Literal[
+    "toxic_exposure",
+    "food_poisoning",
+    "diarrhoeal_waterborne",
+    "viral_hepatitis",
+    "typhoid",
+    "mosquito_borne",
+    "scrub_typhus_lepto",
+    "rash_illness",
+    "encephalitis",
+    "snakebite",
+    "other_unknown_fever",
+]
+
+
 class CloseIncidentIn(StrictModel):
-    confirmed_cause: str = Field(min_length=2, max_length=60)
+    confirmed_cause: ConfirmedCause  # a fixed list, never free text
     note: str = Field(default="", max_length=500)
 
 

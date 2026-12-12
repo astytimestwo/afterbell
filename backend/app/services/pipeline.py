@@ -53,7 +53,8 @@ def _extract(text: str, payload: SignalIn, session: Session | None, signal_uid: 
 def _locate(fields: ExtractedFields, payload: SignalIn) -> tuple[str | None, str | None, float | None, float | None]:
     district = normalise_district(payload.district) or normalise_district(fields.district)
     block_place = find_block(payload.block or fields.block, None)
-    block = block_place.name if block_place else (payload.block or fields.block)
+    # A block name the gazetteer does not know is free text: mask it like any other.
+    block = block_place.name if block_place else (redact(payload.block or fields.block or "").text[:60] or None)
     if block_place and district is None:
         district = block_place.district
     lat, lon = payload.lat, payload.lon

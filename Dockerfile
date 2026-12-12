@@ -17,8 +17,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PORT=8000
 WORKDIR /app
 
-COPY backend/requirements.txt backend/requirements.txt
-RUN pip install -r backend/requirements.txt
+# requirements.lock pins every package, direct and indirect.
+COPY backend/requirements.lock backend/requirements.lock
+RUN pip install -r backend/requirements.lock
 
 COPY backend/app backend/app
 COPY backend/scripts backend/scripts

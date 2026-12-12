@@ -18,6 +18,7 @@ in it can be made up. With no key, the text is still shown and the audio is off.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import logging
 import time
@@ -27,7 +28,7 @@ import httpx
 from sqlmodel import Session, select
 
 from app.core.config import VAR_DIR, get_settings
-from app.core.timeutil import format_ist, humanise_minutes, iso_z, to_ist
+from app.core.timeutil import format_ist, iso_z, to_ist
 from app.models.tables import AiAudit, Incident, OfficialAlert, Task
 from app.services import readiness
 from app.services.incidents import SEVERITY_ORDER
@@ -111,7 +112,8 @@ def briefing(session: Session, now: datetime, lang: str = "en") -> dict:
                 "place": _place(incident),
                 "ill": incident.total_ill,
                 "deaths": incident.total_deaths,
-                "minutes_open": max(0, int((now - incident.first_signal_at).total_seconds() // 60)),
+                # A fixed time, not a running count, so the same briefing is not paid for twice.
+                "first_signal": format_ist(incident.first_signal_at),
                 "tasks_done": sum(1 for t in tasks if t.status == "done"),
                 "tasks_total": len(tasks),
                 "tasks_overdue": sum(1 for t in tasks if t.status != "done" and t.due_at < now),
@@ -158,7 +160,7 @@ def _english(date_text: str, numbers: dict, items: list[dict]) -> str:
     for item in items:
         sentence = (
             f"{item['severity'].capitalize()}: {item['title']}. {item['ill']} ill, {item['deaths']} dead. "
-            f"Open for {humanise_minutes(item['minutes_open'])}. {item['tasks_done']} of {item['tasks_total']} tasks done"
+            f"First signal {item['first_signal']}. {item['tasks_done']} of {item['tasks_total']} tasks done"
         )
         sentence += f", {item['tasks_overdue']} overdue." if item["tasks_overdue"] else "."
         parts.append(sentence)
@@ -256,7 +258,16 @@ def synthesize(session: Session, text: str, lang: str, now: datetime) -> tuple[b
         raise VoiceError("The voice service did not return audio. The briefing text is still shown.")
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_bytes(audio)
+    _prune_audio_cache(cache.parent)
     return audio, False
+
+
+def _prune_audio_cache(folder, keep: int = 40) -> None:
+    """Keep only the newest clips, so the cache cannot grow without limit."""
+    clips = sorted(folder.glob("*.mp3"), key=lambda p: p.stat().st_mtime, reverse=True)
+    for stale in clips[keep:]:
+        with contextlib.suppress(OSError):
+            stale.unlink()
 
 
 def transcribe(session: Session, audio: bytes, content_type: str, lang: str, now: datetime) -> str:

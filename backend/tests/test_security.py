@@ -70,3 +70,42 @@ def test_frontend_paths_cannot_escape_the_build_folder(client):
     for path in ("/..%2f..%2fbackend%2frequirements.txt", "/%2e%2e/%2e%2e/README.md", "/assets/..%2f..%2f..%2fREADME.md"):
         response = client.get(path)
         assert "fastapi==" not in response.text and "# Sanket" not in response.text, path
+
+
+def test_sign_out_ends_the_session_on_the_server(client):
+    assert client.post("/api/v1/auth/login", json={"passcode": "test-passcode"}).status_code == 200
+    copied = dict(client.cookies)
+    assert client.get("/api/v1/auth/me").json()["operator"] is True
+    assert client.post("/api/v1/auth/logout").status_code == 200
+    # Replaying the copied cookie must not work any more.
+    client.cookies.update(copied)
+    assert client.get("/api/v1/auth/me").json()["operator"] is False
+    assert client.post("/api/v1/signals", json=SAMPLE, headers={"X-Sanket-Request": "1"}).status_code == 401
+
+
+def test_every_api_call_counts_towards_a_ceiling(client, monkeypatch):
+    from app import main
+
+    monkeypatch.setattr(main, "API_REQUESTS_PER_MINUTE", 5)
+    codes = [client.get("/api/v1/health").status_code for _ in range(7)]
+    assert codes[:5] == [200] * 5 and codes[5:] == [429, 429]
+    assert client.get("/").status_code == 200  # pages are not counted
+
+
+def test_api_docs_load_no_third_party_code(client):
+    page = client.get("/api/docs")
+    assert page.status_code == 200
+    assert "cdn." not in page.text and "https://" not in page.text and "<script>" not in page.text
+    policy = page.headers["content-security-policy"]
+    assert "script-src 'self'" in policy and "unsafe-inline" not in policy.split("script-src")[1].split(";")[0]
+    assert client.get("/api/docs/assets/init.js").status_code == 200
+    assert client.get("/api/docs/assets/swagger-ui-bundle.js").status_code == 200
+    assert client.get("/api/openapi.json").status_code == 200
+
+
+def test_closing_takes_only_a_known_cause(operator):
+    created = operator.post("/api/v1/signals", json={"text": "A man was bitten by a snake in Puri.", "hazard_hint": "snakebite"}).json()
+    bad = operator.post(f"/api/v1/incidents/{created['incident_id']}/close", json={"confirmed_cause": "Mr Ramesh Das, 9876543210"})
+    assert bad.status_code == 422 and "9876543210" not in bad.text
+    good = operator.post(f"/api/v1/incidents/{created['incident_id']}/close", json={"confirmed_cause": "snakebite"})
+    assert good.status_code == 200 and good.json()["status"] == "closed"

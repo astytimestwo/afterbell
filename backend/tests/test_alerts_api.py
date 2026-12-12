@@ -90,7 +90,8 @@ def test_second_draft_and_template_choice(operator, samples):
     assert operator.post("/api/v1/incidents/INC-missing/alerts", json={}).status_code == 404
     assert operator.post("/api/v1/alerts/ALT-missing/approve").status_code == 404
 
-    operator.post(f"/api/v1/incidents/{incident_id}/close", json={"confirmed_cause": "Methanol"})
+    closed = operator.post(f"/api/v1/incidents/{incident_id}/close", json={"confirmed_cause": "toxic_exposure"})
+    assert closed.status_code == 200
     assert operator.post(f"/api/v1/incidents/{incident_id}/alerts", json={}).status_code == 409
 
 

@@ -176,7 +176,7 @@
     "Sanket is a hackathon prototype built in 36 hours. It is not an official system and is not connected to any government channel.",
     "The replay shows what would have been visible on screen. It does not claim that the antidote would have arrived sooner or that lives would have been saved.",
     "The rule-based report reader works from keyword lists in English, Hindi and Odia. It misses unusual wording, and its Hindi and Odia terms have not been reviewed by a native speaker.",
-    "Names are masked only where the wording gives them away, such as a title or the words \"name is\". Phone numbers are masked reliably.",
+    "Phone numbers in the usual Indian formats are masked. Names are masked only where the wording gives them away, such as a title or the words \"name is\"; a bare name, or a name in Hindi or Odia script, gets through.",
     "The likely-cause model is right about seven times in ten on held-out reports and is weak on rare groups. It suggests; it does not diagnose. It knows nothing about methanol or snakebite, which are set by rules.",
     "Hindi and Odia alert texts were machine-drafted and are marked as needing review until a speaker checks them.",
     "Playbooks are decision support. They say who to notify and what to check, and give no doses or treatment steps. Clinicians decide treatment.",

@@ -5,12 +5,13 @@ from __future__ import annotations
 import asyncio
 import logging
 from contextlib import asynccontextmanager, suppress
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -18,11 +19,32 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app.api import alerts, history, operator, public, replay, voice
 from app.core.config import FRONTEND_DIST, REPO_ROOT, get_settings
 from app.core.db import get_engine, init_db
-from app.core.security import MAX_JSON_BYTES, MAX_UPLOAD_BYTES, apply_security_headers
+from app.core.security import MAX_JSON_BYTES, MAX_UPLOAD_BYTES, apply_security_headers, client_ip, limiter
 from app.core.timeutil import utcnow
 from app.services import replay as replay_service
 
 log = logging.getLogger("sanket")
+
+API_REQUESTS_PER_MINUTE = 600
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+
+# The API docs page. The viewer (swagger-ui-dist, Apache-2.0) is vendored under
+# app/static/swagger and served from this origin, so the page loads no third-party code.
+DOCS_PAGE = """<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sanket hub API</title>
+    <link rel="stylesheet" href="/api/docs/assets/swagger-ui.css" />
+  </head>
+  <body>
+    <div id="swagger-ui"></div>
+    <script src="/api/docs/assets/swagger-ui-bundle.js"></script>
+    <script src="/api/docs/assets/init.js"></script>
+  </body>
+</html>
+"""
 
 DESCRIPTION = """
 **Prototype, not an official alert system.** Sanket is a response-coordination hub for
@@ -89,7 +111,7 @@ def create_app() -> FastAPI:
         title="Sanket hub API",
         version="0.1.0",
         description=DESCRIPTION,
-        docs_url="/api/docs",
+        docs_url=None,  # served below from this origin, with no third-party script
         redoc_url=None,
         openapi_url="/api/openapi.json",
         lifespan=lifespan,
@@ -112,6 +134,11 @@ def create_app() -> FastAPI:
         limit = MAX_UPLOAD_BYTES if request.url.path.startswith("/api/v1/voice") else MAX_JSON_BYTES
         if length is not None and (not length.isdigit() or int(length) > limit):
             response = JSONResponse({"detail": "Request body too large."}, status_code=413)
+        elif request.url.path.startswith("/api/") and (wait := limiter.check(f"all:{client_ip(request)}", API_REQUESTS_PER_MINUTE, 60.0)) is not None:
+            # A ceiling on every API call from one address, reads included.
+            response = JSONResponse(
+                {"detail": "Too many requests. Try again shortly."}, status_code=429, headers={"Retry-After": str(int(wait))}
+            )
         elif length is None and request.method in ("POST", "PUT", "PATCH") and "chunked" in request.headers.get("transfer-encoding", "").lower():
             # A body with no declared length cannot be checked against the size cap, so it is refused.
             response = JSONResponse({"detail": "Send a Content-Length header."}, status_code=411)
@@ -144,6 +171,12 @@ def create_app() -> FastAPI:
     app.include_router(replay.router)
     app.include_router(history.router)
     app.include_router(voice.router)
+
+    @app.get("/api/docs", include_in_schema=False)
+    async def api_docs():
+        return HTMLResponse(DOCS_PAGE)
+
+    app.mount("/api/docs/assets", StaticFiles(directory=STATIC_DIR / "swagger"), name="docs-assets")
 
     @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
     async def api_not_found(rest: str):

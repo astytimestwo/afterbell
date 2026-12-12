@@ -56,11 +56,23 @@ def issue_session(response: Response) -> None:
     )
 
 
-def clear_session(response: Response) -> None:
+# Signing out ends the session on the server too: a copied cookie stops working.
+# Held in memory, which is enough for one process; a restart invalidates every cookie
+# anyway unless SANKET_SECRET_KEY is set.
+_revoked_sessions: set[str] = set()
+
+
+def clear_session(response: Response, request: Request | None = None) -> None:
+    if request is not None:
+        data = _load_session(request)
+        if data and isinstance(data.get("sid"), str):
+            if len(_revoked_sessions) > 5000:
+                _revoked_sessions.clear()
+            _revoked_sessions.add(data["sid"])
     response.delete_cookie(SESSION_COOKIE, path="/", httponly=True, samesite="strict")
 
 
-def read_session(request: Request) -> dict | None:
+def _load_session(request: Request) -> dict | None:
     token = request.cookies.get(SESSION_COOKIE)
     if not token:
         return None
@@ -69,6 +81,13 @@ def read_session(request: Request) -> dict | None:
     except (BadSignature, SignatureExpired):
         return None
     return data if isinstance(data, dict) and data.get("role") == "operator" else None
+
+
+def read_session(request: Request) -> dict | None:
+    data = _load_session(request)
+    if data is None or data.get("sid") in _revoked_sessions:
+        return None
+    return data
 
 
 def is_operator(request: Request) -> bool:
@@ -181,7 +200,10 @@ CSP_APP = "; ".join(
     [
         "default-src 'self'",
         "script-src 'self'",
-        "style-src 'self' 'unsafe-inline'",
+        # Stylesheets must come from this origin. Inline style attributes stay allowed
+        # because the map and the charts position things with them.
+        "style-src 'self'",
+        "style-src-attr 'unsafe-inline'",
         f"img-src 'self' data: blob: {_TILES}",
         "font-src 'self' data:",
         "connect-src 'self'",
@@ -193,16 +215,20 @@ CSP_APP = "; ".join(
         "frame-ancestors 'none'",
     ]
 )
-# The interactive API docs load their script and style from a CDN.
+# The interactive API docs are served from this origin (app/static/swagger), so they
+# need no third-party host. The viewer writes its own style elements, hence the one
+# relaxation, which applies to /api/docs only.
 CSP_DOCS = "; ".join(
     [
         "default-src 'self'",
-        "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
-        "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
-        "img-src 'self' data: https://fastapi.tiangolo.com",
+        "script-src 'self'",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data:",
+        "font-src 'self' data:",
         "connect-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
+        "form-action 'self'",
         "frame-ancestors 'none'",
     ]
 )
