@@ -175,3 +175,16 @@ def post_hostel_report(key: str, payload: HostelReportIn, session: SessionDep, a
     result = pipeline.ingest_hostel_report(session, hostel, payload, now=utcnow(), submitted_by=f"{actor.kind}:{actor.label}")
     session.commit()
     return result
+
+
+@router.get("/learning-loop/export", tags=["audit"], summary="Download the confirmed outcomes queued for the next training run (operator)")
+def export_learning_loop(actor: OperatorDep) -> Response:
+    """One labelled example per line, in the same feature-text form the model is trained on."""
+    from app.services import feedback
+
+    body = feedback.FEEDBACK_FILE.read_text(encoding="utf-8") if feedback.FEEDBACK_FILE.exists() else ""
+    return Response(
+        body,
+        media_type="application/x-ndjson; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="sanket-confirmed-outcomes.jsonl"', "X-Content-Type-Options": "nosniff"},
+    )

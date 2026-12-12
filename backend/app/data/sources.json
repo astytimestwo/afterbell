@@ -119,7 +119,7 @@
       "id": "official-alerts",
       "name": "Official alerts",
       "kind": "real",
-      "detail": "SACHET's public Odisha and all-India alert feeds, fetched every five minutes and cached. Each item links to its CAP file.",
+      "detail": "SACHET's public Odisha and all-India alert feeds, fetched every five minutes and cached. Each item links to its CAP file. If the feed cannot be reached, the last copy is shown and marked as cached; a copy taken on 12 December 2026 ships with the app for a fresh server.",
       "licence": "Public feed of the National Disaster Management Authority",
       "url": "https://sachet.ndma.gov.in/CapFeed"
     },

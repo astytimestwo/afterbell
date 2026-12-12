@@ -176,6 +176,11 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
             <p className="text-[15px] font-semibold leading-snug text-ink">{text.headline}</p>
             <p className="mt-1.5 text-sm leading-relaxed text-ink">{text.description}</p>
             <p className="mt-1.5 text-sm leading-relaxed text-ink">{text.instruction}</p>
+            {language === "or" && (
+              <p lang="en" className="mt-2 text-xs text-muted">
+                Audio is not available for Odia: neither Gnani nor the free speech library we tried has an Odia voice. The text is shown instead.
+              </p>
+            )}
           </div>
         )}
       </div>

@@ -97,7 +97,7 @@ Open http://localhost:8000. The server log prints a throwaway operator passcode 
 |---|---|
 | `make install` | Creates the Python environment and installs both sets of dependencies |
 | `make dev` | Backend on port 8000 and the Vite dev server on port 5173, both with reload |
-| `make test` | `pytest` in `backend/` (118 tests) |
+| `make test` | `pytest` in `backend/` (121 tests) |
 | `make seed` | `python backend/scripts/seed.py`, safe to run again and again |
 | `make build` | Frontend build, lint and the tests |
 | `make docker` | `docker build -t sanket .` |
@@ -185,7 +185,7 @@ The nearest facilities holding the item, each marked simulated. The example clie
 ```
 backend/app/        main.py, api/, core/, models/, services/, ml/, data/
 backend/scripts/    ingest_ncdc.py, build_dataset.py, train_baseline.py, seed.py and the data builders
-backend/tests/      118 tests, no network needed
+backend/tests/      121 tests, no network needed
 frontend/           React app
 examples/partner-app/   a tiny client that posts a report to the hub
 docs/               DEPLOY.md, DATA.md, SECURITY.md, ADAPTION.md

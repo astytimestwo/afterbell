@@ -4,6 +4,7 @@ import { DataBadge, ModeChip, SourceLink } from "../components/Badges";
 import { LoadState, PageHeader, Panel } from "../components/Panel";
 import { useApi } from "../lib/api";
 import { formatIst } from "../lib/time";
+import { useSession } from "../lib/session";
 import type { AiCall, AuditLog, LearningLoop, Meta } from "../lib/types";
 
 const REFRESH_MS = 20000;
@@ -144,6 +145,7 @@ function NoCalls({ llmEnabled }: { llmEnabled: boolean }) {
 export default function Audit() {
   const audit = useApi<AuditLog>("/audit", REFRESH_MS);
   const loop = useApi<LearningLoop>("/learning-loop", REFRESH_MS);
+  const { operator } = useSession();
   const meta = useApi<Meta>("/meta", 60000);
 
   const log = audit.data;
@@ -215,6 +217,11 @@ export default function Audit() {
               <>
                 <p className="text-sm font-medium text-ink">{loop.data.label}</p>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{loop.data.note}</p>
+                {operator && loop.data.queued > 0 && (
+                  <a className="link mt-2 inline-block text-[13px]" href="/api/v1/learning-loop/export">
+                    Download the queued examples
+                  </a>
+                )}
               </>
             )}
           </LoadState>

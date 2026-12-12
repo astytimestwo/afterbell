@@ -150,3 +150,19 @@ def test_a_fresh_server_shows_the_shipped_copy_of_the_official_feed_as_cached(cl
     assert len(body["odisha"]) >= 5
     assert all(a["link"].startswith("https://sachet.ndma.gov.in/") for a in body["odisha"])
     assert client.get("/api/v1/meta").json()["modes"]["official_feed"]["state"] == "cached"
+
+
+def test_confirmed_outcomes_are_queued_and_exported(operator, client, samples):
+    before = client.get("/api/v1/learning-loop").json()["queued"]
+    result = _post(operator, samples["simulia-1"])
+    closed = operator.post(f"/api/v1/incidents/{result['incident_id']}/close", json={"confirmed_cause": "toxic_exposure"})
+    assert closed.status_code == 200 and closed.json()["confirmed_cause"] == "toxic_exposure"
+    loop = client.get("/api/v1/learning-loop").json()
+    assert loop["queued"] == before + 1 and "queued for the next training run" in loop["label"]
+    exported = operator.get("/api/v1/learning-loop/export")
+    assert exported.status_code == 200 and '"label": "toxic_exposure"' in exported.text.splitlines()[-1]
+    assert "symptoms: " in exported.text.splitlines()[-1]
+
+
+def test_learning_loop_export_needs_operator(client):
+    assert client.get("/api/v1/learning-loop/export").status_code == 401
