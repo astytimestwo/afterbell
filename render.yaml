@@ -1,0 +1,20 @@
+# Render blueprint: one Docker web service on the free plan.
+# In Render: New > Blueprint > pick this repo. Then fill in the two values marked sync: false.
+services:
+  - type: web
+    name: sanket
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: SANKET_ENV
+        value: production
+      - key: SANKET_TRUSTED_PROXY_HOPS
+        value: "1"
+      - key: SANKET_SECRET_KEY
+        generateValue: true
+      - key: SANKET_OPERATOR_PASSCODE
+        sync: false
+      - key: SANKET_API_KEYS
+        sync: false

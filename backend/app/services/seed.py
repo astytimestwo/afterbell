@@ -67,6 +67,16 @@ def seed_facilities(session: Session) -> int:
                     "location_source": "approximate",
                 }
             )
+    # Drop facilities that are no longer in the file (for example the placeholders
+    # used before the OpenStreetMap data was added), with their stock.
+    wanted = {row["key"] for row in rows}
+    for facility in session.exec(select(Facility)).all():
+        if facility.key not in wanted:
+            for stock in session.exec(select(Stock).where(Stock.facility_id == facility.id)).all():
+                session.delete(stock)
+            session.delete(facility)
+    session.flush()
+
     added = 0
     for row in rows:
         if row["key"] in existing:

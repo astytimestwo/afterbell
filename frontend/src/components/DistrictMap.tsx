@@ -1,7 +1,7 @@
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { Layer, PathOptions } from "leaflet";
 import { useEffect, useMemo, useState } from "react";
-import { CircleMarker, GeoJSON, MapContainer, TileLayer, Tooltip } from "react-leaflet";
+import { AttributionControl, CircleMarker, GeoJSON, MapContainer, TileLayer, Tooltip } from "react-leaflet";
 import { useNavigate } from "react-router-dom";
 import type { DistrictSummary, IncidentSummary } from "../lib/types";
 import { bandColor, severityColor } from "./Badges";
@@ -105,7 +105,8 @@ export function DistrictMap({
 
   return (
     <div className="relative overflow-hidden rounded-md border border-line" style={{ height }}>
-      <MapContainer bounds={ODISHA_BOUNDS} scrollWheelZoom={false} className="h-full w-full" minZoom={6} maxZoom={12} attributionControl>
+      <MapContainer bounds={ODISHA_BOUNDS} scrollWheelZoom={false} className="h-full w-full" minZoom={6} maxZoom={12} attributionControl={false}>
+        <AttributionControl prefix={false} position="bottomright" />
         <TileLayer
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='Map &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors. Districts: <a href="https://github.com/datameet/maps/tree/master/Districts" target="_blank" rel="noopener noreferrer">DataMeet</a>, CC BY 2.5 IN'
