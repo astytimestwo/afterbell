@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "leaflet/dist/leaflet.css";
+
+/* Calm control room: navy chrome, warm white paper, one orange accent.
+   Solid outlines mean real data; dashed outlines mean simulated data. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+
+  --color-navy: #14213d;
+  --color-navy-800: #1b2c52;
+  --color-navy-700: #263a66;
+  --color-navy-500: #4a5d87;
+  --color-navy-200: #c3cbdc;
+  --color-navy-100: #dfe4ee;
+  --color-navy-50: #eff2f7;
+
+  --color-paper: #fbfaf6;
+  --color-card: #ffffff;
+  --color-line: #e3dfd4;
+  --color-line-strong: #c8c2b3;
+  --color-ink: #1a2236;
+  --color-muted: #586176;
+
+  --color-accent: #e8833a;
+  --color-accent-ink: #a14f0c;
+  --color-accent-soft: #fcebdc;
+
+  --color-critical: #b42318;
+  --color-critical-soft: #fbe7e5;
+  --color-high: #b54708;
+  --color-high-soft: #fdeedd;
+  --color-moderate: #7a5f00;
+  --color-moderate-soft: #faf1cd;
+  --color-low: #475467;
+  --color-low-soft: #eceef2;
+  --color-ok: #1f6f4a;
+  --color-ok-soft: #e2f1e9;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    letter-spacing: -0.012em;
+    line-height: 1.2;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  /* Numbers that tick should not jitter. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+}
+
+@layer components {
+  .link {
+    color: var(--color-navy-700);
+    text-decoration: underline;
+    text-decoration-color: var(--color-navy-200);
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-color: var(--color-accent);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 4px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border: 1px solid transparent;
+    transition: background-color 120ms, border-color 120ms;
+  }
+  .btn-primary {
+    background: var(--color-navy);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-navy-700);
+  }
+  .btn-accent {
+    background: var(--color-accent);
+    color: var(--color-navy);
+  }
+  .btn-accent:hover:not(:disabled) {
+    background: #f09552;
+  }
+  .btn-quiet {
+    background: var(--color-card);
+    border-color: var(--color-line-strong);
+    color: var(--color-navy);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    border-color: var(--color-navy-500);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+  }
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 4px;
+    background: var(--color-card);
+    padding: 0.5rem 0.65rem;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+  }
+  .field:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 0;
+    border-color: var(--color-accent);
+  }
+}
+
+/* Map: keep Leaflet's chrome quiet and on-palette. */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #eef0ec;
+}
+.leaflet-control-attribution {
+  font-size: 10.5px;
+  background: rgba(251, 250, 246, 0.88) !important;
+  color: var(--color-muted);
+}
+.leaflet-tooltip.district-tip {
+  border: 1px solid var(--color-navy);
+  border-radius: 3px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow: none;
+  padding: 6px 9px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.leaflet-tooltip.district-tip::before {
+  display: none;
+}
+.leaflet-bar a {
+  color: var(--color-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

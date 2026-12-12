@@ -1,0 +1,145 @@
+import type { Feature, FeatureCollection, Geometry } from "geojson";
+import type { Layer, PathOptions } from "leaflet";
+import { useEffect, useMemo, useState } from "react";
+import { CircleMarker, GeoJSON, MapContainer, TileLayer, Tooltip } from "react-leaflet";
+import { useNavigate } from "react-router-dom";
+import type { DistrictSummary, IncidentSummary } from "../lib/types";
+import { bandColor, severityColor } from "./Badges";
+
+type DistrictProps = { district: string; label_lat: number; label_lon: number };
+export type MapMode = "incidents" | "methanol" | "snakebite" | "outbreak";
+
+const ODISHA_BOUNDS: [[number, number], [number, number]] = [
+  [17.75, 81.3],
+  [22.65, 87.6],
+];
+
+let boundaryCache: FeatureCollection<Geometry, DistrictProps> | null = null;
+
+function useBoundaries() {
+  const [data, setData] = useState(boundaryCache);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (boundaryCache) return;
+    let cancelled = false;
+    fetch("/api/v1/districts/boundaries")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((json: FeatureCollection<Geometry, DistrictProps>) => {
+        boundaryCache = json;
+        if (!cancelled) setData(json);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return { data, failed };
+}
+
+const SEVERITY_WORD: Record<string, string> = { critical: "Critical", high: "High", moderate: "Moderate", low: "Low" };
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
+}
+
+export function DistrictMap({
+  districts,
+  incidents = [],
+  mode = "incidents",
+  height = 520,
+  highlight,
+  onSelectDistrict,
+}: {
+  districts: DistrictSummary[];
+  incidents?: IncidentSummary[];
+  mode?: MapMode;
+  height?: number | string;
+  highlight?: string | null;
+  onSelectDistrict?: (district: string) => void;
+}) {
+  const { data: boundaries, failed } = useBoundaries();
+  const navigate = useNavigate();
+  const byName = useMemo(() => new Map(districts.map((d) => [d.district, d])), [districts]);
+
+  const styleFor = (feature?: Feature<Geometry, DistrictProps>): PathOptions => {
+    const info = feature ? byName.get(feature.properties.district) : undefined;
+    const selected = feature && highlight === feature.properties.district;
+    let fill = "#dfe4ee";
+    let fillOpacity = 0.35;
+    if (mode === "incidents") {
+      if (info && info.open_incidents > 0) {
+        fill = severityColor(info.worst_severity);
+        fillOpacity = 0.42;
+      }
+    } else if (info?.readiness[mode]) {
+      fill = bandColor(info.readiness[mode].band);
+      fillOpacity = 0.38;
+    }
+    return { color: selected ? "#14213d" : "#4a5d87", weight: selected ? 2.4 : 0.9, fillColor: fill, fillOpacity };
+  };
+
+  const onEach = (feature: Feature<Geometry, DistrictProps>, layer: Layer) => {
+    const name = feature.properties.district;
+    const info = byName.get(name);
+    const lines = [`<strong>${escapeHtml(name)}</strong>`];
+    if (info) {
+      if (mode === "incidents") {
+        lines.push(
+          info.open_incidents > 0
+            ? `${info.open_incidents} open incident${info.open_incidents === 1 ? "" : "s"}, worst: ${SEVERITY_WORD[info.worst_severity ?? "low"]} (simulated)`
+            : "No open incidents",
+        );
+      } else {
+        const cell = info.readiness[mode];
+        if (cell) lines.push(`Readiness ${cell.score} of 100: ${escapeHtml(cell.band)} (simulated stock)`);
+      }
+    }
+    layer.bindTooltip(lines.join("<br>"), { sticky: true, className: "district-tip", direction: "top" });
+    if (onSelectDistrict) layer.on("click", () => onSelectDistrict(name));
+  };
+
+  // Remount the layer when the data behind the tooltips changes.
+  const layerKey = `${mode}:${highlight ?? ""}:${districts.map((d) => `${d.open_incidents}${d.worst_severity ?? ""}${d.readiness[mode]?.score ?? ""}`).join(",")}`;
+
+  return (
+    <div className="relative overflow-hidden rounded-md border border-line" style={{ height }}>
+      <MapContainer bounds={ODISHA_BOUNDS} scrollWheelZoom={false} className="h-full w-full" minZoom={6} maxZoom={12} attributionControl>
+        <TileLayer
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='Map &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors. Districts: <a href="https://github.com/datameet/maps/tree/master/Districts" target="_blank" rel="noopener noreferrer">DataMeet</a>, CC BY 2.5 IN'
+          opacity={0.55}
+        />
+        {boundaries && <GeoJSON key={layerKey} data={boundaries} style={styleFor as never} onEachFeature={onEach as never} />}
+        {incidents
+          .filter((i) => i.lat !== null && i.lon !== null && i.status === "open")
+          .map((i) => (
+            <CircleMarker
+              key={i.id}
+              center={[i.lat as number, i.lon as number]}
+              radius={i.severity === "critical" ? 11 : 9}
+              pathOptions={{
+                color: severityColor(i.severity),
+                weight: 2.5,
+                dashArray: i.is_simulated ? "4 3" : undefined,
+                fillColor: "#ffffff",
+                fillOpacity: 0.92,
+              }}
+              eventHandlers={{ click: () => navigate(`/incidents/${i.id}`) }}
+            >
+              <Tooltip direction="right" offset={[10, 0]} permanent className="district-tip">
+                <strong>{i.severity_label}</strong>: {i.hazard_label}
+                {i.is_simulated ? " (simulated)" : ""}
+              </Tooltip>
+            </CircleMarker>
+          ))}
+      </MapContainer>
+      {failed && (
+        <div className="absolute inset-x-0 bottom-0 z-[500] bg-critical-soft px-3 py-1.5 text-xs text-critical">
+          District boundaries could not be loaded.
+        </div>
+      )}
+    </div>
+  );
+}
