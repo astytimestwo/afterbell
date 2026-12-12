@@ -101,6 +101,9 @@ def create_app() -> FastAPI:
         limit = MAX_UPLOAD_BYTES if request.url.path.startswith("/api/v1/voice") else MAX_JSON_BYTES
         if length is not None and (not length.isdigit() or int(length) > limit):
             response = JSONResponse({"detail": "Request body too large."}, status_code=413)
+        elif length is None and request.method in ("POST", "PUT", "PATCH") and "chunked" in request.headers.get("transfer-encoding", "").lower():
+            # A body with no declared length cannot be checked against the size cap, so it is refused.
+            response = JSONResponse({"detail": "Send a Content-Length header."}, status_code=411)
         else:
             try:
                 response = await call_next(request)

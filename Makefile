@@ -30,11 +30,11 @@ seed:  ## Idempotent: safe to run again and again
 	$(PY) backend/scripts/seed.py
 
 lint:
-	$(PY) -m ruff check backend/app backend/tests backend/scripts
+	$(PY) -m ruff check backend
 
 build:  ## Frontend build plus backend checks
 	cd frontend && npm run build
-	$(PY) -m ruff check backend/app backend/tests backend/scripts
+	$(PY) -m ruff check backend
 	cd backend && ../$(PY) -m pytest -q
 
 docker:  ## Build the single container

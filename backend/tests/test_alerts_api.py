@@ -5,9 +5,8 @@ from __future__ import annotations
 import json
 import re
 
-from conftest import API_KEY
-
 from app.services import alerts, cap
+from conftest import API_KEY
 
 
 def _post(client, sample, **kwargs) -> dict:

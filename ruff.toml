@@ -1,0 +1,11 @@
+# Lint settings for backend/. Run: ruff check backend
+line-length = 140
+target-version = "py311"
+extend-exclude = ["backend/scripts/_cache", "frontend"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008", "B905"]
+
+[lint.isort]
+known-first-party = ["app", "conftest"]

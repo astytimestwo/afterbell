@@ -14,7 +14,7 @@ from app.core.config import DATA_DIR, get_settings
 from app.core.db import get_session
 from app.core.geo import gazetteer, in_odisha_bounds
 from app.core.security import rate_limit
-from app.core.timeutil import ist_date, iso_z, to_ist, utcnow
+from app.core.timeutil import iso_z, ist_date, to_ist, utcnow
 from app.ml import registry
 from app.models.schemas import NearestResponse, SignalIn, SignalResult
 from app.models.tables import STOCK_ITEMS, AiAudit, Hostel, HostelReport, Incident, Meta, OutbreakHistory, Signal

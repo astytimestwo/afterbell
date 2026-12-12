@@ -816,7 +816,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.download_only:
         return 0
 
-    jobs = [(str(l["path"]), l["year"], l["week"], l["url"]) for l in links if l["path"]]
+    jobs = [(str(link["path"]), link["year"], link["week"], link["url"]) for link in links if link["path"]]
     log(f"parsing {len(jobs)} PDFs ...")
     if len(jobs) > 1:
         import os
@@ -908,7 +908,7 @@ def write_outputs(rows, per_year, drops, notes, fallback, duplicates) -> None:
     rows_by_year = Counter(r["year"] for r in rows)
     null_by_field = Counter(k for r in rows for k, v in r.items() if v is None)
     report = {
-        "generated_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "generated_at": dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "source_index": INDEX_URL,
         "pdfs_by_file_year": {str(y): s for y, s in per_year.items()},
         "rows_kept_by_year": {str(y): rows_by_year[y] for y in sorted(rows_by_year)},

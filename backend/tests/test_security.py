@@ -54,3 +54,19 @@ def test_security_headers(client):
 def test_unknown_api_path_is_a_plain_404(client):
     response = client.get("/api/v1/nope")
     assert response.status_code == 404 and response.json() == {"detail": "No such endpoint."}
+
+
+def test_body_without_a_declared_length_is_refused(client):
+    def chunks():
+        yield b'{"text": "'
+        yield b"a" * 10
+        yield b'"}'
+
+    response = client.post("/api/v1/signals/preview", content=chunks(), headers={"Content-Type": "application/json"})
+    assert response.status_code == 411
+
+
+def test_frontend_paths_cannot_escape_the_build_folder(client):
+    for path in ("/..%2f..%2fbackend%2frequirements.txt", "/%2e%2e/%2e%2e/README.md", "/assets/..%2f..%2f..%2fREADME.md"):
+        response = client.get(path)
+        assert "fastapi==" not in response.text and "# Sanket" not in response.text, path
