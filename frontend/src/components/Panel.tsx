@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
-/** A titled region. Flat, hairline border, no shadow. */
+/** A titled region. Flat, one hairline round it, and no rule between the title and what it holds. */
 export function Panel({
   title,
   aside,
   children,
   className = "",
-  bodyClassName = "p-4",
+  bodyClassName = "px-4 pb-4",
   id,
 }: {
   title?: ReactNode;
@@ -16,27 +16,28 @@ export function Panel({
   bodyClassName?: string;
   id?: string;
 }) {
+  const titled = Boolean(title || aside);
   return (
     <section id={id} className={`min-w-0 rounded-lg border border-line bg-card ${className}`}>
-      {(title || aside) && (
-        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line px-4 py-3">
+      {titled && (
+        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 pb-3 pt-4">
           <h2 className="text-base font-medium">{title}</h2>
           {aside && <div className="flex flex-wrap items-center gap-2 text-xs text-muted">{aside}</div>}
         </header>
       )}
-      <div className={bodyClassName}>{children}</div>
+      <div className={`${bodyClassName} ${titled ? "" : "pt-4"}`}>{children}</div>
     </section>
   );
 }
 
 export function PageHeader({ title, lead, aside }: { title: string; lead?: ReactNode; aside?: ReactNode }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div className="max-w-3xl">
+    <div className="mb-4 max-w-3xl">
+      <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-medium sm:text-[28px]">{title}</h1>
-        {lead && <p className="mt-2 text-base text-muted">{lead}</p>}
+        {aside}
       </div>
-      {aside}
+      {lead && <p className="mt-2 text-base text-muted">{lead}</p>}
     </div>
   );
 }

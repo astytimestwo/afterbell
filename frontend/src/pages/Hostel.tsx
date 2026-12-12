@@ -39,8 +39,8 @@ export default function HostelPage() {
               lead={`${data.block ? `${data.block} block, ` : ""}${data.district} district, ${data.residents} residents`}
               aside={<DataBadge simulated={data.is_simulated} />}
             />
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-              <Panel title="Children sick, last 14 days" aside={<DataBadge simulated />}>
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+              <Panel title="Children sick each day" aside={<span>{data.reports.length} day{data.reports.length === 1 ? "" : "s"} on record</span>}>
                 {data.reports.length === 0 ? (
                   <p className="text-sm text-muted">No daily counts have been filed</p>
                 ) : (
@@ -64,7 +64,7 @@ export default function HostelPage() {
                 {data.latest?.flagged && <p className="mt-2 text-sm font-medium text-high">Latest day: {data.latest.flag_reason}.</p>}
               </Panel>
 
-              <div className="space-y-5">
+              <div className="space-y-4">
                 <Panel title="Incident">
                   {data.incident_id ? (
                     <p className="text-sm text-ink">

@@ -50,22 +50,25 @@ function placeLine(d: IncidentDetail): string {
 
 /** The clock as a track of stages: when each step happened, and how long after the first signal. */
 function ClockTrack({ clock }: { clock: ClockStage[] }) {
+  const nextIndex = clock.findIndex((stage) => !stage.at);
   return (
     <ol className="grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-5 xl:grid-cols-10" aria-label="Incident clock stages">
-      {clock.map((stage) => {
+      {clock.map((stage, index) => {
         const reached = Boolean(stage.at);
+        // The first stage not yet reached is the one to act on, so it alone is marked in orange.
+        const next = index === nextIndex;
         return (
-          <li key={stage.stage} className={`border-t-[3px] pt-2 ${reached ? "border-ink" : "border-line"}`}>
+          <li key={stage.stage} className={`border-t-[3px] pt-2 ${reached ? "border-ink" : next ? "border-accent" : "border-line"}`}>
             <p className={`text-xs font-medium leading-tight ${reached ? "text-ink" : "text-muted"}`}>{stage.label}</p>
             {reached ? (
               <p className="tabular mt-1 text-xs text-ink">
                 {formatIstTime(stage.at)}
                 <span className="ml-1 text-muted">
-                  {stage.minutes_from_first_signal === 0 ? "start" : `+${formatMinutes(stage.minutes_from_first_signal)}`}
+                  {index === 0 ? "start" : `+${formatMinutes(stage.minutes_from_first_signal)}`}
                 </span>
               </p>
             ) : (
-              <p className="mt-1 text-xs text-muted">Not yet</p>
+              <p className={`mt-1 text-xs ${next ? "font-medium text-accent-ink" : "text-muted"}`}>{next ? "Next" : "Not yet"}</p>
             )}
           </li>
         );
@@ -85,14 +88,14 @@ function TaskRow({ task, actions, nowMs, closed }: { task: TaskItem; actions?: I
           disabled={actions.busy || closed}
           aria-pressed={done}
           aria-label={done ? `Reopen: ${task.title}` : `Mark done: ${task.title}`}
-          className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok bg-ok text-paper" : "border-line-strong bg-card text-transparent hover:border-ink"}`}
+          className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok text-ok" : "border-line-strong bg-card text-transparent hover:border-ink"}`}
         >
           <Check size={16} aria-hidden />
         </button>
       ) : (
         <span
           title={done ? "Done" : "Sign in as operator to tick tasks"}
-          className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok bg-ok text-paper" : "border-line text-line-strong"}`}
+          className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded border ${done ? "border-ok text-ok" : "border-line text-line-strong"}`}
         >
           {done && <Check size={16} aria-hidden />}
         </span>
@@ -103,11 +106,11 @@ function TaskRow({ task, actions, nowMs, closed }: { task: TaskItem; actions?: I
         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
           <span>Owner: {task.owner_role}</span>
           {done ? (
-            <span className="font-medium text-ok">
+            <span>
               Done {formatIstTime(task.done_at)} by {task.done_by}
             </span>
           ) : (
-            <span className={overdue ? "font-medium text-critical" : ""}>
+            <span className={`text-sm ${overdue ? "font-medium text-critical" : "text-ink"}`}>
               {overdue ? "Overdue: " : ""}
               {relativeDue(task.due_at, nowMs)} ({formatIstTime(task.due_at)})
             </span>
@@ -169,7 +172,11 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
               {alert.texts[code].language}
             </button>
           ))}
-          {text && <ModeChip tone={text.review === "needs_review" ? "warn" : "plain"}>{text.review_label}</ModeChip>}
+          {text && (
+            <span className="ml-auto">
+              <ModeChip tone={text.review === "needs_review" ? "warn" : "plain"}>{text.review_label}</ModeChip>
+            </span>
+          )}
         </div>
         {text && (
           <div lang={language} role="tabpanel" className="mt-3 max-w-2xl">
@@ -244,7 +251,7 @@ export function IncidentView({
   const doneCount = data.tasks.filter((t) => t.status === "done").length;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {/* Header: what, where, how bad, and the clock. */}
       <section className="rounded-lg border border-line bg-card">
         <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4 p-4 sm:p-5">
@@ -275,8 +282,8 @@ export function IncidentView({
         </div>
       </section>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(380px,460px)]">
-        <div className="min-w-0 space-y-5">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(380px,460px)]">
+        <div className="min-w-0 space-y-4">
           <Panel title="Why was this flagged?" aside={<ModeChip>{data.flag.basis}</ModeChip>}>
             <p className="text-sm font-medium text-ink">{data.flag.label}</p>
             <p className="mt-1 text-sm text-muted">Rule: {data.flag.rule_text}</p>
@@ -415,7 +422,7 @@ export function IncidentView({
                                   ))}
                                 </select>
                               ) : (
-                                <span className={person.contact_status === "not_contacted" ? "font-medium text-high" : "text-ink"}>
+                                <span className={person.contact_status === "not_contacted" ? "font-medium text-ink" : "text-muted"}>
                                   {CONTACT_LABELS[person.contact_status]}
                                 </span>
                               )}
@@ -482,7 +489,7 @@ export function IncidentView({
           </Panel>
         </div>
 
-        <div className="min-w-0 space-y-5">
+        <div className="min-w-0 space-y-4">
           <Panel title="Readiness" aside={<DataBadge simulated />}>
             <ReadinessPanel panel={data.readiness} />
           </Panel>

@@ -164,7 +164,7 @@ function FreeTextReport() {
   };
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
       <Panel
         title="Free-text report"
         aside={meta.data ? <ModeChip>{meta.data.modes.extraction.label}</ModeChip> : null}
@@ -231,7 +231,7 @@ function FreeTextReport() {
           )}
         </form>
 
-        <div className="mt-5 border-t border-line pt-4">
+        <div className="mt-4 border-t border-line pt-4">
           <p className="flex items-center gap-2 text-sm font-medium text-ink">
             Fill in a sample report <DataBadge simulated />
           </p>
@@ -403,10 +403,10 @@ export default function Report() {
         title="Report intake"
         lead="Reports reach the hub as free text from health workers, hospitals, ambulance logs and partner apps, or as a daily count from a hostel. This prototype takes test reports only."
       />
-      <div className="space-y-5">
+      <div className="space-y-4">
         <FreeTextReport />
         {/* The same two-column grid as the free-text report, so the panel edges line up. */}
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-4 lg:grid-cols-2">
           <HostelForm />
         </div>
       </div>

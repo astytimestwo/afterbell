@@ -55,13 +55,13 @@ export function severityColor(severity: Severity | null | undefined): string {
 export function severityFill(severity: Severity | null | undefined): string {
   switch (severity) {
     case "critical":
-      return "#a13e3a";
+      return "#b8423c";
     case "high":
-      return "#8f5c20";
+      return "#9c6220";
     case "moderate":
       return "#7d6a26";
     default:
-      return "#47597f";
+      return "#566892";
   }
 }
 

@@ -256,7 +256,7 @@ export default function History() {
         lead="Outbreaks in Odisha from the national weekly reports, and how the likely-cause model does on reports it has never seen"
         aside={<DataBadge simulated={false} />}
       />
-      <div className="min-w-0 space-y-5">
+      <div className="min-w-0 space-y-4">
         <LoadState loading={history.loading && !data} error={data ? null : history.error}>
           {data && data.total_rows_all_years === 0 && (
             <p className="rounded-lg border border-line bg-card px-4 py-5 text-sm text-muted">
@@ -281,7 +281,7 @@ export default function History() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
                 <Panel title="Outbreaks by district and month" aside={<DataBadge simulated={false} />}>
                   <Heatmap data={data} />
                   <p className="mt-3 text-xs text-muted">

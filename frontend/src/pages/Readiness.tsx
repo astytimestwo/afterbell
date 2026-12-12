@@ -74,7 +74,7 @@ function BoardLegend({ board }: { board: ReadinessBoard }) {
   return (
     <Panel title="How to read this board">
       <p className="text-sm text-ink">{board.note}</p>
-      <div className="mt-3 grid gap-5 border-t border-line pt-3 sm:grid-cols-2">
+      <div className="mt-3 grid gap-4 border-t border-line pt-3 sm:grid-cols-2">
         <div>
           <h3 className="text-sm font-medium">Bands</h3>
           {/* Cut-offs follow band() in backend/app/services/readiness.py. */}
@@ -184,7 +184,7 @@ export default function Readiness() {
           </p>
         )}
         {/* The breakdown column grows to 480 px once the table has its 540 px. */}
-        <div className="grid gap-5 xl:grid-cols-[minmax(540px,1fr)_minmax(400px,480px)]">
+        <div className="grid gap-4 xl:grid-cols-[minmax(540px,1fr)_minmax(400px,480px)]">
           <div className="min-w-0 xl:col-start-1 xl:row-start-1">
             <Panel
               title="Readiness by district"
@@ -276,7 +276,7 @@ export default function Readiness() {
                                   onClick={() => select(r.district, h.key, true)}
                                   aria-current={selected ? "true" : undefined}
                                   aria-label={`${r.district}, ${h.label.toLowerCase()}: ${c.score} of 100, ${c.band.toLowerCase()}`}
-                                  className={`rounded-md border-2 px-1 py-0.5 ${selected ? "border-ink" : "border-transparent hover:border-line-strong"}`}
+                                  className={`rounded-md px-2 py-1 ${selected ? "bg-paper shadow-[inset_0_-2px_0_var(--color-ink)]" : "hover:bg-paper"}`}
                                 >
                                   <BandTag band={c.band} score={c.score} />
                                 </button>
@@ -292,7 +292,7 @@ export default function Readiness() {
             </Panel>
           </div>
 
-          <div className="min-w-0 space-y-3 [scrollbar-width:thin] xl:sticky xl:top-24 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:max-h-[calc(100vh-144px)] xl:self-start xl:overflow-y-auto">
+          <div className="min-w-0 space-y-3 [scrollbar-width:thin] xl:sticky xl:top-[72px] xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:max-h-[calc(100vh-var(--chrome,96px)-32px)] xl:self-start xl:overflow-y-auto">
             {mapMode && (
               <div>
                 <DistrictMap
@@ -310,7 +310,7 @@ export default function Readiness() {
                 </p>
               </div>
             )}
-            <div ref={detailRef} className="scroll-mt-28">
+            <div ref={detailRef} className="scroll-mt-20">
               {cell ? (
                 <Panel title={`${row.district}, ${hazard.label.toLowerCase()}`} aside={<DataBadge simulated />}>
                   <ReadinessPanel panel={cell} />

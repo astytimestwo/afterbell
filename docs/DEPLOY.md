@@ -64,7 +64,7 @@ Then open http://localhost:8000.
 ## After deploying
 
 - Open the site signed out and check: the map, the incident list, the official alerts panel, the replay.
-- Sign in as operator (top right of the page) and submit one of the sample reports under Report intake.
+- Sign in as operator (top right of the page) and submit one of the sample reports under Reports.
 - Scan the live URL with ArgosX and record the score in `docs/SECURITY.md`.
 
 The container is built and started by CI on every push (`.github/workflows/ci.yml`): it checks the health endpoint, the app page, the replay, the model results and the partner example, with no keys set. If a build fails on the host, compare its log with the CI run.

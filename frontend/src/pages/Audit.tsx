@@ -163,7 +163,7 @@ export default function Audit() {
     <div>
       <PageHeader title="Audit" lead="Every AI call Sanket makes, with what the gateway reported about it" />
 
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-3">
         <Panel title="Report reader">
           <LoadState loading={meta.loading && !meta.data} error={meta.data ? null : failure(meta.error, "The page tries again every minute.")}>
             {extraction && (
@@ -228,7 +228,7 @@ export default function Audit() {
         </Panel>
       </div>
 
-      <Panel title="AI calls" aside={totalText && <span>{totalText}</span>} className="mt-5" bodyClassName="">
+      <Panel title="AI calls" aside={totalText && <span>{totalText}</span>} className="mt-4" bodyClassName="">
         <LoadState loading={audit.loading && !log} error={log ? null : failure(audit.error, RETRY)}>
           {log && (
             <>

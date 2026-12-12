@@ -43,7 +43,7 @@ export default function About() {
       />
       <LoadState loading={sources.loading && !data} error={data ? null : sources.error}>
         {data && (
-          <div className="space-y-5">
+          <div className="space-y-4">
             <section className="rounded-lg border border-line-strong bg-card px-4 py-4 sm:px-5">
               <h2 className="text-lg font-medium">Sanket is a prototype, not an official system</h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink">
@@ -54,7 +54,7 @@ export default function About() {
               </p>
             </section>
 
-            <div className="grid gap-5 lg:grid-cols-2">
+            <div className="grid gap-4 lg:grid-cols-2">
               <Panel title="Real" aside={<DataBadge simulated={false} />} bodyClassName="">
                 <DatasetList items={data.datasets.filter((d) => d.kind === "real")} />
               </Panel>
@@ -92,7 +92,7 @@ export default function About() {
               ))}
             </Panel>
 
-            <div className="grid gap-5 lg:grid-cols-2">
+            <div className="grid gap-4 lg:grid-cols-2">
               <Panel title="Limits of the prototype">
                 <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink marker:text-navy-200">
                   {data.limits.map((limit) => (

@@ -7,14 +7,15 @@ import { useSession } from "../lib/session";
 import { formatIst, formatIstClock, formatIstTime } from "../lib/time";
 import type { Meta } from "../lib/types";
 
+// One word each, so the whole menu sits centred in the bar from 1024 px up.
 const NAV = [
-  { to: "/", label: "Command view", end: true },
-  { to: "/replay", label: "Simulia replay" },
+  { to: "/", label: "Command", end: true },
+  { to: "/replay", label: "Replay" },
   { to: "/readiness", label: "Readiness" },
   { to: "/history", label: "History" },
-  { to: "/report", label: "Report intake" },
+  { to: "/report", label: "Reports" },
   { to: "/audit", label: "Audit" },
-  { to: "/about", label: "About the data" },
+  { to: "/about", label: "About" },
 ];
 
 function Wordmark() {
@@ -26,7 +27,7 @@ function Wordmark() {
         <path d="M9.2 9.2a9.6 9.6 0 0 0 0 13.6M22.8 9.2a9.6 9.6 0 0 1 0 13.6" fill="none" stroke="#f3f1ea" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
       <span className="font-display text-lg font-medium leading-none text-ink">Sanket</span>
-      <span className="text-sm leading-none text-faint" lang="or">
+      <span className="text-base leading-none text-muted" lang="or">
         ସଙ୍କେତ
       </span>
     </NavLink>
@@ -47,7 +48,7 @@ function modeRows(meta: Meta | null): [string, string][] {
     ["Report reader", meta.modes.extraction.label],
     ["Cause model", meta.modes.cause_model.label],
     ["Official feed", feedText],
-    ["Voice", meta.modes.voice.label],
+    ["Voice", meta.modes.voice.label.replace(/^Voice is /, "")],
   ];
 }
 
@@ -155,44 +156,70 @@ export function Shell({ children }: { children: ReactNode }) {
   const meta = useApi<Meta>("/meta", 60000);
   if (meta.data) syncServerTime(meta.data.now);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const modes = modeRows(meta.data);
+  const header = useRef<HTMLElement>(null);
+  const footer = useRef<HTMLElement>(null);
+
+  // The bar has no rule under it until the page has scrolled beneath it.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 2);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Pages that fill the screen (the command view) need the height the bar and the foot take up.
+  useEffect(() => {
+    const measure = () => {
+      const taken = (header.current?.offsetHeight ?? 0) + (footer.current?.offsetHeight ?? 0);
+      document.documentElement.style.setProperty("--chrome", `${taken}px`);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (header.current) observer.observe(header.current);
+    if (footer.current) observer.observe(footer.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="sticky top-0 z-[1100] bg-paper">
-        {/* Shown on every page: this is a prototype and must never pass for an official system.
-            A band in the brand navy, not in orange: orange is kept for the one action that needs taking. */}
-        <div className="bg-raised px-4 py-1 text-center text-sm leading-5 text-ink shadow-[inset_0_-1px_0_var(--color-line-strong)]" role="note">
-          <span className="font-medium">Prototype, not an official alert system.</span> Reports, stock and incidents here are simulated.
-        </div>
-
-        <header className="border-b border-line">
-          <div className="mx-auto flex h-14 max-w-[1680px] items-center gap-6 px-4 sm:px-6">
+      <header ref={header} className={`sticky top-0 z-[1100] bg-paper transition-shadow ${scrolled || menuOpen ? "shadow-[0_1px_0_var(--color-line)]" : ""}`}>
+        <div className="mx-auto grid h-14 max-w-[1680px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-6">
+          <div className="col-start-1 flex items-center gap-3">
             <Wordmark />
-            <nav aria-label="Screens" className="hidden h-full min-w-0 flex-1 min-[1120px]:block">
-              <ul className="flex h-full items-stretch">
-                {NAV.map(({ to, label, end }) => (
-                  <li key={to} className="flex">
-                    <NavLink
-                      to={to}
-                      end={end}
-                      className={({ isActive }) =>
-                        `flex items-center whitespace-nowrap px-3 text-sm no-underline transition-colors ${
-                          isActive ? "font-medium text-ink shadow-[inset_0_-2px_0_var(--color-ink)]" : "text-muted hover:text-ink"
-                        }`
-                      }
-                    >
-                      {label}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className="ml-auto hidden min-[1120px]:block">
+            {/* Shown on every page, beside the name: this is a prototype and must never pass for an official system. The full sentence is in the foot. */}
+            <span className="chip whitespace-nowrap bg-raised text-muted" title="Prototype, not an official alert system">
+              <span>
+                Prototype<span className="hidden xl:inline">, not official</span>
+              </span>
+            </span>
+          </div>
+          <nav aria-label="Screens" className="col-start-2 hidden h-full lg:block">
+            <ul className="flex h-full items-stretch">
+              {NAV.map(({ to, label, end }) => (
+                <li key={to} className="flex">
+                  <NavLink
+                    to={to}
+                    end={end}
+                    className={({ isActive }) =>
+                      `flex items-center whitespace-nowrap px-3 text-sm no-underline transition-colors ${
+                        isActive ? "font-medium text-ink shadow-[inset_0_-2px_0_var(--color-ink)]" : "text-muted hover:text-ink"
+                      }`
+                    }
+                  >
+                    {label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="col-start-3 flex justify-end">
+            <div className="hidden lg:block">
               <OperatorBox />
             </div>
             <button
-              className="ml-auto rounded-md border border-line-strong p-2 text-ink min-[1120px]:hidden"
+              className="rounded-md border border-line-strong p-2 text-ink lg:hidden"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -201,50 +228,49 @@ export function Shell({ children }: { children: ReactNode }) {
               {menuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
           </div>
-          {menuOpen && (
-            <div id="mobile-menu" className="max-h-[calc(100vh-88px)] space-y-4 overflow-y-auto border-t border-line px-4 py-3 min-[1120px]:hidden">
-              <nav aria-label="Screens">
-                <ul>
-                  {NAV.map(({ to, label, end }) => (
-                    <li key={to}>
-                      <NavLink
-                        to={to}
-                        end={end}
-                        onClick={() => setMenuOpen(false)}
-                        className={({ isActive }) =>
-                          `block rounded-md px-3 py-2 text-base no-underline ${isActive ? "bg-raised font-medium text-ink" : "text-muted hover:text-ink"}`
-                        }
-                      >
-                        {label}
-                      </NavLink>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              <div className="border-t border-line px-3 pt-4">
-                <OperatorBox inline />
-              </div>
+        </div>
+        {menuOpen && (
+          <div id="mobile-menu" className="max-h-[calc(100vh-56px)] space-y-4 overflow-y-auto px-4 pb-4 lg:hidden">
+            <nav aria-label="Screens">
+              <ul>
+                {NAV.map(({ to, label, end }) => (
+                  <li key={to}>
+                    <NavLink
+                      to={to}
+                      end={end}
+                      onClick={() => setMenuOpen(false)}
+                      className={({ isActive }) => `block rounded-md px-3 py-2 text-base no-underline ${isActive ? "bg-raised font-medium text-ink" : "text-muted hover:text-ink"}`}
+                    >
+                      {label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="px-3">
+              <OperatorBox inline />
             </div>
-          )}
-        </header>
-      </div>
+          </div>
+        )}
+      </header>
 
       <main className="mx-auto w-full min-w-0 max-w-[1680px] flex-1 px-4 py-4 sm:px-6">{children}</main>
 
-      {/* The status line along the foot of the wall: which mode each part is running in, and the time in IST. */}
-      <footer className="z-[1000] border-t border-line bg-paper py-2 text-xs leading-4 text-muted lg:sticky lg:bottom-0">
-        <div className="mx-auto flex max-w-[1680px] flex-wrap items-center gap-x-6 gap-y-1 px-4 sm:px-6">
-          <dl className="flex flex-wrap items-center gap-x-6 gap-y-1">
-            {modes.map(([name, value]) => (
-              <div key={name} className="flex gap-2">
-                <dt className="text-faint">{name}</dt>
-                <dd className="text-muted">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <span className="ml-auto">
-            <WallClock />
+      {/* One line along the foot, under one rule: the prototype notice, which mode each part is running in, the map credit and the time in IST. */}
+      <footer ref={footer} className="z-[1000] border-t border-line bg-paper py-2 text-xs leading-4 text-muted lg:sticky lg:bottom-0">
+        <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-center gap-x-5 gap-y-1 px-4 text-center sm:px-6">
+          <span className="font-medium text-ink" role="note">
+            Prototype, not an official alert system
           </span>
+          {modes.map(([name, value]) => (
+            <span key={name}>
+              <span className="text-faint">{name}</span> {value}
+            </span>
+          ))}
+          <span>
+            <span className="text-faint">Boundaries</span> DataMeet, CC BY 2.5 IN
+          </span>
+          <WallClock />
         </div>
       </footer>
     </div>

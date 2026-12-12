@@ -19,19 +19,15 @@ export function LiveClock({
   const { days, hh, mm, ss } = clockParts((end - new Date(since).getTime()) / 1000);
   const label = `${days > 0 ? `${days} days ` : ""}${hh} hours ${mm} minutes since the first signal`;
 
+  // At wall size every digit is one height, so the seconds are seen to run; days sit on their own small line.
   if (size === "lg") {
     return (
       <div className="tabular font-display leading-none text-ink" role="timer" aria-label={label}>
-        {days > 0 && (
-          <span className="mr-2 text-2xl font-medium text-muted">
-            {days}
-            <span className="ml-1 text-base">d</span>
-          </span>
-        )}
-        <span className="text-5xl font-medium tracking-tight">
+        {days > 0 && <p className="mb-1 text-base font-medium leading-5 text-muted">{days} d</p>}
+        <p className="text-5xl font-medium tracking-tight lg:text-6xl">
           {hh}:{mm}
-        </span>
-        <span className="text-3xl font-medium text-navy-100">:{ss}</span>
+          <span className="text-muted">:{ss}</span>
+        </p>
       </div>
     );
   }

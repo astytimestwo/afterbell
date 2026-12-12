@@ -3,7 +3,7 @@
 // district takes its incident's colour while that incident is open.
 
 import type { Feature, FeatureCollection, Geometry, Position } from "geojson";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { DistrictSummary, IncidentSummary } from "../lib/types";
 import { bandFill, severityColor, severityFill } from "./Badges";
@@ -21,16 +21,17 @@ const SHORT_HAZARD: Record<string, string> = {
 
 const WIDTH = 1000; // drawing units across the state
 const PAD = 30;
-const LAND = "#2c4474"; // two steps lighter than the brand navy, so the state is the lit shape on the wall
+const LAND = "#3a5894"; // well above the page colour, so the state is the brightest large shape on the wall
 const GAP = "#080c17"; // district borders are cut in the page colour, like joints between tiles
 const INK = "#f3f1ea";
 
-/** The history layer: five steps of one blue, lighter for more outbreaks. From the third step up the
- *  fill is light enough to need dark lettering. Every step keeps its lettering above 4.5:1. */
-const HISTORY_FILLS = ["#35508a", "#4666a6", "#6c8ec4", "#9db6dc", "#d8e0ef"];
+/** The history layer: five steps of one blue, lighter for more outbreaks; a district with none is darker than the land.
+ *  From the third step up the fill is light enough to need dark lettering. Every step keeps its lettering above 4.5:1. */
+export const HISTORY_FILLS = ["#3f5c99", "#4a6aab", "#6c8ec4", "#9db6dc", "#d8e0ef"];
+const HISTORY_NONE = "#2c4474";
 
 function historyFill(share: number): { fill: string; light: boolean } {
-  if (share <= 0) return { fill: LAND, light: false };
+  if (share <= 0) return { fill: HISTORY_NONE, light: false };
   const step = Math.min(HISTORY_FILLS.length - 1, Math.ceil(share * HISTORY_FILLS.length) - 1);
   return { fill: HISTORY_FILLS[step], light: step >= 2 };
 }
@@ -59,23 +60,38 @@ function useBoundaries() {
   return { data, failed };
 }
 
+/** The area inside one ring, in square degrees. */
+function ringArea(ring: Position[]): number {
+  let sum = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const [x1, y1] = ring[i];
+    const [x2, y2] = ring[(i + 1) % ring.length];
+    sum += x1 * y2 - x2 * y1;
+  }
+  return Math.abs(sum) / 2;
+}
+
+/** A district's rings, without the specks: river islands and sand bars under 1% of the main part, which would
+ *  otherwise take the district's colour and show as stray marks off the coast. */
 function ringsOf(feature: Feature<Geometry, DistrictProps>): Position[][] {
   const g = feature.geometry;
   if (g.type === "Polygon") return g.coordinates;
-  if (g.type === "MultiPolygon") return g.coordinates.flat();
-  return [];
+  if (g.type !== "MultiPolygon") return [];
+  const largest = Math.max(...g.coordinates.map((part) => ringArea(part[0])));
+  return g.coordinates.filter((part) => ringArea(part[0]) >= largest * 0.01).flat();
 }
 
 /** Project the boundary file once. A plain equal-distance projection is accurate enough across one state. */
 function useProjected(boundaries: FeatureCollection<Geometry, DistrictProps> | null) {
   return useMemo(() => {
     if (!boundaries) return null;
+    const shapes = boundaries.features.map((feature) => ({ feature, rings: ringsOf(feature) }));
     let minLon = Infinity;
     let maxLon = -Infinity;
     let minLat = Infinity;
     let maxLat = -Infinity;
-    for (const feature of boundaries.features) {
-      for (const ring of ringsOf(feature)) {
+    for (const { rings } of shapes) {
+      for (const ring of rings) {
         for (const [lon, lat] of ring) {
           if (lon < minLon) minLon = lon;
           if (lon > maxLon) maxLon = lon;
@@ -88,8 +104,7 @@ function useProjected(boundaries: FeatureCollection<Geometry, DistrictProps> | n
     const scale = WIDTH / ((maxLon - minLon) * squeeze);
     const height = (maxLat - minLat) * scale;
     const project = (lon: number, lat: number): [number, number] => [(lon - minLon) * squeeze * scale, (maxLat - lat) * scale];
-    const districts = boundaries.features.map((feature) => {
-      const rings = ringsOf(feature);
+    const districts = shapes.map(({ feature, rings }) => {
       const d = rings.map((ring) => "M" + ring.map(([lon, lat]) => project(lon, lat).map((v) => v.toFixed(1)).join(",")).join("L") + "Z").join("");
       const [lx, ly] = project(feature.properties.label_lon, feature.properties.label_lat);
       // The size of the district's bounding box, used to give bigger districts first call on label space.
@@ -98,10 +113,10 @@ function useProjected(boundaries: FeatureCollection<Geometry, DistrictProps> | n
       const size = (Math.max(...lons) - Math.min(...lons)) * (Math.max(...lats) - Math.min(...lats));
       return { name: feature.properties.district, d, lx, ly, size };
     });
-    const meridians: { deg: number; x: number }[] = [];
-    for (let lon = Math.ceil(minLon); lon <= Math.floor(maxLon); lon++) meridians.push({ deg: lon, x: project(lon, minLat)[0] });
-    const parallels: { deg: number; y: number }[] = [];
-    for (let lat = Math.ceil(minLat); lat <= Math.floor(maxLat); lat++) parallels.push({ deg: lat, y: project(minLon, lat)[1] });
+    const meridians: number[] = [];
+    for (let lon = Math.ceil(minLon); lon <= Math.floor(maxLon); lon++) meridians.push(project(lon, minLat)[0]);
+    const parallels: number[] = [];
+    for (let lat = Math.ceil(minLat); lat <= Math.floor(maxLat); lat++) parallels.push(project(minLon, lat)[1]);
     return { districts, height, project, meridians, parallels, box: { w: WIDTH + PAD * 2, h: height + PAD * 2 } };
   }, [boundaries]);
 }
@@ -123,8 +138,8 @@ type Rect = { x0: number; y0: number; x1: number; y1: number };
 const overlaps = (a: Rect, b: Rect) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
 type Side = "right" | "left" | "above" | "below";
 
-/** The incident ring's radius in drawing units: 11 on a large map, and never under about 8 px on a small one. */
-const markerRadius = (pxPerUnit: number) => (pxPerUnit > 0 ? Math.max(11, 8 / pxPerUnit) : 11);
+/** The incident ring's radius in drawing units: 12 on a large map, and never under about 10 px on a small one. */
+const markerRadius = (pxPerUnit: number) => (pxPerUnit > 0 ? Math.max(12, 10 / pxPerUnit) : 12);
 
 function incidentLabel(incident: IncidentSummary): string {
   return `${incident.severity_label}: ${SHORT_HAZARD[incident.hazard] ?? incident.hazard_label.toLowerCase()}`;
@@ -151,22 +166,24 @@ export function DistrictMap({
   const { data: boundaries, failed } = useBoundaries();
   const projected = useProjected(boundaries);
   const navigate = useNavigate();
+  const hatchId = useId();
   const [hover, setHover] = useState<string | null>(null);
   const byName = useMemo(() => new Map(districts.map((d) => [d.district, d])), [districts]);
   const maxHistory = useMemo(() => Math.max(1, ...districts.map((d) => d.history?.outbreaks ?? 0)), [districts]);
 
-  /** What each district is filled with, the number printed on it (data layers only), and whether its lettering must be dark. */
+  /** What each district is filled with, the number printed on it (data layers only), whether its lettering must be dark,
+   *  and whether it is hatched: "Not ready" carries a hatch, so the bands differ by more than hue. */
   const cells = useMemo(() => {
-    const out = new Map<string, { fill: string; value: string | null; light: boolean }>();
+    const out = new Map<string, { fill: string; value: string | null; light: boolean; hatched: boolean }>();
     for (const [name, info] of byName) {
       if (mode === "incidents") {
-        out.set(name, { fill: info.open_incidents > 0 ? severityFill(info.worst_severity) : LAND, value: null, light: false });
+        out.set(name, { fill: info.open_incidents > 0 ? severityFill(info.worst_severity) : LAND, value: null, light: false, hatched: false });
       } else if (mode === "history") {
         const count = info.history?.outbreaks ?? 0;
-        out.set(name, { ...historyFill(count / maxHistory), value: String(count) });
+        out.set(name, { ...historyFill(count / maxHistory), value: String(count), hatched: false });
       } else {
         const cell = info.readiness[mode];
-        out.set(name, { fill: cell ? bandFill(cell.band) : LAND, value: cell ? String(cell.score) : null, light: false });
+        out.set(name, { fill: cell ? bandFill(cell.band) : LAND, value: cell ? String(cell.score) : null, light: false, hatched: cell?.band === "Not ready" });
       }
     }
     return out;
@@ -193,6 +210,8 @@ export function DistrictMap({
   const open = useMemo(() => incidents.filter((i) => i.lat !== null && i.lon !== null && i.status === "open"), [incidents]);
   const [wallRef, wall] = useSize();
   const [boxRef, box] = useSize();
+  // On a small map (a phone) only the districts with an open incident are named, and the callouts are left to the feed.
+  const compact = wall.w > 0 && wall.w < 560;
 
   // Lay the lettering out in screen pixels. Each incident label goes on the side of its marker where it
   // covers the fewest district names; then names are printed largest district first, and a name that
@@ -254,7 +273,7 @@ export function DistrictMap({
           bestCost = cost;
         }
       });
-      taken.push(best.rect);
+      if (!compact) taken.push(best.rect);
       placed.push({ id: marker.incident.id, side: best.side, x: mx, y: my });
     }
     for (const marker of markers) taken.push(marker.rect);
@@ -269,43 +288,43 @@ export function DistrictMap({
       } else hiddenNames.add(n.name);
     }
     return { placed, hiddenNames, namesAbove };
-  }, [projected, open, box.w, box.h, wall.w, cells]);
+  }, [projected, open, box.w, box.h, wall.w, cells, compact]);
 
   const radius = markerRadius(projected && box.w > 0 ? box.w / projected.box.w : 0);
   const hovered = hover && projected ? projected.districts.find((d) => d.name === hover) : null;
   const selected = highlight && projected ? projected.districts.find((d) => d.name === highlight) : null;
   const at = (x: number, y: number) => (projected ? { left: ((x + PAD) / projected.box.w) * 100, top: ((y + PAD) / projected.box.h) * 100 } : { left: 0, top: 0 });
+  const sea = projected ? at(...projected.project(86.75, 19.72)) : { left: 0, top: 0 };
 
   return (
     <div ref={wallRef} className="wall-map relative flex items-center justify-center [container-type:size]" style={{ height }}>
       {projected ? (
         <div ref={boxRef} className="relative" style={{ width: `min(100cqw, calc(100cqh * ${projected.box.w / projected.box.h}))`, aspectRatio: `${projected.box.w} / ${projected.box.h}` }}>
           <svg viewBox={`${-PAD} ${-PAD} ${projected.box.w} ${projected.box.h}`} className="block h-full w-full" role="group" aria-label="Map of Odisha's 30 districts">
-            {/* A degree grid behind the state, as on a wall chart. Shown only on the large map. */}
-            {labels === "full" && (
-              <g aria-hidden className="hidden @[560px]:block" pointerEvents="none" fontFamily="'Inter Variable', sans-serif" fill="#7b869e">
-                {projected.meridians.map((m) => (
-                  <g key={`m${m.deg}`}>
-                    <line x1={m.x} x2={m.x} y1={-PAD} y2={projected.height + PAD} stroke="rgba(226,232,246,0.07)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-                    <text x={m.x + 6} y={-PAD + 17} fontSize="18">
-                      {m.deg}°E
-                    </text>
-                  </g>
+            <defs>
+              <pattern id={hatchId} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="9" stroke={GAP} strokeOpacity="0.32" strokeWidth="5" />
+              </pattern>
+            </defs>
+            {/* A faint degree grid behind the state, as on a wall chart. Shown only on the large map. */}
+            {labels === "full" && !compact && (
+              <g aria-hidden pointerEvents="none" stroke="rgba(226,232,246,0.09)" strokeWidth="1">
+                {projected.meridians.map((x) => (
+                  <line key={`m${x}`} x1={x} x2={x} y1={-PAD} y2={projected.height + PAD} vectorEffect="non-scaling-stroke" />
                 ))}
-                {projected.parallels.map((p) => (
-                  <g key={`p${p.deg}`}>
-                    <line x1={-PAD} x2={WIDTH + PAD} y1={p.y} y2={p.y} stroke="rgba(226,232,246,0.07)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-                    <text x={-PAD + 2} y={p.y - 7} fontSize="18">
-                      {p.deg}°N
-                    </text>
-                  </g>
+                {projected.parallels.map((y) => (
+                  <line key={`p${y}`} x1={-PAD} x2={WIDTH + PAD} y1={y} y2={y} vectorEffect="non-scaling-stroke" />
                 ))}
-                <text x={projected.project(86.75, 19.72)[0]} y={projected.project(86.75, 19.72)[1]} fontSize="19" fontStyle="italic" textAnchor="middle">
-                  Bay of Bengal
-                </text>
               </g>
             )}
-            {/* The districts: one lit navy for the land, or the layer's fill. */}
+            {/* The lit edge: every district outlined in the text colour. The fills drawn next cover the inner
+                borders, so only the state's outer edge and coastline stay lit. */}
+            <g aria-hidden pointerEvents="none" fill="none" stroke={INK} strokeOpacity={0.5} strokeWidth={3.5} strokeLinejoin="round">
+              {projected.districts.map((d) => (
+                <path key={d.name} d={d.d} vectorEffect="non-scaling-stroke" />
+              ))}
+            </g>
+            {/* The districts: one lit blue for the land, or the layer's fill. */}
             <g>
               {projected.districts.map((d) => (
                 <path
@@ -334,6 +353,13 @@ export function DistrictMap({
                 />
               ))}
             </g>
+            <g aria-hidden pointerEvents="none">
+              {projected.districts
+                .filter((d) => cells.get(d.name)?.hatched)
+                .map((d) => (
+                  <path key={d.name} d={d.d} fill={`url(#${hatchId})`} />
+                ))}
+            </g>
             {/* Outlines are drawn last, so a neighbour's border never covers them. */}
             <g pointerEvents="none" fill="none" strokeLinejoin="round">
               {mode === "incidents" &&
@@ -345,7 +371,7 @@ export function DistrictMap({
               {hovered && <path d={hovered.d} stroke={INK} strokeOpacity={0.75} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />}
               {selected && <path d={selected.d} stroke={INK} strokeWidth={2.25} vectorEffect="non-scaling-stroke" />}
             </g>
-            {/* Open incidents: a core dot, a ring (dashed when simulated) and one slow pulse, because the incident is live. */}
+            {/* Open incidents: a core dot, a ring (dotted when simulated) and one slow pulse, because the incident is live. */}
             <g pointerEvents="none">
               {open.map((i) => {
                 const [x, y] = projected.project(i.lon as number, i.lat as number);
@@ -353,8 +379,8 @@ export function DistrictMap({
                 return (
                   <g key={i.id}>
                     <circle className="pulse" cx={x} cy={y} r={radius} fill="none" stroke={tone} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-                    <circle cx={x} cy={y} r={radius} fill={GAP} fillOpacity={0.7} stroke={tone} strokeWidth={2} strokeDasharray={i.is_simulated ? "4 3" : undefined} vectorEffect="non-scaling-stroke" />
-                    <circle cx={x} cy={y} r={radius * 0.36} fill={tone} />
+                    <circle cx={x} cy={y} r={radius} fill={GAP} fillOpacity={0.75} stroke={tone} strokeWidth={1.5} strokeDasharray={i.is_simulated ? "2 3" : undefined} vectorEffect="non-scaling-stroke" />
+                    <circle cx={x} cy={y} r={radius * 0.34} fill={tone} />
                   </g>
                 );
               })}
@@ -363,22 +389,30 @@ export function DistrictMap({
 
           {/* District names and the layer's number, as real text over the drawing, so they keep one size at any map width. */}
           {labels === "full" && box.w > 0 && (
-            <div className="pointer-events-none absolute inset-0 hidden @[560px]:block" aria-hidden>
+            <div className="pointer-events-none absolute inset-0" aria-hidden>
+              {!compact && (
+                <span className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[11px] italic leading-3 text-faint" style={{ left: `${sea.left}%`, top: `${sea.top}%` }}>
+                  Bay of Bengal
+                </span>
+              )}
               {projected.districts.map((d) => {
                 const cell = cells.get(d.name);
                 const value = cell?.value ?? null;
                 const hidden = layout.hiddenNames.has(d.name);
-                if (hidden && value === null) return null;
+                // A small map names only what is lit: the districts with an open incident.
+                if (compact && !(mode === "incidents" && (byName.get(d.name)?.open_incidents ?? 0) > 0)) return null;
+                if (!compact && hidden && value === null) return null;
                 const pos = at(d.lx, d.ly);
                 // Each label carries an outline in its own district's tone, so it stays readable where it runs over a border or a neighbour.
                 const halo = cell?.light
                   ? "[-webkit-text-stroke:3px_rgb(216_224_239/0.9)] [paint-order:stroke_fill]"
                   : "[-webkit-text-stroke:3px_rgb(8_12_23/0.7)] [paint-order:stroke_fill]";
-                const name = <span className={`whitespace-nowrap text-[11px] leading-3 ${cell?.light ? "text-paper" : value !== null ? "text-ink" : "text-navy-100"}`}>{d.name}</span>;
+                const name = <span className={`whitespace-nowrap text-[11px] leading-3 ${cell?.light ? "text-paper" : "text-ink"}`}>{d.name}</span>;
                 return (
                   <span key={d.name} className={`absolute -translate-x-1/2 -translate-y-1/2 text-center leading-none ${halo}`} style={{ left: `${pos.left}%`, top: `${pos.top}%` }}>
                     {value === null ? (
-                      name
+                      // On a small map the name steps down, clear of the marker.
+                      <span className={compact ? "block translate-y-4" : undefined}>{name}</span>
                     ) : (
                       <span className="relative block -translate-y-1.5">
                         <span className={`tabular block font-display text-sm font-medium leading-4 ${cell?.light ? "text-paper" : "text-ink"}`}>{value}</span>
@@ -393,36 +427,37 @@ export function DistrictMap({
             </div>
           )}
 
-          {/* Incident labels: a dashed outline means simulated, as everywhere else in the app. Left off on a small map, where the feed below names the incidents. */}
-          {layout.placed.map((spot) => {
-            const incident = open.find((i) => i.id === spot.id);
-            if (!incident) return null;
-            const gap = radius * (box.w / projected.box.w) + 6;
-            const style =
-              spot.side === "right"
-                ? { left: spot.x + gap, top: spot.y, transform: "translateY(-50%)" }
-                : spot.side === "left"
-                  ? { right: box.w - spot.x + gap, top: spot.y, transform: "translateY(-50%)" }
-                  : spot.side === "above"
-                    ? { left: spot.x, top: spot.y - gap, transform: "translate(-50%, -100%)" }
-                    : { left: spot.x, top: spot.y + gap, transform: "translateX(-50%)" };
-            return (
-              <button
-                key={incident.id}
-                onClick={() => navigate(`/incidents/${incident.id}`)}
-                aria-label={`${incidentLabel(incident)}${incident.is_simulated ? ", simulated" : ""}. Open the incident`}
-                className={`absolute z-10 hidden whitespace-nowrap rounded border bg-paper px-2 py-1 text-left text-xs leading-4 text-ink hover:border-ink @[560px]:block ${
-                  incident.is_simulated ? "border-dashed border-muted" : "border-ink"
-                }`}
-                style={style}
-              >
-                <span className="font-medium" style={{ color: severityColor(incident.severity) }}>
-                  {incident.severity_label}
-                </span>
-                {incidentLabel(incident).slice(incident.severity_label.length)}
-              </button>
-            );
-          })}
+          {/* Incident labels: a dashed outline means simulated, as everywhere else in the app. Left off on a small map, where the feed names the incidents. */}
+          {!compact &&
+            layout.placed.map((spot) => {
+              const incident = open.find((i) => i.id === spot.id);
+              if (!incident) return null;
+              const gap = radius * (box.w / projected.box.w) + 6;
+              const style =
+                spot.side === "right"
+                  ? { left: spot.x + gap, top: spot.y, transform: "translateY(-50%)" }
+                  : spot.side === "left"
+                    ? { right: box.w - spot.x + gap, top: spot.y, transform: "translateY(-50%)" }
+                    : spot.side === "above"
+                      ? { left: spot.x, top: spot.y - gap, transform: "translate(-50%, -100%)" }
+                      : { left: spot.x, top: spot.y + gap, transform: "translateX(-50%)" };
+              return (
+                <button
+                  key={incident.id}
+                  onClick={() => navigate(`/incidents/${incident.id}`)}
+                  aria-label={`${incidentLabel(incident)}${incident.is_simulated ? ", simulated" : ""}. Open the incident`}
+                  className={`absolute z-10 whitespace-nowrap rounded border bg-paper px-2 py-1 text-left text-xs leading-4 text-ink hover:border-ink ${
+                    incident.is_simulated ? "border-dashed border-muted" : "border-muted"
+                  }`}
+                  style={style}
+                >
+                  <span className="font-medium" style={{ color: severityColor(incident.severity) }}>
+                    {incident.severity_label}
+                  </span>
+                  {incidentLabel(incident).slice(incident.severity_label.length)}
+                </button>
+              );
+            })}
 
           {hovered && (
             <div

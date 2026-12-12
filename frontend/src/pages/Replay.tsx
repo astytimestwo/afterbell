@@ -175,7 +175,7 @@ export default function Replay() {
     <div>
       <LoadState loading={loading && !data} error={data ? null : error}>
         {data && current && (
-          <div className="space-y-5">
+          <div className="space-y-4">
             <header className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,560px)] xl:items-end">
               <div>
                 <h1 className="text-2xl font-medium sm:text-[28px]">Replay: {data.title.replace(/^The /, "the ")}</h1>
@@ -187,8 +187,8 @@ export default function Replay() {
             </header>
 
             {/* Player: steps through both tracks in time order. */}
-            {/* Sticky under the ribbon from tablet width up; on a phone the wrapped player would cover a third of the screen. */}
-            <section className="rounded-lg border border-line-strong bg-card px-4 py-3 md:sticky md:top-[85px] md:z-[900]" aria-label="Replay controls">
+            {/* Sticky under the top bar from tablet width up; on a phone the wrapped player would cover a third of the screen. */}
+            <section className="rounded-lg border border-line-strong bg-card px-4 py-3 md:sticky md:top-14 md:z-[900]" aria-label="Replay controls">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                 <div className="flex items-center gap-2">
                   <button
@@ -230,8 +230,8 @@ export default function Replay() {
                       const tone =
                         i === position
                           ? step.type === "real"
-                            ? "bg-accent"
-                            : "border-2 border-accent bg-card"
+                            ? "bg-ink outline outline-2 outline-offset-2 outline-line-strong"
+                            : "border-2 border-ink bg-card"
                           : step.type === "real"
                             ? reached
                               ? "bg-ink"
@@ -246,9 +246,9 @@ export default function Replay() {
                       );
                     })}
                   </div>
-                  <div className="mt-2 flex flex-wrap justify-between gap-x-3 text-xs text-muted">
+                  <div className="mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted">
                     <span>{dayFormat.format(steps[0].at)}</span>
-                    <span className="flex flex-wrap items-center gap-x-3">
+                    <span className="order-3 flex w-full flex-wrap items-center gap-x-3 sm:order-none sm:w-auto">
                       <span className="inline-flex items-center gap-1">
                         <span className="h-2 w-2 rounded-full bg-ink" aria-hidden />
                         Real event
@@ -331,7 +331,7 @@ export default function Replay() {
               />
             </div>
 
-            <div className="grid gap-5 lg:grid-cols-2">
+            <div className="grid gap-4 lg:grid-cols-2">
               <Panel title="What happened" aside={<DataBadge simulated={false} />} bodyClassName="">
                 <ol ref={realRef} className="relative max-h-[420px] divide-y divide-line overflow-auto">
                   {data.real_track.map((event) => {
@@ -341,7 +341,7 @@ export default function Replay() {
                       <li
                         key={event.key}
                         data-current={isCurrent}
-                        className={`border-l-[3px] px-4 py-3 ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-navy-500" : "border-l-transparent opacity-45"}`}
+                        className={`border-l-[3px] px-4 py-3 ${isCurrent ? "border-l-ink bg-raised" : reached ? "border-l-navy-500" : "border-l-transparent [&>p]:!text-muted"}`}
                       >
                         <p className="text-xs font-medium text-ink">{event.when}</p>
                         <p className="mt-1 text-sm leading-snug text-ink">{event.text}</p>
@@ -370,7 +370,7 @@ export default function Replay() {
                       <li
                         key={f.index}
                         data-current={isCurrent}
-                        className={`border-l-[3px] border-dashed px-4 py-3 ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-muted" : "border-l-transparent opacity-45"}`}
+                        className={`border-l-[3px] border-dashed px-4 py-3 ${isCurrent ? "border-l-ink bg-raised" : reached ? "border-l-muted" : "border-l-transparent [&>p]:!text-muted [&_span]:!text-muted"}`}
                       >
                         <p className="text-xs font-medium text-ink">
                           Thu 3 Dec, {timeFormat.format(new Date(f.at))}

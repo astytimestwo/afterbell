@@ -123,7 +123,7 @@
     text-underline-offset: 3px;
   }
   .link:hover {
-    text-decoration-color: var(--color-accent);
+    text-decoration-color: var(--color-ink);
   }
   /* One chip shape for every badge and tag: 20 px tall on one line, 4 px corners. */
   .chip {
@@ -207,7 +207,7 @@
     border-color: var(--color-ink);
   }
 
-  /* A segmented switch: the chosen option is raised and outlined, not filled white, so it never outshines the map. */
+  /* A segmented switch: the chosen option is raised and underlined, as in the menu. Outlines are kept for provenance. */
   .seg {
     border: 1px solid var(--color-line-strong);
     border-radius: 6px;
@@ -229,11 +229,11 @@
   .seg[aria-pressed="true"],
   .seg[aria-selected="true"] {
     background: var(--color-raised);
-    border-color: var(--color-ink);
     color: var(--color-ink);
+    box-shadow: inset 0 -2px 0 var(--color-ink);
   }
 
-  /* The replay scrubber: a hairline track that fills up to the step, an orange thumb for "now".
+  /* The replay scrubber: a hairline track that fills up to the step, with the thumb at "now".
      The fill length comes from --p, set on the element by the page. */
   .scrubber {
     -webkit-appearance: none;
@@ -253,9 +253,9 @@
     height: 16px;
     margin-top: -6px;
     border-radius: 50%;
-    background: var(--color-accent);
+    background: var(--color-ink);
     border: 2px solid var(--color-card);
-    box-shadow: 0 0 0 1px var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-ink);
   }
   .scrubber::-moz-range-track {
     height: 4px;
@@ -271,9 +271,9 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--color-accent);
+    background: var(--color-ink);
     border: 2px solid var(--color-card);
-    box-shadow: 0 0 0 1px var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-ink);
   }
 }
 
@@ -291,7 +291,7 @@
 }
 .wall-map path.district:focus-visible {
   outline: none;
-  stroke: var(--color-accent);
+  stroke: var(--color-ink);
   stroke-width: 2;
 }
 /* An open incident is live, so its marker breathes. This is the only looping motion in the app. */
