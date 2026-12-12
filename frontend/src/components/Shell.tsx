@@ -34,27 +34,19 @@ function Wordmark() {
   );
 }
 
-/** Which mode each part of the system is running in. Every external service has a local fallback, and this says which one is live. */
-function modeRows(meta: Meta | null): [string, string][] {
+/** Which mode each part of the system is running in, in as few words as will do. Every external service has a local fallback, and this says which one is live. */
+function modeRows(meta: Meta | null): string[] {
   if (!meta) return [];
   const feed = meta.modes.official_feed;
   const feedText =
-    feed.state === "live"
-      ? `Live, fetched ${formatIstTime(feed.fetched_at)}`
-      : feed.state === "cached"
-        ? `Cached, ${formatIst(feed.last_ok_at ?? feed.fetched_at)}`
-        : "Not fetched yet";
-  return [
-    ["Report reader", meta.modes.extraction.label],
-    ["Cause model", meta.modes.cause_model.label],
-    ["Official feed", feedText],
-    ["Voice", meta.modes.voice.label.replace(/^Voice is /, "")],
-  ];
+    feed.state === "live" ? `Feed live ${formatIstTime(feed.fetched_at)}` : feed.state === "cached" ? `Feed cached ${formatIst(feed.last_ok_at ?? feed.fetched_at)}` : "Feed not fetched";
+  return [meta.modes.extraction.label, meta.modes.cause_model.label, feedText, meta.modes.voice.gnani ? "Voice on" : "Voice off"];
 }
 
 function WallClock() {
   const now = useNow(1000);
-  return <span className="tabular whitespace-nowrap text-ink">{formatIstClock(now)}</span>;
+  // Only the time of day: the date is in every incident's own record.
+  return <span className="tabular whitespace-nowrap text-muted">{formatIstClock(now).split(", ")[1]}</span>;
 }
 
 function OperatorBox({ inline = false }: { inline?: boolean }) {
@@ -256,21 +248,20 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <main className="mx-auto w-full min-w-0 max-w-[1680px] flex-1 px-4 py-4 sm:px-6">{children}</main>
 
-      {/* One line along the foot, under one rule: the prototype notice, which mode each part is running in, the map credit and the time in IST. */}
-      <footer ref={footer} className="z-[1000] border-t border-line bg-paper py-2 text-xs leading-4 text-muted lg:sticky lg:bottom-0">
-        <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-center gap-x-5 gap-y-1 px-4 text-center sm:px-6">
-          <span className="font-medium text-ink" role="note">
+      {/* One short line along the foot, under one rule: the prototype notice, the mode of each service, the map credit and the time in IST. */}
+      <footer ref={footer} className="z-[1000] border-t border-line bg-paper py-1 text-[11px] leading-4 text-faint lg:sticky lg:bottom-0">
+        <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-4 text-center sm:px-6">
+          <span className="text-muted" role="note">
             Prototype, not an official alert system
           </span>
-          {modes.map(([name, value]) => (
-            <span key={name}>
-              <span className="text-faint">{name}</span> {value}
+          {[...modes, "Map: DataMeet, CC BY 2.5 IN"].map((item) => (
+            <span key={item} className="whitespace-nowrap before:mr-2 before:content-['·']">
+              {item}
             </span>
           ))}
-          <span>
-            <span className="text-faint">Boundaries</span> DataMeet, CC BY 2.5 IN
+          <span className="before:mr-2 before:text-faint before:content-['·']">
+            <WallClock />
           </span>
-          <WallClock />
         </div>
       </footer>
     </div>
