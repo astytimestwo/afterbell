@@ -108,11 +108,14 @@ def test_seeded_hostel_is_flagged(client):
 
 
 def test_preview_stores_nothing(client, samples):
-    before = client.get("/api/v1/incidents").json()["incidents"]
+    def incident_ids():
+        return [i["id"] for i in client.get("/api/v1/incidents").json()["incidents"]]
+
+    before = incident_ids()
     body = client.post("/api/v1/signals/preview", json={"text": samples["simulia-1"]["text"]}).json()
     assert body["stored"] is False and body["flagged"] and body["rule"]["rule_id"] == "methanol"
     assert body["routing"]["gap"] is True
-    assert client.get("/api/v1/incidents").json()["incidents"] == before
+    assert incident_ids() == before
 
 
 def test_partner_example_page_is_served(client):

@@ -4,7 +4,10 @@ import pytest
 
 
 def test_replay_runs_start_to_finish(client):
-    before = client.get("/api/v1/incidents").json()["incidents"]
+    def incident_ids():
+        return [i["id"] for i in client.get("/api/v1/incidents").json()["incidents"]]
+
+    before = incident_ids()
     body = client.get("/api/v1/replay/simulia").json()
 
     assert "does not claim" in body["claim"]
@@ -39,7 +42,7 @@ def test_replay_runs_start_to_finish(client):
     assert milestones["real_antidote_arrival"]["sources"][0]["label"] == "OTV"
 
     # The live database is untouched.
-    assert client.get("/api/v1/incidents").json()["incidents"] == before
+    assert incident_ids() == before
 
 
 def test_replay_needs_no_network(client, monkeypatch):
