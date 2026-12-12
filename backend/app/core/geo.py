@@ -152,6 +152,7 @@ def locate_in_text(text: str) -> LocatedPlace:
     """Find the most specific known place named in free text."""
     gz = gazetteer()
     block: Place | None = None
+    block_text: str | None = None
     district: str | None = None
     matched: str | None = None
     for pattern, target, kind in gz.patterns:
@@ -165,13 +166,13 @@ def locate_in_text(text: str) -> LocatedPlace:
                 after = text[hit.end() : hit.end() + 12].lower()
                 if "block" not in after:
                     continue
-            block, matched = candidate, matched or hit.group(0)
+            block, block_text = candidate, hit.group(0)
         elif kind == "district" and district is None:
-            district, matched = target, matched or hit.group(0)
+            district, matched = target, hit.group(0)
         if block is not None and district is not None:
             break
     if block is not None:
-        return LocatedPlace(block.district, block.name, block.lat, block.lon, matched, "block")
+        return LocatedPlace(block.district, block.name, block.lat, block.lon, block_text, "block")
     if district is not None:
         lat, lon = gz.district_points.get(district, (None, None))
         return LocatedPlace(district, None, lat, lon, matched, "district")

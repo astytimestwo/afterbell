@@ -1,0 +1,180 @@
+{
+  "_note": "The Simulia replay. real_track holds only events from published sources, each with its link; where a source gives a date but no time, time_known is false and the event is placed at midday for ordering only. simulated_track is invented: reports injected at plausible times and run through the real pipeline, plus simulated operator actions. Nothing on the simulated track claims the antidote arrived sooner or that lives were saved.",
+  "id": "simulia",
+  "title": "The Simulia hooch tragedy",
+  "subtitle": "Balasore district, Odisha, December 2026",
+  "claim": "This replay shows that the antidote gap and the recall list would have been visible within minutes of the first reports. It does not claim that the antidote would have arrived sooner or that lives would have been saved.",
+  "simulated_note": "The three reports on the right are invented and placed at plausible times on the morning of 3 December. They run through the same pipeline as live reports. Operator actions are simulated too.",
+  "death_count_note": "Death counts differ between outlets. Each count is shown with the outlet that reported it.",
+  "real_track": [
+    {
+      "key": "drinking",
+      "sort_ist": "2026-12-02T19:00",
+      "when": "Wed 2 Dec, evening",
+      "time_known": false,
+      "text": "People in and around Simulia, Balasore district, drink country liquor from a local outlet.",
+      "sources": [{"label": "Shanmugam IAS Academy explainer", "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"}]
+    },
+    {
+      "key": "seven-deaths",
+      "sort_ist": "2026-12-03T10:30",
+      "when": "Thu 3 Dec, by about 10:30",
+      "time_known": true,
+      "text": "The Collector reports seven deaths. Excise teams are on site. The minister says the cause could be food poisoning or liquor.",
+      "sources": [{"label": "Sambad English", "url": "https://sambadenglish.com/latest-news/spurious-liquor-claims-seven-lives-in-odishas-baleshwar-12861640"}]
+    },
+    {
+      "key": "inquiry",
+      "sort_ist": "2026-12-03T12:00",
+      "when": "Thu 3 Dec",
+      "time_known": false,
+      "text": "An administrative inquiry is ordered. The state human rights commission takes up the case.",
+      "sources": [{"label": "Shanmugam IAS Academy explainer", "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"}]
+    },
+    {
+      "key": "thirteen-dead",
+      "sort_ist": "2026-12-04T12:00",
+      "when": "Fri 4 Dec",
+      "time_known": false,
+      "text": "At least 13 dead. A Crime Branch probe is ordered and seven excise officials are suspended.",
+      "sources": [{"label": "Shanmugam IAS Academy explainer", "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"}]
+    },
+    {
+      "key": "fomepizole-arrives",
+      "sort_ist": "2026-12-04T23:00",
+      "when": "Fri 4 Dec, late night",
+      "time_known": false,
+      "highlight": "antidote",
+      "text": "Fomepizole, the antidote, was not available in Odisha. It arrives at SCB hospital, Cuttack, from New Delhi.",
+      "sources": [{"label": "OTV", "url": "https://odishatv.in/odisha/odisha-hooch-tragedy-life-saving-fomepizole-injection-rushed-from-delhi-for-critical-patients-12868503"}]
+    },
+    {
+      "key": "toll-36",
+      "sort_ist": "2026-12-05T12:00",
+      "when": "Sat 5 Dec",
+      "time_known": false,
+      "text": "The toll reaches 36. A family of three dies. A judicial inquiry is ordered and suspensions rise to 11.",
+      "sources": [
+        {"label": "New Indian Express, 5 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/05/odisha-hooch-tragedy-toll-rises-to-36-as-accused-liquor-trader-dies-in-judicial-custody"},
+        {"label": "New Indian Express, 8 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/08/death-on-demand-serving-poison-to-the-poor-at-doorsteps-in-odisha"},
+        {"label": "Shanmugam IAS Academy explainer", "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"}
+      ]
+    },
+    {
+      "key": "toll-37",
+      "sort_ist": "2026-12-06T12:00",
+      "when": "Sun 6 Dec",
+      "time_known": false,
+      "text": "The toll is 37. Nine more patients are referred to SCB hospital. Residents of Khaira block a road with six bodies.",
+      "sources": [
+        {"label": "New Indian Express, 6 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/06/odisha-hooch-tragedy-death-toll-mounts-to-37-nine-more-patients-referred-to-cuttacks-scb-hospital"},
+        {"label": "New Indian Express, 7 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/07/odishas-khaira-rages-over-hooch-deaths-locals-block-road-with-6-bodies"}
+      ]
+    },
+    {
+      "key": "last-admissions",
+      "sort_ist": "2026-12-07T18:00",
+      "when": "Mon 7 Dec",
+      "time_known": false,
+      "highlight": "arrivals",
+      "text": "The last new patients are admitted at SCB hospital.",
+      "sources": [{"label": "New Indian Express, 12 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/12/odisha-death-toll-rises-to-21-at-scb-mch-16-in-icu"}]
+    },
+    {
+      "key": "methanol-confirmed",
+      "sort_ist": "2026-12-09T12:00",
+      "when": "About 9 Dec",
+      "time_known": false,
+      "highlight": "cause",
+      "text": "Forensic reports confirm methanol. The toll is 42. The opposition calls a statewide shutdown.",
+      "sources": [
+        {"label": "Hindustan Times", "url": "https://www.hindustantimes.com/india-news/methanol-found-in-hooch-linked-to-42-deaths-in-odisha-101796786688219.html"},
+        {"label": "New Indian Express, 7 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/07/bjd-calls-odisha-bandh-on-dec-9-shunt-out-excise-min-says-naveen-patnaik"}
+      ]
+    },
+    {
+      "key": "scb-11-dec",
+      "sort_ist": "2026-12-11T12:00",
+      "when": "Fri 11 Dec",
+      "time_known": false,
+      "text": "SCB hospital: 21 dead of 84 admitted, 16 still in intensive care.",
+      "sources": [{"label": "New Indian Express, 12 Dec", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/12/odisha-death-toll-rises-to-21-at-scb-mch-16-in-icu"}]
+    }
+  ],
+  "simulated_track": [
+    {
+      "at_ist": "2026-12-03T06:10",
+      "kind": "signal",
+      "title": "Health worker's voice note from Simulia block",
+      "signal": {
+        "source": "health_worker",
+        "channel": "voice",
+        "text": "ASHA calling from Simulia block, Balasore district. Four men who drank country liquor last night are vomiting and cannot see properly. One is unconscious."
+      }
+    },
+    {
+      "at_ist": "2026-12-03T06:16",
+      "kind": "task",
+      "task_key": "notify_officials",
+      "actor": "District control room",
+      "title": "Chief District Medical Officer and Collector notified"
+    },
+    {
+      "at_ist": "2026-12-03T06:22",
+      "kind": "task",
+      "task_key": "check_antidote",
+      "actor": "District drug store",
+      "title": "Antidote and dialysis position checked: no antidote in the state"
+    },
+    {
+      "at_ist": "2026-12-03T06:40",
+      "kind": "signal",
+      "title": "Ambulance log from Khaira block",
+      "signal": {
+        "source": "ambulance",
+        "channel": "text",
+        "text": "108 ambulance log, Khaira block, Balasore: picked up two patients with vomiting and blurred vision after drinking country liquor yesterday evening. Taking them to the health centre."
+      }
+    },
+    {
+      "at_ist": "2026-12-03T06:50",
+      "kind": "recall",
+      "count": 6,
+      "village": "Simulia",
+      "task_key": "start_recall",
+      "actor": "Block medical officer",
+      "title": "Recall started: 6 people named by the health worker"
+    },
+    {
+      "at_ist": "2026-12-03T07:15",
+      "kind": "signal",
+      "title": "Health centre report from Simulia",
+      "signal": {
+        "source": "hospital",
+        "channel": "text",
+        "text": "Simulia community health centre, Balasore: six patients admitted since morning with vomiting, breathlessness and loss of vision after drinking liquor from the same seller. One death."
+      }
+    },
+    {
+      "at_ist": "2026-12-03T07:25",
+      "kind": "recall",
+      "count": 14,
+      "village": "Khaira",
+      "actor": "Excise and police",
+      "title": "Recall list grows: 14 more people from the seller's customer list"
+    },
+    {
+      "at_ist": "2026-12-03T07:30",
+      "kind": "alert_draft",
+      "actor": "District information officer",
+      "title": "Area alert drafted in English, Hindi and Odia, with the CAP file"
+    },
+    {
+      "at_ist": "2026-12-03T07:45",
+      "kind": "recall_status",
+      "updates": {"contacted": 9, "at_hospital": 4},
+      "actor": "Health workers",
+      "title": "Recall progress: 9 people contacted, 4 brought to hospital"
+    }
+  ]
+}

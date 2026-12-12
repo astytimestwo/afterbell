@@ -17,7 +17,7 @@
     {"sick": 9, "present": 115, "symptoms": ["fever", "jaundice", "vomiting"]}
   ],
   "real_history": {
-    "text": "Real: the same district reported a hepatitis A and E outbreak in the week of 24 to 30 August 2026 (12 cases, fever and yellow eyes, most affected aged 5 to 14).",
+    "text": "The same district reported a hepatitis A and E outbreak in the week of 24 to 30 August 2026 (12 cases, fever and yellow eyes, most affected aged 5 to 14).",
     "outbreak_id": "OD/SON/2026/35/1437",
     "source_label": "NCDC weekly outbreak report, week 35 of 2026",
     "source_url": "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2026/week35_1793611737.pdf"

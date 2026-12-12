@@ -2,7 +2,11 @@ import { Route, Routes } from "react-router-dom";
 import { Shell } from "./components/Shell";
 import { SessionProvider } from "./lib/session";
 import Command from "./pages/Command";
+import HostelPage from "./pages/Hostel";
+import IncidentPage from "./pages/Incident";
 import Placeholder from "./pages/Placeholder";
+import Replay from "./pages/Replay";
+import Report from "./pages/Report";
 
 export default function App() {
   return (
@@ -10,12 +14,12 @@ export default function App() {
       <Shell>
         <Routes>
           <Route path="/" element={<Command />} />
-          <Route path="/incidents/:id" element={<Placeholder title="Incident" />} />
-          <Route path="/replay" element={<Placeholder title="Simulia replay" />} />
+          <Route path="/incidents/:id" element={<IncidentPage />} />
+          <Route path="/replay" element={<Replay />} />
           <Route path="/readiness" element={<Placeholder title="Readiness" />} />
           <Route path="/history" element={<Placeholder title="History" />} />
-          <Route path="/report" element={<Placeholder title="Report intake" />} />
-          <Route path="/hostels/:key" element={<Placeholder title="Hostel" />} />
+          <Route path="/report" element={<Report />} />
+          <Route path="/hostels/:key" element={<HostelPage />} />
           <Route path="/audit" element={<Placeholder title="Audit" />} />
           <Route path="/about" element={<Placeholder title="About the data" />} />
           <Route path="*" element={<Placeholder title="Page not found" />} />

@@ -20,7 +20,7 @@ from app.models.schemas import FacilityRoute, RoutingAdvice
 from app.models.tables import STOCK_ITEMS, Facility, OutbreakHistory, Stock
 
 SIMULIA_FACT = {
-    "text": "Real: during the Simulia tragedy fomepizole was not available anywhere in Odisha and was brought from New Delhi late on 4 December 2026.",
+    "text": "During the Simulia tragedy fomepizole was not available in Odisha and was brought from New Delhi late on 4 December 2026.",
     "source_label": "OTV",
     "source_url": "https://odishatv.in/odisha/odisha-hooch-tragedy-life-saving-fomepizole-injection-rushed-from-delhi-for-critical-patients-12868503",
 }

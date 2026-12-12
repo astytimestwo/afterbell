@@ -254,6 +254,19 @@ def samples() -> dict:
     }
 
 
+@router.get("/learning-loop", tags=["audit"], summary="Confirmed outcomes queued for the next training run")
+def learning_loop() -> dict:
+    from app.services import feedback
+
+    count = feedback.queued_count()
+    return {
+        "queued": count,
+        "label": f"{count} confirmed outcome{'' if count == 1 else 's'} queued for the next training run",
+        "note": "When an operator closes an incident with a confirmed cause, one labelled example is added to a file. "
+        "Nothing retrains by itself: the team exports the file and trains again by hand.",
+    }
+
+
 @router.get("/audit", tags=["audit"], summary="Every AI call, with what the gateway reported")
 def audit(session: SessionDep, limit: Annotated[int, Query(ge=1, le=500)] = 200) -> dict:
     rows = session.exec(select(AiAudit).order_by(AiAudit.at.desc(), AiAudit.id.desc()).limit(limit)).all()  # type: ignore[attr-defined,union-attr]
