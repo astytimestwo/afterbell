@@ -46,7 +46,7 @@ export function SignalResultCard({ result }: { result: SignalResult }) {
               <span className="text-sm text-ink">None recognised</span>
             ) : (
               f.symptoms.map((s) => (
-                <span key={s} className="rounded bg-navy-50 px-1.5 py-0.5 text-xs font-medium text-navy">
+                <span key={s} className="chip bg-raised text-navy">
                   {s.replace(/_/g, " ")}
                 </span>
               ))
@@ -56,7 +56,7 @@ export function SignalResultCard({ result }: { result: SignalResult }) {
       </dl>
 
       {result.flagged && result.rule ? (
-        <div className="rounded border border-navy bg-navy-50 px-3 py-3">
+        <div className="rounded-md bg-raised px-3 py-3">
           <div className="flex flex-wrap items-center gap-2">
             {result.severity && <SeverityTag severity={result.severity} />}
             <p className="text-sm font-medium text-navy">{result.rule.label}</p>
@@ -64,7 +64,7 @@ export function SignalResultCard({ result }: { result: SignalResult }) {
           </div>
           <ul className="mt-2 space-y-1">
             {result.rule.matched.map((line) => (
-              <li key={line} className="flex gap-2 text-[13px] text-ink">
+              <li key={line} className="flex gap-2 text-sm text-ink">
                 <Check size={16} className="mt-0.5 shrink-0 text-muted" aria-hidden />
                 {line}
               </li>
@@ -78,11 +78,11 @@ export function SignalResultCard({ result }: { result: SignalResult }) {
               </Link>
             </p>
           ) : (
-            !result.stored && <p className="mt-2 text-[13px] text-muted">Submitting this report would open or join an incident.</p>
+            !result.stored && <p className="mt-2 text-sm text-muted">Submitting this report would open or join an incident.</p>
           )}
         </div>
       ) : (
-        <p className="rounded border border-line bg-paper px-3 py-3 text-sm text-ink">
+        <p className="rounded-md bg-raised px-3 py-3 text-sm text-ink">
           No rule fired. {result.stored ? "The report is stored and counts toward the community-cluster rule for its block." : ""}
         </p>
       )}
@@ -93,7 +93,7 @@ export function SignalResultCard({ result }: { result: SignalResult }) {
           {result.routing.facilities.length > 0 && (
             <ol className="mt-2 space-y-2">
               {result.routing.facilities.slice(0, 3).map((r, i) => (
-                <li key={`${r.facility}-${i}`} className="border-l-2 border-navy-200 pl-3 text-[13px] text-ink">
+                <li key={`${r.facility}-${i}`} className="border-l-2 border-navy-200 pl-3 text-sm text-ink">
                   {r.facility}, {r.district}
                   <span className="text-muted">
                     {r.distance_km !== null ? `, ${Math.round(r.distance_km)} km` : ""}. {r.item_label}: {r.units}

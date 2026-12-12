@@ -43,11 +43,11 @@ export default function IncidentPage() {
 
   return (
     <div>
-      <Link to="/" className="mb-3 inline-flex items-center gap-2 text-[13px] text-muted no-underline hover:text-navy">
+      <Link to="/" className="mb-3 inline-flex items-center gap-2 text-sm text-muted no-underline hover:text-navy">
         <ArrowLeft size={16} aria-hidden /> Command view
       </Link>
       {actionError && (
-        <div className="mb-3 rounded-md border border-critical bg-critical-soft px-4 py-3 text-sm text-critical" role="alert">
+        <div className="mb-3 rounded-lg bg-critical-soft px-4 py-3 text-sm text-critical" role="alert">
           {actionError}
         </div>
       )}

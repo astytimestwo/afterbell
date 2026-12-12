@@ -14,19 +14,20 @@ import type { DistrictSummary, IncidentSummary } from "../lib/types";
 type Summary = { districts: DistrictSummary[]; hazards: { key: string; label: string }[] };
 type IncidentList = { incidents: IncidentSummary[]; now: string };
 
-const MODES: { key: MapMode; label: string }[] = [
-  { key: "incidents", label: "Open incidents" },
-  { key: "history", label: "Outbreak history" },
-  { key: "methanol", label: "Methanol readiness" },
-  { key: "snakebite", label: "Snakebite readiness" },
-  { key: "outbreak", label: "Outbreak readiness" },
+// The three readiness layers sit under one "Readiness" label, so the five switches fit on one row.
+const MODES: { key: MapMode; label: string; short: string; readiness: boolean }[] = [
+  { key: "incidents", label: "Open incidents", short: "Open incidents", readiness: false },
+  { key: "history", label: "Outbreak history", short: "Outbreak history", readiness: false },
+  { key: "methanol", label: "Methanol readiness", short: "Methanol", readiness: true },
+  { key: "snakebite", label: "Snakebite readiness", short: "Snakebite", readiness: true },
+  { key: "outbreak", label: "Outbreak readiness", short: "Outbreak", readiness: true },
 ];
 
 function IncidentRow({ incident }: { incident: IncidentSummary }) {
   const cause = incident.likely_cause;
   return (
     <li>
-      <Link to={`/incidents/${incident.id}`} className="block px-4 py-3 no-underline hover:bg-navy-50">
+      <Link to={`/incidents/${incident.id}`} className="block px-4 py-3 no-underline transition-colors hover:bg-raised">
         <div className="flex flex-wrap items-center gap-2">
           <SeverityTag severity={incident.severity} />
           <DataBadge simulated={incident.is_simulated} />
@@ -35,9 +36,9 @@ function IncidentRow({ incident }: { incident: IncidentSummary }) {
           </span>
         </div>
         <p className="mt-2 font-display text-base font-medium leading-snug text-navy">{incident.title}</p>
-        <p className="mt-1 text-[13px] text-muted">
+        <p className="mt-1 text-sm text-muted">
           {incident.total_ill} ill{incident.total_deaths > 0 ? `, ${incident.total_deaths} dead` : ""}
-          {cause.source !== "none" ? `. Likely cause: ${cause.label.toLowerCase()} (${cause.source === "rule" ? "rule" : "model"})` : ""}
+          {cause.source !== "none" ? `. Likely cause ${cause.source === "rule" ? "by rule" : "by model"}: ${cause.label.toLowerCase()}` : ""}
           {incident.status === "closed" ? ". Closed" : ""}
         </p>
       </Link>
@@ -64,18 +65,28 @@ export default function Command() {
       />
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="What the map shows">
-            {MODES.map((m) => (
-              <button
-                key={m.key}
-                onClick={() => setMode(m.key)}
-                aria-pressed={mode === m.key}
-                className={`rounded border px-3 py-1 text-[13px] font-medium ${
-                  mode === m.key ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"
-                }`}
-              >
-                {m.label}
-              </button>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2" role="group" aria-label="What the map shows">
+            {[false, true].map((readinessGroup) => (
+              <div key={String(readinessGroup)} className="flex flex-wrap items-center gap-2">
+                {readinessGroup && (
+                  <span className="text-sm text-muted" aria-hidden>
+                    Readiness
+                  </span>
+                )}
+                {MODES.filter((m) => m.readiness === readinessGroup).map((m) => (
+                  <button
+                    key={m.key}
+                    onClick={() => setMode(m.key)}
+                    aria-pressed={mode === m.key}
+                    aria-label={m.label}
+                    className={`rounded-md border px-3 py-1 text-sm font-medium transition-colors ${
+                      mode === m.key ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500 hover:bg-raised"
+                    }`}
+                  >
+                    {m.short}
+                  </button>
+                ))}
+              </div>
             ))}
           </div>
           <LoadState loading={summary.loading && !summary.data} error={summary.data ? null : summary.error}>
@@ -83,47 +94,48 @@ export default function Command() {
               districts={summary.data?.districts ?? []}
               incidents={mode === "incidents" ? incidents : []}
               mode={mode}
-              height="min(64vh, 620px)"
+              height="clamp(320px, 100vw, min(64vh, 620px))"
               highlight={picked}
               onSelectDistrict={setPicked}
             />
           </LoadState>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
+          {/* The key runs as text, with the chips inline, so a link or a full stop never drifts off on its own. */}
+          <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs leading-6 text-muted">
             {mode === "incidents" ? (
               <>
-                <span className="flex items-center gap-2">
+                <span>
                   <SeverityTag severity="critical" /> <SeverityTag severity="high" /> <SeverityTag severity="moderate" /> district shading by worst open incident
                 </span>
-                <span className="flex items-center gap-2">
+                <span>
                   <DataBadge simulated /> dashed markers and outlines mean simulated
                 </span>
               </>
             ) : mode === "history" ? (
-              <span className="flex flex-wrap items-center gap-2">
+              <span>
                 <DataBadge simulated={false} /> darker districts had more outbreaks in the national weekly reports, 2024 to 2026. Point at a district for its
                 count, or open <Link className="link" to="/history">History</Link>.
               </span>
             ) : (
-              <span className="flex flex-wrap items-center gap-2">
+              <span>
                 <BandTag band="Ready" /> <BandTag band="Partly ready" /> <BandTag band="Not ready" /> score out of 100 from stock within reach, distance,
                 support capacity and season. <DataBadge simulated /> stock
               </span>
             )}
             {mode !== "history" && (
-              <span className="flex items-center gap-2">
+              <span>
                 <DataBadge simulated={false} /> boundaries, hospitals, outbreak history, official alerts
               </span>
             )}
           </div>
           {pickedDistrict && (
-            <div className="rounded-md border border-line bg-card px-4 py-3 text-sm">
+            <div className="rounded-lg border border-line bg-card px-4 py-3 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-base font-medium">{pickedDistrict.district}</h3>
-                <Link className="link text-[13px]" to={`/readiness?district=${encodeURIComponent(pickedDistrict.district)}`}>
+                <Link className="link text-sm" to={`/readiness?district=${encodeURIComponent(pickedDistrict.district)}`}>
                   See the readiness breakdown
                 </Link>
               </div>
-              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-[13px]">
+              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 <span>
                   {pickedDistrict.open_incidents} open incident{pickedDistrict.open_incidents === 1 ? "" : "s"}
                 </span>
@@ -158,19 +170,19 @@ export default function Command() {
             </LoadState>
           </Panel>
 
-          <section className="rounded-md bg-navy p-4 text-white">
-            <h2 className="text-lg font-medium text-white">Replay: the Simulia hooch tragedy</h2>
-            <p className="mt-2 text-sm text-navy-100">
+          <section className="rounded-lg border border-line bg-card p-4">
+            <h2 className="text-base font-medium">Replay: the Simulia hooch tragedy</h2>
+            <p className="mt-1 text-sm text-muted">
               What happened in Balasore from 2 December 2026, beside what Sanket would have shown from the first three reports
             </p>
-            <Link to="/replay" className="btn btn-accent mt-3 no-underline">
+            <Link to="/replay" className="btn btn-accent mt-4 no-underline">
               <PlayCircle size={16} aria-hidden /> Open the replay
             </Link>
           </section>
         </div>
       </div>
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
         <OfficialAlertsPanel />
         <BriefingPanel />
       </div>

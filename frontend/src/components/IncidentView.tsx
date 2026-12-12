@@ -97,7 +97,7 @@ function TaskRow({ task, actions, nowMs, closed }: { task: TaskItem; actions?: I
       )}
       <div className="min-w-0 flex-1">
         <p className={`text-sm font-medium leading-snug ${done ? "text-muted line-through decoration-line-strong" : "text-ink"}`}>{task.title}</p>
-        {task.detail && <p className="mt-1 text-[13px] leading-snug text-muted">{task.detail}</p>}
+        {task.detail && <p className="mt-1 text-sm leading-snug text-muted">{task.detail}</p>}
         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
           <span>Owner: {task.owner_role}</span>
           {done ? (
@@ -162,7 +162,7 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
               role="tab"
               aria-selected={language === code}
               onClick={() => setLanguage(code)}
-              className={`rounded border px-3 py-1 text-[13px] font-medium ${
+              className={`rounded-md border px-3 py-1 text-sm font-medium ${
                 language === code ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"
               }`}
             >
@@ -205,7 +205,7 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
         <span className="text-xs text-muted">Format-ready for the official channel. Status is Exercise; only authorised agencies can publish there.</span>
       </div>
       {showCap && (
-        <pre className="max-h-80 overflow-auto border-t border-dashed border-muted bg-navy-50 p-3 text-xs leading-relaxed text-ink" tabIndex={0}>
+        <pre className="max-h-80 overflow-auto border-t border-dashed border-muted bg-raised p-3 text-xs leading-relaxed text-ink" tabIndex={0}>
           {loadedCap ?? "Loading…"}
         </pre>
       )}
@@ -246,13 +246,13 @@ export function IncidentView({
   return (
     <div className="space-y-5">
       {/* Header: what, where, how bad, and the clock. */}
-      <section className="rounded-md border border-line bg-card">
+      <section className="rounded-lg border border-line bg-card">
         <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4 p-4 sm:p-5">
           <div className="min-w-0 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <SeverityTag severity={data.severity} />
               <DataBadge simulated={data.is_simulated} />
-              <ModeChip tone={closed ? "plain" : "warn"}>{closed ? "Closed" : "Open"}</ModeChip>
+              <ModeChip>{closed ? "Closed" : "Open"}</ModeChip>
             </div>
             <h1 className="mt-2 text-2xl font-medium leading-tight sm:text-[28px]">{data.title}</h1>
             <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted">
@@ -279,7 +279,7 @@ export function IncidentView({
         <div className="min-w-0 space-y-5">
           <Panel title="Why was this flagged?" aside={<ModeChip>{data.flag.basis}</ModeChip>}>
             <p className="text-sm font-medium text-navy">{data.flag.label}</p>
-            <p className="mt-1 text-[13px] text-muted">Rule: {data.flag.rule_text}</p>
+            <p className="mt-1 text-sm text-muted">Rule: {data.flag.rule_text}</p>
             <ul className="mt-3 space-y-1">
               {data.flag.matched.map((line) => (
                 <li key={line} className="flex gap-2 text-sm text-ink">
@@ -300,16 +300,16 @@ export function IncidentView({
             aside={<ModeChip>{cause.source === "rule" ? "Set by a rule" : cause.source === "model" ? `Cause model: ${cause.backend}` : "No suggestion"}</ModeChip>}
           >
             <p className="text-base font-medium text-navy">{cause.label}</p>
-            {cause.detail && <p className="mt-1 text-[13px] text-muted">{cause.detail}</p>}
+            {cause.detail && <p className="mt-1 text-sm text-muted">{cause.detail}</p>}
             {cause.top && cause.top.length > 0 && (
               <ul className="mt-3 space-y-2">
                 {cause.top.map((item) => (
-                  <li key={item.group} className="grid grid-cols-[minmax(0,1fr)_3.2rem] items-center gap-3 text-[13px]">
+                  <li key={item.group} className="grid grid-cols-[minmax(0,1fr)_3.2rem] items-center gap-3 text-sm">
                     <div>
                       <div className="flex justify-between gap-3">
                         <span className="text-ink">{item.label}</span>
                       </div>
-                      <div className="mt-1 h-1 rounded-full bg-navy-50" aria-hidden>
+                      <div className="mt-1 h-1 rounded-full bg-raised" aria-hidden>
                         <div className="h-1 rounded-full bg-navy-500" style={{ width: `${Math.round(item.probability * 100)}%` }} />
                       </div>
                     </div>
@@ -368,14 +368,14 @@ export function IncidentView({
               }
               bodyClassName=""
             >
-              <p className="px-4 pt-3 text-[13px] text-muted">
+              <p className="px-4 pt-3 text-sm text-muted">
                 Everyone who drank from the same source, including people who feel well. {data.recall.note}
               </p>
               {data.recall.total === 0 ? (
                 <p className="px-4 py-3 text-sm text-ink">No one is on the list yet</p>
               ) : (
                 <>
-                  <p className="flex flex-wrap gap-x-5 gap-y-1 px-4 py-3 text-[13px]">
+                  <p className="flex flex-wrap gap-x-5 gap-y-1 px-4 py-3 text-sm">
                     {(Object.keys(CONTACT_LABELS) as RecallPerson["contact_status"][]).map((status) => (
                       <span key={status}>
                         {CONTACT_LABELS[status]}: <strong className="tabular">{data.recall.by_status[status] ?? 0}</strong>
@@ -383,7 +383,7 @@ export function IncidentView({
                     ))}
                   </p>
                   <div className="max-h-72 overflow-auto border-t border-line">
-                    <table className="w-full text-left text-[13px]">
+                    <table className="w-full text-left text-sm">
                       <thead className="sticky top-0 bg-card text-xs text-muted">
                         <tr className="border-b border-line">
                           <th className="px-4 py-2 font-medium">Person</th>
@@ -401,7 +401,7 @@ export function IncidentView({
                             <td className="py-2 pr-4">
                               {actions && !closed ? (
                                 <select
-                                  className="rounded border border-line-strong bg-card px-1.5 py-0.5 text-[13px]"
+                                  className="rounded border border-line-strong bg-card px-1.5 py-0.5 text-sm"
                                   value={person.contact_status}
                                   disabled={actions.busy}
                                   aria-label={`Contact status for ${person.label}`}
@@ -492,7 +492,7 @@ export function IncidentView({
               {data.routing.facilities.length > 0 && (
                 <ol className="mt-3 space-y-2">
                   {data.routing.facilities.map((f, index) => (
-                    <li key={`${f.facility}-${f.item}-${index}`} className="border-l-2 border-navy-200 pl-3 text-[13px]">
+                    <li key={`${f.facility}-${f.item}-${index}`} className="border-l-2 border-navy-200 pl-3 text-sm">
                       <p className="font-medium text-ink">
                         {f.facility}
                         <span className="font-normal text-muted">
@@ -516,7 +516,7 @@ export function IncidentView({
               <p className="text-sm text-ink">
                 {data.hostel.name}, {data.hostel.residents} residents.
               </p>
-              <Link className="link mt-1 inline-block text-[13px]" to={`/hostels/${data.hostel.key}`}>
+              <Link className="link mt-1 inline-block text-sm" to={`/hostels/${data.hostel.key}`}>
                 See the daily counts
               </Link>
             </Panel>
@@ -541,7 +541,7 @@ export function IncidentView({
                 <li key={`${event.at}-${index}`} className="grid grid-cols-[3.4rem_minmax(0,1fr)] gap-3 px-4 py-3">
                   <span className="tabular text-xs font-medium text-navy">{formatIstTime(event.at)}</span>
                   <div className="min-w-0">
-                    <p className="text-[13px] font-medium leading-snug text-ink">{event.stage === "note" ? event.note : event.label}</p>
+                    <p className="text-sm font-medium leading-snug text-ink">{event.stage === "note" ? event.note : event.label}</p>
                     <p className="text-xs leading-snug text-muted">
                       {event.stage === "note" ? event.actor : `${event.actor}. ${event.note}`}
                     </p>
@@ -553,7 +553,7 @@ export function IncidentView({
 
           {actions && !closed && (
             <Panel title="Close the incident">
-              <label className="block text-[13px] text-muted" htmlFor="confirmed-cause">
+              <label className="block text-sm text-muted" htmlFor="confirmed-cause">
                 Confirmed cause. It is queued as a labelled example for the next training run.
               </label>
               <div className="mt-2 flex flex-wrap gap-2">

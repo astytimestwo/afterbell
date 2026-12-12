@@ -7,12 +7,12 @@ function FactorRow({ label, points, max, detail, basis }: { label: string; point
   return (
     <li className="py-3">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[13px] font-medium text-ink">{label}</span>
-        <span className="tabular shrink-0 text-[13px] font-medium text-navy">
+        <span className="text-sm font-medium text-ink">{label}</span>
+        <span className="tabular shrink-0 text-sm font-medium text-navy">
           {points} <span className="font-normal text-muted">of {max}</span>
         </span>
       </div>
-      <div className="mt-2 h-1 rounded-full bg-navy-50" aria-hidden>
+      <div className="mt-2 h-1 rounded-full bg-raised" aria-hidden>
         <div className="h-1 rounded-full bg-navy-500" style={{ width: `${share * 100}%` }} />
       </div>
       <p className="mt-2 text-xs leading-snug text-muted">
@@ -41,8 +41,8 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
       </div>
 
       {panel.gap && panel.gap_text && (
-        <div className="rounded border border-critical bg-critical-soft px-3 py-3" role="alert">
-          <p className="flex items-start gap-2 text-sm font-semibold text-critical">
+        <div className="rounded-md border border-dashed border-critical bg-critical-soft px-3 py-3" role="alert">
+          <p className="flex items-start gap-2 text-sm font-medium text-critical">
             <TriangleAlert size={16} className="mt-1 shrink-0" aria-hidden />
             <span>{panel.gap_text}</span>
           </p>
@@ -53,7 +53,7 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
         </div>
       )}
       {panel.real_fact && (
-        <p className="border-l-2 border-navy pl-3 text-[13px] leading-snug text-ink">
+        <p className="border-l-2 border-navy pl-3 text-sm leading-snug text-ink">
           <DataBadge simulated={false} className="mr-2 align-middle" />
           {panel.real_fact.text} Sources:{" "}
           {panel.real_fact.sources.map((source, index) => (
@@ -67,13 +67,13 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
       )}
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[320px] text-left text-[13px]">
+        <table className="w-full min-w-[320px] text-left text-sm">
           <caption className="sr-only">Stock that matters for this hazard</caption>
           <thead className="text-xs text-muted">
             <tr className="border-b border-line">
               <th className="py-2 pr-3 font-medium">Item</th>
-              <th className="py-2 pr-3 text-right font-medium">In {panel.reach_km} km</th>
-              <th className="py-2 pr-3 text-right font-medium">In state</th>
+              <th className="whitespace-nowrap py-2 pr-3 text-right font-medium">In {panel.reach_km} km</th>
+              <th className="whitespace-nowrap py-2 pr-3 text-right font-medium">In state</th>
               <th className="py-2 font-medium">Nearest stocked site</th>
             </tr>
           </thead>

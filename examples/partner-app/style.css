@@ -6,6 +6,7 @@
   --page: #f4f6f4;
   --green: #1f5f4a;
   --warn: #a14f0c;
+  --green-soft: #e3efe9;
 }
 * {
   box-sizing: border-box;
@@ -18,47 +19,49 @@ body {
 }
 .ribbon {
   margin: 0;
-  padding: 6px 12px;
-  background: #e8833a;
-  color: #14213d;
-  font-size: 13px;
-  font-weight: 600;
+  padding: 8px 16px;
+  background: var(--green-soft);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
   text-align: center;
 }
 main {
   max-width: 560px;
   margin: 0 auto;
-  padding: 20px 16px 48px;
+  padding: 24px 16px 48px;
 }
 h1 {
-  margin: 8px 0 6px;
-  font-size: 26px;
+  margin: 8px 0 8px;
+  font-size: 28px;
+  font-weight: 500;
   line-height: 1.2;
 }
 h2 {
-  margin: 28px 0 8px;
+  margin: 32px 0 8px;
   font-size: 18px;
+  font-weight: 500;
 }
 .lead {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   color: var(--muted);
 }
 fieldset {
   margin: 0 0 16px;
-  padding: 14px;
+  padding: 16px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--field);
 }
 legend {
-  padding: 0 6px;
-  font-weight: 600;
+  padding: 0 4px;
+  font-weight: 500;
 }
 label {
   display: block;
-  margin: 10px 0 4px;
+  margin: 12px 0 4px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
 label:first-of-type {
   margin-top: 0;
@@ -70,7 +73,7 @@ label:first-of-type {
 input,
 textarea {
   width: 100%;
-  padding: 9px 10px;
+  padding: 8px 12px;
   border: 1px solid #b9c0c8;
   border-radius: 6px;
   font: inherit;
@@ -95,17 +98,17 @@ button:focus-visible {
   margin-top: 12px;
 }
 button {
-  padding: 11px 16px;
+  padding: 12px 16px;
   border: 0;
   border-radius: 6px;
   background: var(--green);
   color: #fff;
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 button.quiet {
-  padding: 7px 10px;
+  padding: 8px 12px;
   border: 1px solid #b9c0c8;
   background: #fff;
   color: var(--ink);
@@ -121,23 +124,23 @@ button:disabled {
 }
 #status {
   min-height: 1.5em;
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   font-size: 14px;
   color: var(--warn);
 }
 #answer {
-  margin-top: 22px;
-  padding: 2px 14px 14px;
+  margin-top: 24px;
+  padding: 4px 16px 16px;
   border: 2px dashed var(--warn);
   border-radius: 8px;
   background: #fff;
 }
 #answer h2 {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 #summary {
-  margin: 0 0 10px;
-  font-weight: 600;
+  margin: 0 0 12px;
+  font-weight: 500;
 }
 #facilities {
   margin: 0;
@@ -153,7 +156,7 @@ button:disabled {
 }
 .note {
   margin: 12px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
 }
 pre {
@@ -163,6 +166,6 @@ pre {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fff;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.5;
 }

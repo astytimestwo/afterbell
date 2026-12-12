@@ -64,7 +64,7 @@ export function BriefingPanel() {
             key={code}
             onClick={() => setLang(code)}
             aria-pressed={lang === code}
-            className={`rounded border px-3 py-1 text-[13px] font-medium ${lang === code ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"}`}
+            className={`rounded-md border px-3 py-1 text-sm font-medium ${lang === code ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"}`}
           >
             {code === "en" ? "English" : "Hindi"}
           </button>

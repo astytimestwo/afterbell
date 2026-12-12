@@ -16,7 +16,7 @@ function DatasetList({ items }: { items: Dataset[] }) {
       {items.map((d) => (
         <li key={d.id} className="px-4 py-3">
           <p className="text-sm font-medium text-navy">{d.name}</p>
-          <p className="mt-1 text-[13px] leading-relaxed text-ink">{d.detail}</p>
+          <p className="mt-1 text-sm leading-relaxed text-ink">{d.detail}</p>
           {(d.licence || d.url) && (
             <p className="mt-1 text-xs text-muted">
               {d.url ? <SourceLink href={d.url}>{d.licence ?? "Source"}</SourceLink> : d.licence}
@@ -44,7 +44,7 @@ export default function About() {
       <LoadState loading={sources.loading && !data} error={data ? null : sources.error}>
         {data && (
           <div className="space-y-5">
-            <section className="rounded-md border border-navy bg-card px-4 py-4 sm:px-5">
+            <section className="rounded-lg border border-navy bg-card px-4 py-4 sm:px-5">
               <h2 className="text-lg font-medium">Sanket is a prototype, not an official system</h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink">
                 Sanket (ସଙ୍କେତ, Odia for "signal") is a response-coordination hub for sudden health emergencies in Odisha, built for a hackathon. It takes in
