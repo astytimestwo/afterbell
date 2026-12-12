@@ -102,7 +102,7 @@ Open http://localhost:8000. The server log prints a throwaway operator passcode 
 | `make build` | Frontend build, lint and the tests |
 | `make docker` | `docker build -t sanket .` |
 
-Deployment steps for Render, Railway and Fly are in [docs/DEPLOY.md](docs/DEPLOY.md). Environment variables are listed in [`.env.example`](.env.example).
+Deployment steps for Render, Railway and Fly are in [docs/DEPLOY.md](docs/DEPLOY.md). CI runs the tests, builds the frontend, and builds and starts the container on every push. Environment variables are listed in [`.env.example`](.env.example).
 
 ## Try it in three minutes
 

@@ -30,7 +30,7 @@ A free Render service sleeps after 15 minutes without traffic and takes up to a 
 | `PRUNE_API_KEY`, `LLM_MODEL` | optional | Turns on LLM extraction through the Prune gateway. Without them the rule-based reader is used. |
 | `PRUNE_BASE_URL` | optional | Defaults to `https://api.withprune.com/v1`. |
 | `GNANI_API_KEY` | optional | Turns on the Hindi and English spoken briefing. |
-| `CAUSE_MODEL_BACKEND` | optional | `baseline` (default) or `adaption`. |
+| `CAUSE_MODEL_BACKEND` | optional | `baseline` (default). Live suggestions always use the baseline; an Adaption model is compared offline, see [ADAPTION.md](ADAPTION.md). |
 | `SACHET_ENABLED` | optional | `0` stops the official alert feed poller. Default on. |
 | `PORT` | set by the host | The container listens on it. Default 8000. |
 
@@ -67,4 +67,4 @@ Then open http://localhost:8000.
 - Sign in as operator (bottom of the left rail) and submit one of the sample reports under Report intake.
 - Scan the live URL with ArgosX and record the score in `docs/SECURITY.md`.
 
-Note: the Dockerfile has not been built on the development machine (it has no Docker). If the first build fails on the host, the build log will say which step.
+The container is built and started by CI on every push (`.github/workflows/ci.yml`): it checks the health endpoint, the app page, the replay, the model results and the partner example, with no keys set. If a build fails on the host, compare its log with the CI run.

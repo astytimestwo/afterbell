@@ -11,7 +11,7 @@ Last updated: 12 Dec 2026, 19:55 IST.
 | 1 | Decide whether the repo goes public with the build brief in it | The repo is at https://github.com/astytimestwo/sanket and is **private**. `BUILD_PROMPT.md` and `CLAUDE.md` are in it (notes on the judges and on other teams). Tell Claude "make it public" or "remove the brief first". Devfolio needs a public repo. | |
 | 2 | Deploy | [docs/DEPLOY.md](docs/DEPLOY.md). Render: New > Blueprint > pick the repo. Render can read a private repo once you authorise it. | |
 | 3 | Set the operator passcode and one partner key on the host | `SANKET_OPERATOR_PASSCODE` (your choice) and `SANKET_API_KEYS` (`label:key`, key of 16 or more characters). Keep both out of the repo and out of chat. | |
-| 4 | Open the live link signed out and walk through "Try it in three minutes" in the README | If the Docker build fails on the host, paste the build log to Claude. It has not been built locally: this PC has no Docker. | |
+| 4 | Open the live link signed out and walk through "Try it in three minutes" in the README | The container builds and starts in CI on GitHub (checked 12 Dec, 19:50 IST). If the build fails on the host anyway, paste the build log to Claude. | |
 
 ## 2. Sponsor keys (each one upgrades a fallback)
 
@@ -49,7 +49,7 @@ Also found: the live official feed holds no health or poisoning alert at all. Al
 
 ## What was found on this machine
 
-- Docker and `make` are not installed, so `make docker` has never run here. The commands behind each make target were run by hand.
+- Docker and `make` are not installed here. The container build is checked by CI on GitHub instead, and it passes. The commands behind each make target were run by hand.
 - External browsers stop working here at 21:45 IST. Every screen was checked on a desktop width before that; phone widths were checked by measuring the layout at 390 px.
 
 ## Unknowns from the brief, resolved
