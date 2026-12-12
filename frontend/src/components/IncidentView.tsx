@@ -120,6 +120,8 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
   const [showCap, setShowCap] = useState(false);
   const [loadedCap, setLoadedCap] = useState<string | null>(capXml ?? null);
   const order = ["en", "hi", "or"].filter((code) => alert.texts[code]);
+  const [language, setLanguage] = useState(order[0] ?? "en");
+  const text = alert.texts[language];
 
   const toggleCap = async () => {
     if (!showCap && !loadedCap) {
@@ -152,23 +154,30 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
         </ModeChip>
         <span className="text-muted">Drafted {formatIst(alert.created_at)}</span>
       </div>
-      <div className="grid gap-4 p-3 lg:grid-cols-3">
-        {order.map((code) => {
-          const text = alert.texts[code];
-          return (
-            <div key={code} lang={code} className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h4 className="text-sm font-semibold" lang="en">
-                  {text.language}
-                </h4>
-                <ModeChip tone={text.review === "needs_review" ? "warn" : "plain"}>{text.review_label}</ModeChip>
-              </div>
-              <p className="mt-1.5 text-sm font-semibold leading-snug text-ink">{text.headline}</p>
-              <p className="mt-1 text-[13px] leading-relaxed text-ink">{text.description}</p>
-              <p className="mt-1 text-[13px] leading-relaxed text-ink">{text.instruction}</p>
-            </div>
-          );
-        })}
+      <div className="p-3">
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Alert language">
+          {order.map((code) => (
+            <button
+              key={code}
+              role="tab"
+              aria-selected={language === code}
+              onClick={() => setLanguage(code)}
+              className={`rounded border px-2.5 py-1 text-[13px] font-medium ${
+                language === code ? "border-navy bg-navy text-white" : "border-line-strong bg-card text-navy hover:border-navy-500"
+              }`}
+            >
+              {alert.texts[code].language}
+            </button>
+          ))}
+          {text && <ModeChip tone={text.review === "needs_review" ? "warn" : "plain"}>{text.review_label}</ModeChip>}
+        </div>
+        {text && (
+          <div lang={language} role="tabpanel" className="mt-3 max-w-2xl">
+            <p className="text-[15px] font-semibold leading-snug text-ink">{text.headline}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-ink">{text.description}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-ink">{text.instruction}</p>
+          </div>
+        )}
       </div>
       <div className="flex flex-wrap items-center gap-2 border-t border-dashed border-accent-ink px-3 py-2">
         <button className="btn btn-quiet !py-1 !text-xs" onClick={() => void toggleCap()}>
