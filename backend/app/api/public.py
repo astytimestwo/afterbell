@@ -60,7 +60,7 @@ def meta(session: SessionDep) -> dict:
             "cause_model": {
                 "backend": model["backend"],
                 "available": model["available"],
-                "label": {"baseline": "Baseline model (scikit-learn)", "adaption": "Adaption model"}.get(
+                "label": {"baseline": "Baseline model", "adaption": "Adaption model"}.get(
                     model["backend"] or "", "No model loaded"
                 ),
             },

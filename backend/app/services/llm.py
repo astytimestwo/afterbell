@@ -53,11 +53,17 @@ def enabled() -> bool:
     return get_settings().llm_enabled
 
 
+# Tests swap in a fake transport here, so the gateway code runs with no network and no key.
+_http_client = None
+
+
 def _client():
     from openai import OpenAI
 
     settings = get_settings()
-    return OpenAI(api_key=settings.prune_api_key, base_url=settings.prune_base_url, timeout=20.0, max_retries=0)
+    return OpenAI(
+        api_key=settings.prune_api_key, base_url=settings.prune_base_url, timeout=20.0, max_retries=0, http_client=_http_client
+    )
 
 
 def _hash(*parts: str) -> str:
