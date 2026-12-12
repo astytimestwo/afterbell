@@ -97,7 +97,7 @@ Open http://localhost:8000. The server log prints a throwaway operator passcode 
 |---|---|
 | `make install` | Creates the Python environment and installs both sets of dependencies |
 | `make dev` | Backend on port 8000 and the Vite dev server on port 5173, both with reload |
-| `make test` | `pytest` in `backend/` (112 tests) |
+| `make test` | `pytest` in `backend/` (118 tests) |
 | `make seed` | `python backend/scripts/seed.py`, safe to run again and again |
 | `make build` | Frontend build, lint and the tests |
 | `make docker` | `docker build -t sanket .` |
@@ -151,7 +151,7 @@ Stated as it is today. Each has a working fallback and the UI says which mode is
 | **Prune** (LLM gateway) | Every LLM call goes through it: report extraction, with caching switched off per request (`X-Prune-Cache: off`) and the report's unique id in the prompt, so two similar field reports can never share an answer. The gateway's metadata (model that answered, cache flag, masked fields, signed receipt) is stored in the audit table and shown on the Audit screen. | Built and tested against a fake gateway (`backend/tests/test_llm_gateway.py`). Not yet run with a real key. Without a key the rule-based reader is used. |
 | **Adaption** (model training) | Training the likely-cause model on the outbreak data. The dataset is exported as prompt and completion pairs (5,443 training rows). | Dataset and steps are ready ([docs/ADAPTION.md](docs/ADAPTION.md)). No Adaption model has been trained yet, so only baseline numbers are shown. |
 | **Gnani** (voice) | A spoken briefing for officials in Hindi or English, and voice notes turned into report text. Gnani does not support Odia, so Odia alerts are text only. | Built and tested against a fake provider (`backend/tests/test_voice.py`). Not yet run with a real key. Without a key the briefing is shown as text. |
-| **ArgosX** (security scan) | Scanning the deployed app. | Not scanned yet. Measures taken so far are in [docs/SECURITY.md](docs/SECURITY.md). |
+| **ArgosX** (security scan) | Scanning the deployed app. | Not scanned yet. The measures taken, the gaps closed after our own review and the gaps still open are in [docs/SECURITY.md](docs/SECURITY.md). |
 
 ## Hub API
 
@@ -185,7 +185,7 @@ The nearest facilities holding the item, each marked simulated. The example clie
 ```
 backend/app/        main.py, api/, core/, models/, services/, ml/, data/
 backend/scripts/    ingest_ncdc.py, build_dataset.py, train_baseline.py, seed.py and the data builders
-backend/tests/      112 tests, no network needed
+backend/tests/      118 tests, no network needed
 frontend/           React app
 examples/partner-app/   a tiny client that posts a report to the hub
 docs/               DEPLOY.md, DATA.md, SECURITY.md, ADAPTION.md
