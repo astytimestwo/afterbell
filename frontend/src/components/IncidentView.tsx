@@ -270,7 +270,7 @@ export function IncidentView({
         </div>
       </section>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(340px,420px)]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(380px,460px)]">
         <div className="min-w-0 space-y-5">
           <Panel title="Why was this flagged?" aside={<ModeChip>{data.flag.basis}</ModeChip>}>
             <p className="text-sm font-semibold text-navy">{data.flag.label}</p>

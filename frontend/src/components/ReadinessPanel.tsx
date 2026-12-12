@@ -67,13 +67,13 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
       )}
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[420px] text-left text-[13px]">
+        <table className="w-full min-w-[320px] text-left text-[13px]">
           <caption className="sr-only">Stock that matters for this hazard</caption>
           <thead className="text-xs text-muted">
             <tr className="border-b border-line">
               <th className="py-1.5 pr-3 font-medium">Item</th>
-              <th className="py-1.5 pr-3 text-right font-medium">Within {panel.reach_km} km</th>
-              <th className="py-1.5 pr-3 text-right font-medium">In Odisha</th>
+              <th className="py-1.5 pr-3 text-right font-medium">In {panel.reach_km} km</th>
+              <th className="py-1.5 pr-3 text-right font-medium">In state</th>
               <th className="py-1.5 font-medium">Nearest stocked site</th>
             </tr>
           </thead>
