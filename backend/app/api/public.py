@@ -151,6 +151,28 @@ def get_incident(incident_id: str, session: SessionDep) -> dict:
     return payload
 
 
+@router.get(
+    "/incidents/{incident_id}/record.md",
+    tags=["incidents"],
+    summary="The incident's timed record as one Markdown document",
+    response_class=Response,
+)
+def incident_record(incident_id: str, session: SessionDep) -> Response:
+    """Who knew what, and when: the clock, tasks, reports and readiness in one file."""
+    from app.services import record
+
+    incident = session.exec(select(Incident).where(Incident.public_id == incident_id)).first()
+    if incident is None:
+        raise HTTPException(404, "Incident not found.")
+    text = record.incident_record(incidents.detail(session, incident, utcnow()))
+    safe_id = "".join(ch for ch in incident.public_id if ch.isalnum() or ch in "-_") or "incident"
+    return Response(
+        text,
+        media_type="text/markdown; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="sanket-record-{safe_id}.md"', "X-Content-Type-Options": "nosniff"},
+    )
+
+
 @router.post(
     "/signals/preview",
     tags=["hub"],

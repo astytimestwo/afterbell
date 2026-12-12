@@ -517,7 +517,20 @@ export function IncidentView({
             </Panel>
           )}
 
-          <Panel title="Timed record" aside={<span>{data.timeline.length} entries</span>} bodyClassName="">
+          <Panel
+            title="Timed record"
+            aside={
+              <>
+                <span>{data.timeline.length} entries</span>
+                {replayNowMs === undefined && (
+                  <a className="link" href={`/api/v1/incidents/${data.id}/record.md`}>
+                    Download the record
+                  </a>
+                )}
+              </>
+            }
+            bodyClassName=""
+          >
             <ol className="max-h-[440px] divide-y divide-line overflow-auto">
               {data.timeline.map((event, index) => (
                 <li key={`${event.at}-${index}`} className="grid grid-cols-[3.4rem_minmax(0,1fr)] gap-3 px-4 py-2.5">

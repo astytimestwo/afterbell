@@ -21,7 +21,7 @@ Other tools handle one hazard for one kind of user. Sanket is the switchboard be
 1. **Takes reports from many sources.** Free text from a health worker, a hospital or an ambulance log, a daily count from a hostel, or a report from another app over an API. English, Hindi or Odia.
 2. **Opens one incident.** Explainable rules decide what a report means. Two reports from neighbouring blocks within 24 hours join the same incident. The page says which rule fired and with what numbers.
 3. **Shows whether the district can treat it.** A readiness panel lists the antidote, anti-venom, dialysis and beds within reach, with every factor behind the score.
-4. **Assigns the work.** A playbook becomes a task list with owners and deadlines, and a clock records each step.
+4. **Assigns the work.** A playbook becomes a task list with owners and deadlines, and a clock records each step. The timed record downloads as one document, for the inquiry that follows.
 5. **Drafts the public alert in the official format.** English, Hindi and Odia text plus a CAP 1.2 file, always with status `Exercise`. Nothing is sent.
 6. **Replays a real event.** The Simulia timeline, with sources, beside what Sanket would have shown from the first three reports.
 
@@ -97,7 +97,7 @@ Open http://localhost:8000. The server log prints a throwaway operator passcode 
 |---|---|
 | `make install` | Creates the Python environment and installs both sets of dependencies |
 | `make dev` | Backend on port 8000 and the Vite dev server on port 5173, both with reload |
-| `make test` | `pytest` in `backend/` (108 tests) |
+| `make test` | `pytest` in `backend/` (112 tests) |
 | `make seed` | `python backend/scripts/seed.py`, safe to run again and again |
 | `make build` | Frontend build, lint and the tests |
 | `make docker` | `docker build -t sanket .` |
@@ -185,7 +185,7 @@ The nearest facilities holding the item, each marked simulated. The example clie
 ```
 backend/app/        main.py, api/, core/, models/, services/, ml/, data/
 backend/scripts/    ingest_ncdc.py, build_dataset.py, train_baseline.py, seed.py and the data builders
-backend/tests/      108 tests, no network needed
+backend/tests/      112 tests, no network needed
 frontend/           React app
 examples/partner-app/   a tiny client that posts a report to the hub
 docs/               DEPLOY.md, DATA.md, SECURITY.md, ADAPTION.md

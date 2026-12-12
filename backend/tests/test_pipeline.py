@@ -125,3 +125,18 @@ def test_partner_example_page_is_served(client):
     # The page has no inline script, so the strict content policy applies to it too.
     assert "<script>" not in page.text
     assert "script-src 'self'" in page.headers["content-security-policy"]
+
+
+def test_timed_record_export(operator, samples):
+    result = _post(operator, samples["simulia-1"])
+    response = operator.get(f"/api/v1/incidents/{result['incident_id']}/record.md")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/markdown")
+    assert "attachment" in response.headers["content-disposition"]
+    text = response.text
+    assert text.startswith("# Timed record: Suspected methanol poisoning")
+    assert "Not an official record" in text and "Simulated incident" in text
+    assert "| First signal |" in text and "## The clock" in text and "## Tasks" in text
+    assert "Request antidote from outside Odisha" in text
+    assert "No facility in Odisha shows fomepizole" in text
+    assert operator.get("/api/v1/incidents/INC-missing/record.md").status_code == 404
