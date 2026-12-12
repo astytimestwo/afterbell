@@ -91,7 +91,7 @@ def check_hostel(sick: int, present: int, previous_counts: list[int]) -> Detecti
     matched: list[str] = []
     if average is not None and sick >= rule["baseline_multiplier"] * average:
         matched.append(
-            f"{sick} sick today is at least double the {len(window)}-day average of {average:.1f}"
+            f"{sick} sick today is at least double the average of {average:.1f} over the {len(window)} earlier day{'s' if len(window) != 1 else ''} on record"
         )
     if share is not None and share >= rule["resident_share"]:
         matched.append(f"{sick} sick is {share:.0%} of the {present} residents present (threshold {rule['resident_share']:.0%})")

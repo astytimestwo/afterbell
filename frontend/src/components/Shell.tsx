@@ -174,8 +174,8 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       {/* Shown on every page: this is a prototype and must never pass for an official system.
-          A pale band in the accent's own tint: unmissable, but quieter than the incident it sits above. */}
-      <div className="sticky top-0 z-[1100] bg-accent-soft px-4 py-1 text-center text-sm leading-5 text-navy" role="note">
+          A pale band in the accent's own tint with an accent rule under it: plain to see, but quieter than the incident it sits above. */}
+      <div className="sticky top-0 z-[1100] bg-accent-soft px-4 py-1 text-center text-sm leading-5 text-navy shadow-[inset_0_-2px_0_var(--color-accent)]" role="note">
         <span className="font-medium">Prototype, not an official alert system.</span> Reports, stock and incidents here are simulated.
       </div>
 

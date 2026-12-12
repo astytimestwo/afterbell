@@ -44,7 +44,7 @@ export function OfficialAlertsPanel() {
               </p>
               {/* One alert per row, read straight down: the headline, then its event, sender, issue time and status on one line. */}
               <ul className="divide-y divide-line border-t border-line">
-                {data.odisha.slice(0, 6).map((alert) => (
+                {data.odisha.slice(0, inForce > 0 ? 6 : 3).map((alert) => (
                   <li key={alert.identifier} className="py-3">
                     <p className="max-w-3xl text-sm leading-snug text-ink">{alert.headline_en || alert.title}</p>
                     <p className="mt-1 text-xs text-muted">
