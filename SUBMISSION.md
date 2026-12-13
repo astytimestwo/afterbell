@@ -36,14 +36,14 @@ Other teams built one app for one hazard. Sanket is the switchboard between thos
 - **The data gave away the answer.** The national outbreak reports usually state the diagnosis ("samples tested positive for hepatitis A"). A model trained on that text only learns to read. We remove lab-result sentences and disease names, feed the model only what is known before lab results (symptoms, setting, exposure, age group, month), and test on the most recent weeks. Listing the model's strongest terms caught one more leak: "pox" had slipped into our symptom list. The honest result is 73.1% accuracy and macro-F1 0.570 on 1,378 held-out outbreaks, against 29.1% for always guessing the commonest group.
 - **Three "facts" did not survive checking.** We re-opened every source. A death count in our notes was in no article, and two outlets disagree on which city the antidote was flown from. The app now says which outlet says what.
 - **The official feed is not what it says.** The national alert feed's RSS address returns a rendered HTML page. We parse that page, fall back to RSS if it changes, and read each alert's CAP file.
-- **Odia has no voice.** Neither Gnani nor the free speech library we tried has an Odia voice. Odia alerts are text, and the UI says audio is unavailable. Odia script also broke naive word splitting, because vowel signs are not letters.
+- **Odia has no voice.** Neither Gnani, the voice sponsor, nor the free speech library we tried has an Odia voice. The submitted build has voice off: briefings and alerts are text, and the UI says so. A client for Gnani is in the code and tested against a fake provider, but it never ran with a real key, so we do not claim it. Odia script also broke naive word splitting, because vowel signs are not letters.
 - **Saying only what the replay shows.** It is easy to make a replay that implies lives saved. Ours stops at what would have been on screen, and a test fails if the simulated track ever marks the antidote as requested, sent or given.
 - **Reading reports without an AI service.** The submitted build reads field reports with keyword rules in English, Hindi and Odia, and the footer says "Rule-based mode". A client for an OpenAI-compatible LLM gateway is in the code and tested against a fake one, but it was never run with a real key, so we do not claim it.
 - **Keeping it to one small container.** The trained model is exported as plain numbers and applied in plain Python, so the running app needs no machine-learning library and recomputes its test results at startup.
 
 ## Technologies we used
 
-Python, FastAPI, SQLModel, SQLite, pydantic, httpx, defusedxml, React, TypeScript, Vite, Tailwind CSS, an SVG district map drawn from DataMeet boundaries, scikit-learn (training only), pdfplumber (reading the outbreak reports), Docker, CAP 1.2 (OASIS Common Alerting Protocol), Gnani, Adaption.
+Python, FastAPI, SQLModel, SQLite, pydantic, httpx, defusedxml, React, TypeScript, Vite, Tailwind CSS, an SVG district map drawn from DataMeet boundaries, scikit-learn (training only), pdfplumber (reading the outbreak reports), Docker, CAP 1.2 (OASIS Common Alerting Protocol), Adaption.
 
 Data: NCDC weekly outbreak reports, SACHET (National Disaster Management Authority) alert feed, OpenStreetMap, DataMeet district boundaries.
 
@@ -54,10 +54,6 @@ Each paragraph says what is built and what still depends on a key. Update the la
 ### Adaption
 
 Our likely-cause model suggests a cause group for an outbreak from what is known before lab results. We built the dataset from 6,821 real outbreaks in India's national weekly reports, with lab-result sentences and disease names removed so the model cannot read the diagnosis, and a split by time. The scikit-learn baseline scores 73.1% accuracy and macro-F1 0.570 on 1,378 held-out outbreaks. The same data is exported as 5,443 prompt and completion pairs for Adaption's AutoScientist, and a script scores the Adaption-trained adapter on the same held-out rows with the same code, so the two models are shown side by side on the History screen. State today: dataset, steps and scoring are ready (docs/ADAPTION.md); the Adaption model has not been trained yet.
-
-### Gnani
-
-Officials get a spoken briefing in Hindi or English. The text is built from database values with a fixed template, so no number in it is written by a model, and Gnani turns it into speech. A health worker can also record a short voice note in Hindi or English, and Gnani's speech-to-text puts it in the report box. Gnani does not support Odia, and we say so in the UI and the README rather than faking it: Odia alerts are text only. State today: built and tested against a fake provider; not yet run with a real key.
 
 ### ArgosX
 
