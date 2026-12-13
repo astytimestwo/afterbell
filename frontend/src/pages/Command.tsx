@@ -91,15 +91,15 @@ function IncidentRow({ incident }: { incident: IncidentSummary }) {
 function Stat({ label, value, simulated, to, flag, note }: { label: string; value: ReactNode; simulated: boolean; to?: string; flag?: string; note?: string }) {
   const body = (
     <>
-      <dt className="min-w-0 text-[13px] leading-[18px]">
+      <div className="min-w-0 text-[13px] leading-[18px]">
         <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-muted">
           {label}
           <DataBadge simulated={simulated} />
         </span>
         {flag && <span className="mt-0.5 block font-semibold text-critical">{flag}</span>}
         {note && <span className="mt-0.5 block text-faint">{note}</span>}
-      </dt>
-      <dd className={`figure text-[38px] ${flag ? "text-critical" : "text-ink"}`}>{value}</dd>
+      </div>
+      <p className={`stat-value figure text-[38px] ${flag ? "text-critical" : "text-ink"}`}>{value}</p>
     </>
   );
   // The term comes first for screen readers; the number is drawn first.
@@ -288,7 +288,7 @@ export default function Command() {
 
           <div className="flex min-h-0 lg:flex-1">
           {/* From 1280 px the map is held by its height, so the width to its left is spare: the layers and the four figures live there. */}
-          <aside className="hidden w-[200px] shrink-0 flex-col justify-between gap-6 overflow-y-auto py-3 pl-3 xl:flex" aria-label="Map layers and state figures">
+          <div role="group" className="hidden w-[200px] shrink-0 flex-col justify-between gap-6 overflow-y-auto py-3 pl-3 xl:flex" aria-label="Map layers and state figures">
             <div role="group" aria-label="What the map shows">
               {MODES.filter((m) => !m.readiness).map((m) => (
                 <button key={m.key} onClick={() => setMode(m.key)} aria-pressed={mode === m.key} className="layer">
@@ -303,8 +303,8 @@ export default function Command() {
               ))}
             </div>
             {/* Numbers right-aligned in one slot, so the labels make a single column. */}
-            <dl className="flex flex-col gap-5 pb-1 pr-1 [&_dd]:w-[60px] [&_dd]:shrink-0 [&_dd]:text-right">{figures}</dl>
-          </aside>
+            <div className="flex flex-col gap-5 pb-1 pr-1 [&_.stat-value]:w-[60px] [&_.stat-value]:shrink-0 [&_.stat-value]:text-right">{figures}</div>
+          </div>
           <div className="relative h-[min(80vw,520px)] min-w-0 flex-1 md:h-[560px] lg:h-auto">
             <div className="absolute inset-0 p-2">
               {/* The state is drawn as soon as its boundaries arrive; the layer's colours fade in when the figures do,
@@ -377,7 +377,7 @@ export default function Command() {
           </div>
 
           {/* Below 1280 px the four figures sit under one rule beneath the map. */}
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line px-4 py-3 md:grid-cols-4 lg:grid-cols-2 xl:hidden">{figures}</dl>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line px-4 py-3 md:grid-cols-4 lg:grid-cols-2 xl:hidden">{figures}</div>
         </section>
 
         {/* The feed: cards of equal height, each at least as tall as what it holds. On a narrow screen the lead incident goes above the map and the rest below it. */}

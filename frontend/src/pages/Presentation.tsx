@@ -123,14 +123,11 @@ function Pipeline({ run }: { run: boolean }) {
   );
 }
 
-const SLIDES = 9;
-// Which screens are navy, so the fixed wordmark can take the right colour over each.
-const NIGHT = new Set([0, 3, 5, 7]);
+
 
 export default function Presentation() {
-  const deck = useRef<HTMLDivElement>(null);
+  const deck = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
-  const [slide, setSlide] = useState(0);
 
   useEffect(() => {
     const node = deck.current;
@@ -138,7 +135,6 @@ export default function Presentation() {
     node.focus({ preventScroll: true });
     const onScroll = () => {
       setProgress(node.scrollTop / Math.max(1, node.scrollHeight - node.clientHeight));
-      setSlide(Math.round(node.scrollTop / Math.max(1, node.clientHeight)));
     };
     node.addEventListener("scroll", onScroll, { passive: true });
     return () => node.removeEventListener("scroll", onScroll);
@@ -153,16 +149,18 @@ export default function Presentation() {
         <div className="h-full origin-left bg-accent transition-transform duration-150" style={{ transform: `scaleX(${progress})` }} />
       </div>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-between px-6 py-5 sm:px-12 lg:px-20">
-        <span className={`pointer-events-auto text-[20px] font-semibold tracking-[-0.04em] transition-colors duration-300 ${NIGHT.has(slide) ? "text-[#f3f1ea]" : "text-[#14213d]"}`}>afterbell</span>
+        <span className="pointer-events-auto rounded-full bg-paper/90 px-3.5 py-1 text-[19px] font-semibold tracking-[-0.04em] text-[#14213d] shadow-[0_6px_24px_rgb(20_33_61/0.14)] backdrop-blur">afterbell</span>
         <Link to="/command" className="pointer-events-auto btn btn-sm btn-quiet no-underline shadow-[0_6px_24px_rgb(20_33_61/0.18)]">
           Open the tool
         </Link>
       </header>
-      <p className="pointer-events-none fixed bottom-4 left-6 z-40 rounded-full bg-paper/85 px-3 py-1 text-[12px] font-medium text-muted backdrop-blur sm:left-12 lg:left-20" role="note">
-        Prototype, not an official alert system
-      </p>
+      <footer className="pointer-events-none fixed bottom-4 left-6 z-40 sm:left-12 lg:left-20">
+        <p className="rounded-full bg-paper/85 px-3 py-1 text-[12px] font-medium text-muted backdrop-blur" role="note">
+          Prototype, not an official alert system
+        </p>
+      </footer>
 
-      <div ref={deck} tabIndex={-1} className="deck h-[100svh] snap-y snap-mandatory overflow-y-auto overscroll-contain scroll-smooth outline-none">
+      <main ref={deck} tabIndex={-1} className="deck h-[100svh] snap-y snap-mandatory overflow-y-auto overscroll-contain scroll-smooth outline-none">
         {/* 1. Hero */}
         <Slide id="s1" night label="Afterbell">
           {() => (
@@ -430,8 +428,7 @@ export default function Presentation() {
             </div>
           )}
         </Slide>
-      </div>
-      <span className="sr-only">{SLIDES} screens</span>
+      </main>
     </div>
   );
 }
