@@ -1,13 +1,14 @@
 import { ArrowRight, Check, Lock, ShieldCheck } from "lucide-react";
-import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { DataBadge, ModeChip } from "../components/Badges";
+import { CountUp, InfoTip, Tabs, rise } from "../components/Focus";
 import { LoadState, PageHeader, Panel } from "../components/Panel";
-import { SignalResultBlank, SignalResultCard } from "../components/SignalResultCard";
+import { SignalResultBlank, SignalResultCard, extractionLabel } from "../components/SignalResultCard";
 import { ApiError, apiPost, useApi } from "../lib/api";
 import { useSession } from "../lib/session";
 import type { Meta, SignalResult } from "../lib/types";
-import { DailyBars, hostelLine, type HostelData } from "./Hostel";
+import { DailyBars, hostelPlace, type HostelData } from "./Hostel";
 
 type Sample = { key: string; group: string; label: string; source: string; channel: string; text: string; hazard_hint?: string };
 type Samples = { samples: Sample[]; symptoms: { key: string; label: string }[] };
@@ -49,11 +50,15 @@ const SIMULIA = "Simulia test reports";
 const TABS = [
   { key: "text", label: "Free-text report" },
   { key: "hostel", label: "Hostel daily count" },
-] as const;
-type TabKey = (typeof TABS)[number]["key"];
+];
+type TabKey = "text" | "hostel";
 
 // Labels sit above their fields; one size and weight for all of them.
 const LABEL = "block text-[15px] font-semibold leading-[22px] text-ink";
+
+/** The entrance for a block: `rise` while the screen first shows, nothing after, so a tab switch does not replay it. */
+type Entrance = (i: number) => { className: string; style: CSSProperties };
+const still: Entrance = () => ({ className: "", style: {} });
 
 function errorText(err: unknown, unauthorised: string): string {
   if (err instanceof ApiError) {
@@ -80,7 +85,7 @@ function VoiceNote({ enabled, operator, onText }: { enabled: boolean; operator: 
   const [busy, setBusy] = useState(false);
 
   if (!enabled) {
-    return <p className="text-[13px] leading-5 text-faint">Voice notes are off: no Gnani key on this server.</p>;
+    return <p className="mt-4 text-[13px] leading-5 text-faint">Voice notes are off: no Gnani key on this server.</p>;
   }
   const upload = async (file: File | undefined) => {
     if (!file) return;
@@ -102,9 +107,11 @@ function VoiceNote({ enabled, operator, onText }: { enabled: boolean; operator: 
     }
   };
   return (
-    <div>
-      <p className={LABEL}>Or add a voice note</p>
-      <p className="mt-0.5 text-[13px] leading-5 text-muted">Hindi or English, up to 30 seconds, read by Gnani. Odia speech is not supported.</p>
+    <div className="mt-6">
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className={LABEL}>Or add a voice note</span>
+        <InfoTip label="Languages">Hindi or English, up to 30 seconds, read by Gnani. Odia speech is not supported.</InfoTip>
+      </p>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <select className="field w-auto py-1.5 text-[15px]" value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language of the voice note">
           <option value="hi">Hindi</option>
@@ -130,7 +137,7 @@ function VoiceNote({ enabled, operator, onText }: { enabled: boolean; operator: 
   );
 }
 
-function FreeTextReport() {
+function FreeTextReport({ enter }: { enter: Entrance }) {
   const { operator } = useSession();
   const navigate = useNavigate();
   const samples = useApi<Samples>("/samples");
@@ -139,20 +146,29 @@ function FreeTextReport() {
   const [source, setSource] = useState("unknown");
   const [hint, setHint] = useState<string | undefined>(undefined);
   const [result, setResult] = useState<SignalResult | null>(null);
+  // Each new result is drawn afresh: it fades in, and a fired rule rings once.
+  const [run, setRun] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const all = samples.data?.samples ?? [];
+  const simulia = all.filter((s) => s.group === SIMULIA);
   const groups = new Map<string, Sample[]>();
-  for (const sample of samples.data?.samples ?? []) {
+  for (const sample of all.filter((s) => s.group !== SIMULIA)) {
     groups.set(sample.group, [...(groups.get(sample.group) ?? []), sample]);
   }
+
+  const show = (value: SignalResult) => {
+    setResult(value);
+    setRun((n) => n + 1);
+  };
 
   const send = async (store: boolean) => {
     setBusy(true);
     setError(null);
     try {
       const body = { text, source, ...(hint ? { hazard_hint: hint } : {}) };
-      setResult(await apiPost<SignalResult>(store ? "/signals" : "/signals/preview", body));
+      show(await apiPost<SignalResult>(store ? "/signals" : "/signals/preview", body));
     } catch (err) {
       setError(errorText(err, "Sign in as operator to submit. Reading a report needs no sign-in."));
     } finally {
@@ -167,16 +183,15 @@ function FreeTextReport() {
 
   // For demos: send the three Simulia test reports one after another, then open the incident they form.
   const runSimulia = async () => {
-    const three = (samples.data?.samples ?? []).filter((s) => s.group === SIMULIA);
-    if (three.length === 0) return;
+    if (simulia.length === 0) return;
     setBusy(true);
     setError(null);
     try {
       let last: SignalResult | null = null;
-      for (const sample of three) {
+      for (const sample of simulia) {
         setText(sample.text);
         last = await apiPost<SignalResult>("/signals", { text: sample.text, source: sample.source, channel: sample.channel });
-        setResult(last);
+        show(last);
       }
       if (last?.incident_id) navigate(`/incidents/${last.incident_id}`);
     } catch (err) {
@@ -186,80 +201,115 @@ function FreeTextReport() {
     }
   };
 
+  const pick = (sample: Sample) => {
+    setText(sample.text);
+    setSource(SOURCES.some(([v]) => v === sample.source) ? sample.source : "unknown");
+    setHint(sample.hazard_hint);
+    setResult(null);
+  };
+
   const short = text.trim().length < 3;
+  const mode = result ? extractionLabel(result.extraction_mode) : meta.data?.modes.extraction.label;
+  const composer = enter(2);
+  const sheet = enter(3);
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-      <div className="min-w-0 space-y-8">
-        <div role="group" aria-labelledby="samples-title">
+      <div className={`min-w-0 ${composer.className}`} style={composer.style}>
+        <div className="flex min-h-8 flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <p id="samples-title" className="flex items-center gap-2.5 text-[15px] font-semibold leading-[22px] text-ink">
             Try a sample <DataBadge simulated />
           </p>
-          <div className="mt-3 space-y-2.5">
-            {[...groups.entries()].map(([group, items]) => (
-              <div key={group} role="group" aria-label={group} className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-4">
-                <span className="text-[13px] text-faint sm:w-[136px] sm:shrink-0 sm:leading-8">{group}</span>
-                <div className="flex flex-wrap gap-2">
-                  {items.map((sample) => (
-                    <button
-                      key={sample.key}
-                      type="button"
-                      className="btn btn-quiet btn-sm"
-                      onClick={() => {
-                        setText(sample.text);
-                        setSource(SOURCES.some(([v]) => v === sample.source) ? sample.source : "unknown");
-                        setHint(sample.hazard_hint);
-                        setResult(null);
-                      }}
-                    >
-                      {sample.label}
-                    </button>
-                  ))}
-                  {operator && group === SIMULIA && (
-                    <button type="button" className="btn btn-ghost btn-sm" disabled={busy} onClick={() => void runSimulia()}>
-                      Send all three Simulia reports
-                    </button>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+          {operator && simulia.length > 0 && (
+            <button type="button" className="btn btn-ghost btn-sm" disabled={busy} onClick={() => void runSimulia()}>
+              Send all three Simulia reports <ArrowRight size={16} aria-hidden />
+            </button>
+          )}
+        </div>
+        {/* One row of chips. The Simulia reports are numbered: they are one story, sent in order. A gap sets the others apart. */}
+        <div role="group" aria-labelledby="samples-title" className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+          {simulia.length > 0 && (
+            <div role="group" aria-label={SIMULIA} className="flex flex-wrap gap-2">
+              {simulia.map((sample, i) => (
+                <button key={sample.key} type="button" className="btn btn-quiet btn-sm" title={`${SIMULIA}, ${i + 1} of ${simulia.length}`} onClick={() => pick(sample)}>
+                  <span className="tabular text-faint">{i + 1}</span>
+                  {sample.label}
+                </button>
+              ))}
+            </div>
+          )}
+          {[...groups.entries()].map(([group, items]) => (
+            <div key={group} role="group" aria-label={group} className="flex flex-wrap gap-2">
+              {items.map((sample) => (
+                <button key={sample.key} type="button" className="btn btn-quiet btn-sm" onClick={() => pick(sample)}>
+                  {sample.label}
+                </button>
+              ))}
+            </div>
+          ))}
         </div>
 
-        <form onSubmit={onSubmit} className="space-y-7">
-          <div>
-            <label htmlFor="report-text" className={LABEL}>
-              What is being reported
-            </label>
-            <textarea
-              id="report-text"
-              className="field mt-2 min-h-[200px] resize-y"
-              placeholder="Who is ill, how many, where, what they ate or drank"
-              aria-describedby="report-text-note"
-              value={text}
-              maxLength={4000}
-              onChange={(e) => {
-                setText(e.target.value);
-                setHint(undefined);
-              }}
-            />
-            <p id="report-text-note" className="mt-2 flex items-start gap-1.5 text-[13px] leading-5 text-muted">
-              <ShieldCheck size={15} className="mt-[2.5px] shrink-0" aria-hidden />
-              Names and phone numbers are masked on the server before anything is stored or read.
-            </p>
+        <form onSubmit={onSubmit} className="mt-6">
+          <label htmlFor="report-text" className={LABEL}>
+            What is being reported
+          </label>
+          <textarea
+            id="report-text"
+            className="field mt-2 min-h-[168px] resize-y"
+            placeholder="Who is ill, how many, where, what they ate or drank"
+            aria-describedby="report-text-note"
+            value={text}
+            maxLength={4000}
+            onChange={(e) => {
+              setText(e.target.value);
+              setHint(undefined);
+            }}
+          />
+          <p id="report-text-note" className="mt-2 flex items-start gap-1.5 text-[13px] leading-5 text-muted">
+            <ShieldCheck size={15} className="mt-[2.5px] shrink-0" aria-hidden />
+            Names and phone numbers are masked on the server before anything is stored or read.
+          </p>
+
+          {/* Who is reporting, and the actions, in one row under the box. */}
+          <div className="mt-5 flex flex-wrap items-end gap-3">
+            <div className="mr-1">
+              <label htmlFor="report-source" className="block text-[13px] leading-5 text-muted">
+                Who is reporting
+              </label>
+              <select id="report-source" className="field mt-1 w-[228px] py-[7px]" value={source} onChange={(e) => setSource(e.target.value)}>
+                {SOURCES.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            {operator ? (
+              <>
+                <button type="submit" className="btn btn-primary" disabled={busy || short || !operator}>
+                  Submit to the hub
+                </button>
+                <button type="button" className="btn btn-quiet" disabled={busy || short} onClick={() => void send(false)}>
+                  Read only, store nothing
+                </button>
+              </>
+            ) : (
+              <>
+                <button type="button" className="btn btn-primary" disabled={busy || short} onClick={() => void send(false)}>
+                  Read this report
+                </button>
+                <button type="submit" className="btn btn-quiet" disabled>
+                  <Lock size={16} aria-hidden /> Submit to the hub
+                </button>
+                <span className="flex h-10 items-center">
+                  <InfoTip label="Why locked?" align="right">
+                    Reading stores nothing. Submitting needs operator sign-in.
+                  </InfoTip>
+                </span>
+              </>
+            )}
           </div>
-          <div>
-            <label htmlFor="report-source" className={LABEL}>
-              Who is reporting
-            </label>
-            <select id="report-source" className="field mt-2 sm:w-[320px]" value={source} onChange={(e) => setSource(e.target.value)}>
-              {SOURCES.map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
+          <ErrorNote error={error} />
           <VoiceNote
             enabled={Boolean(meta.data?.modes.voice.gnani)}
             operator={operator}
@@ -268,41 +318,15 @@ function FreeTextReport() {
               setHint(undefined);
             }}
           />
-          <div>
-            {operator ? (
-              <div className="flex flex-wrap gap-3">
-                <button type="submit" className="btn btn-primary" disabled={busy || short || !operator}>
-                  Submit to the hub
-                </button>
-                <button type="button" className="btn btn-quiet" disabled={busy || short} onClick={() => void send(false)}>
-                  Read only, store nothing
-                </button>
-              </div>
-            ) : (
-              <>
-                <div className="flex flex-wrap gap-3">
-                  <button type="button" className="btn btn-primary" disabled={busy || short} onClick={() => void send(false)}>
-                    Read this report
-                  </button>
-                  <button type="submit" className="btn btn-quiet" disabled aria-describedby="submit-note">
-                    <Lock size={16} aria-hidden /> Submit to the hub
-                  </button>
-                </div>
-                <p id="submit-note" className="mt-3 text-[13px] leading-5 text-faint">
-                  Reading stores nothing. Submitting needs operator sign-in.
-                </p>
-              </>
-            )}
-            <ErrorNote error={error} />
-          </div>
         </form>
       </div>
 
-      <div className="min-w-0 lg:sticky lg:top-20 lg:self-start">
-        {/* Once a result is shown it carries its own mode chip, so the title row keeps only the title. */}
-        <Panel title="What Sanket read" aside={!result && meta.data ? <ModeChip>{meta.data.modes.extraction.label}</ModeChip> : null}>
+      <div className={`min-w-0 lg:sticky lg:top-20 lg:self-start ${sheet.className}`} style={sheet.style}>
+        <Panel title="What Sanket read" aside={mode ? <ModeChip>{mode}</ModeChip> : null}>
           {result ? (
-            <SignalResultCard result={result} />
+            <div key={run} className="fade-in">
+              <SignalResultCard result={result} />
+            </div>
           ) : (
             <>
               <SignalResultBlank />
@@ -320,10 +344,10 @@ function FreeTextReport() {
 /** What the hub did with today's count: flagged, with the rule lines and the incident, or stored below the threshold. */
 function HostelOutcome({ result }: { result: HostelResult }) {
   if (!result.flagged) {
-    return <p className="mb-5 rounded-[12px] bg-raised p-4 text-[15px] font-semibold leading-[22px] text-ink">Stored. The count is below the threshold.</p>;
+    return <p className="rounded-[14px] bg-raised p-4 text-[15px] font-semibold leading-[22px] text-ink">Stored. The count is below the threshold.</p>;
   }
   return (
-    <div className="mb-5 rounded-[12px] bg-high-soft p-4">
+    <div className="ring-out rounded-[14px] bg-high-soft p-4">
       <p className="text-[15px] font-semibold leading-[22px] text-ink">Flagged: the hostel crossed its threshold.</p>
       {result.rule && result.rule.matched.length > 0 && (
         <ul className="mt-2 space-y-1.5">
@@ -344,7 +368,7 @@ function HostelOutcome({ result }: { result: HostelResult }) {
   );
 }
 
-function HostelForm() {
+function HostelForm({ enter, shown }: { enter: Entrance; shown: boolean }) {
   const { operator } = useSession();
   const hostels = useApi<HostelList>("/hostels");
   const [hostelKey, setHostelKey] = useState("");
@@ -353,8 +377,14 @@ function HostelForm() {
   const [symptoms, setSymptoms] = useState<string[]>([]);
   const [note, setNote] = useState("");
   const [result, setResult] = useState<HostelResult | null>(null);
+  const [sends, setSends] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // The figures count up and the bars draw the first time this tab is on screen, not while it waits hidden.
+  const [seen, setSeen] = useState(shown);
+  useEffect(() => {
+    if (shown) setSeen(true);
+  }, [shown]);
 
   const list = hostels.data?.hostels ?? [];
   const key = hostelKey || list[0]?.key || "";
@@ -373,6 +403,7 @@ function HostelForm() {
           note,
         }),
       );
+      setSends((n) => n + 1);
       hostel.reload();
     } catch (err) {
       setError(errorText(err, "Sign in as operator to send the count."));
@@ -382,13 +413,15 @@ function HostelForm() {
   };
 
   const toggle = (symptom: string) => setSymptoms((prev) => (prev.includes(symptom) ? prev.filter((s) => s !== symptom) : [...prev, symptom]));
-  const days = hostel.data?.reports ?? [];
+  const data = hostel.data;
+  const form = enter(2);
+  const sheet = enter(3);
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-      <form onSubmit={submit} className="min-w-0 space-y-7">
+      <form onSubmit={submit} className={`min-w-0 space-y-5 ${form.className}`} style={form.style}>
         <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] leading-[22px] text-muted">
-          One entry a day from the warden. Counts and symptoms only: no child's name is ever asked for. <DataBadge simulated />
+          Counts and symptoms only: no child's name is ever asked for. <DataBadge simulated />
         </p>
         <div>
           <label htmlFor="hostel" className={LABEL}>
@@ -448,30 +481,48 @@ function HostelForm() {
           <input id="note" className="field mt-2 sm:max-w-[440px]" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} placeholder="For example: water tank cleaned yesterday" />
         </div>
         <div>
-          <button className="btn btn-primary" disabled={busy || !operator || !key || present === "" || sick === ""}>
-            Send today's count
-          </button>
-          {!operator && <p className="mt-3 text-[13px] leading-5 text-faint">Sending needs operator sign-in. In the field each warden would have their own key.</p>}
+          <div className="flex flex-wrap items-center gap-3">
+            <button className="btn btn-primary" disabled={busy || !operator || !key || present === "" || sick === ""}>
+              {!operator && <Lock size={16} aria-hidden />} Send today's count
+            </button>
+            {operator ? (
+              <InfoTip label="Who sends this?">One entry a day from the warden. In the field each warden would have their own key.</InfoTip>
+            ) : (
+              <InfoTip label="Why locked?">One entry a day from the warden. Sending needs operator sign-in. In the field each warden would have their own key.</InfoTip>
+            )}
+          </div>
           <ErrorNote error={error} />
         </div>
       </form>
 
-      <div className="min-w-0 lg:sticky lg:top-20 lg:self-start">
-        <Panel title="This hostel" aside={hostel.data ? <DataBadge simulated={hostel.data.is_simulated} /> : null}>
-          {result && <HostelOutcome result={result} />}
-          <LoadState loading={(hostels.loading || hostel.loading) && !hostel.data} error={hostel.data ? null : (hostel.error ?? hostels.error)}>
-            {hostel.data && (
+      <div className={`min-w-0 lg:sticky lg:top-20 lg:self-start ${sheet.className}`} style={sheet.style}>
+        <Panel title="This hostel" aside={data ? <DataBadge simulated={data.is_simulated} /> : null}>
+          {result && (
+            <div key={sends} className="fade-in mb-5">
+              <HostelOutcome result={result} />
+            </div>
+          )}
+          <LoadState loading={(hostels.loading || hostel.loading) && !data} error={data ? null : (hostel.error ?? hostels.error)}>
+            {data && seen && (
               <>
-                <p className="text-[15px] font-semibold leading-[22px] text-ink">{hostel.data.name}</p>
-                <p className="text-[13px] leading-5 text-muted">{hostelLine(hostel.data)}</p>
+                <p className="text-[15px] font-semibold leading-[22px] text-ink">{data.name}</p>
+                <p className="text-[13px] leading-5 text-muted">{hostelPlace(data)}</p>
+                <p className="mt-4 flex items-baseline gap-2">
+                  <span className="figure text-[44px] text-ink">
+                    <CountUp value={data.residents} />
+                  </span>
+                  <span className="text-[15px] text-muted">residents</span>
+                </p>
                 <p className="mt-5 text-[13px] leading-5 text-muted">Children sick each day</p>
-                {days.length === 0 ? (
+                {data.reports.length === 0 ? (
                   <p className="mt-1 text-sm text-muted">No daily counts have been filed</p>
                 ) : (
                   // The last seven days on record: the span the rule's average looks back over.
-                  <DailyBars reports={days.slice(-7)} compact className="mt-2" />
+                  <DailyBars reports={data.reports.slice(-7)} compact className="mt-2" />
                 )}
-                <p className="mt-4 text-[13px] leading-5 text-muted">Rule: {hostel.data.rule.rule_text}</p>
+                <div className="mt-4">
+                  <InfoTip label="When is a hostel flagged?">Rule: {data.rule.rule_text}</InfoTip>
+                </div>
               </>
             )}
           </LoadState>
@@ -484,10 +535,18 @@ function HostelForm() {
 export default function Report() {
   const [params, setParams] = useSearchParams();
   const active: TabKey = params.get("form") === "hostel" ? "hostel" : "text";
-  const tabs = useRef<Partial<Record<TabKey, HTMLButtonElement | null>>>({});
+  // The entrance plays once, as the page first shows; after that a tab switch only fades its panel in.
+  const [entering, setEntering] = useState(true);
+  const [switched, setSwitched] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setEntering(false), 1600);
+    return () => window.clearTimeout(timer);
+  }, []);
+  const enter: Entrance = entering ? rise : still;
 
   // The chosen form lives in the address, so a link can open the hostel count directly.
-  const choose = (next: TabKey) =>
+  const choose = (next: TabKey) => {
+    setSwitched(true);
     setParams(
       (current) => {
         const updated = new URLSearchParams(current);
@@ -497,51 +556,35 @@ export default function Report() {
       },
       { replace: true },
     );
-
-  // Arrow keys move between the two tabs (and choose them), as in any tab list.
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const index = TABS.findIndex((t) => t.key === active);
-    const target =
-      event.key === "ArrowRight" ? (index + 1) % TABS.length : event.key === "ArrowLeft" ? (index - 1 + TABS.length) % TABS.length : event.key === "Home" ? 0 : event.key === "End" ? TABS.length - 1 : null;
-    if (target === null) return;
-    event.preventDefault();
-    const next = TABS[target].key;
-    choose(next);
-    tabs.current[next]?.focus();
   };
+
+  const header = enter(0);
+  const tabs = enter(1);
+  const panel = `focus-visible:outline-offset-4 ${switched ? "fade-in" : ""}`;
 
   return (
     <div>
-      <PageHeader
-        title="Report intake"
-        lead="Free text from health workers, hospitals, ambulance logs and partner apps, or a hostel's daily count. This prototype takes test reports only."
-      />
-      <div role="tablist" aria-label="Kind of report" className="mb-9 flex gap-1 rounded-[12px] bg-raised p-1 sm:inline-flex" onKeyDown={onKeyDown}>
-        {TABS.map((tab) => (
-          <button
-            key={tab.key}
-            ref={(element) => {
-              tabs.current[tab.key] = element;
-            }}
-            type="button"
-            role="tab"
-            id={`report-tab-${tab.key}`}
-            aria-selected={active === tab.key}
-            aria-controls={`report-panel-${tab.key}`}
-            tabIndex={active === tab.key ? 0 : -1}
-            className="seg flex-1 px-4 py-2 text-[15px] sm:flex-none"
-            onClick={() => choose(tab.key)}
-          >
-            {tab.label}
-          </button>
-        ))}
+      <div className={header.className} style={header.style}>
+        <PageHeader
+          title="Report intake"
+          lead="Send a test report and see what Sanket reads from it."
+          aside={
+            <InfoTip label="Where reports come from">
+              Reports reach the hub as free text from health workers, hospitals, ambulance logs and partner apps, or as a daily count from a hostel. This prototype takes test reports
+              only.
+            </InfoTip>
+          }
+        />
+      </div>
+      <div className={`mb-7 ${tabs.className}`} style={tabs.style}>
+        <Tabs tabs={TABS} active={active} onChange={(key) => choose(key === "hostel" ? "hostel" : "text")} label="Kind of report" idBase="report" className="-ml-3.5" />
       </div>
       {/* Both forms stay mounted, so a half-typed report survives a look at the other tab. */}
-      <div role="tabpanel" id="report-panel-text" aria-labelledby="report-tab-text" hidden={active !== "text"}>
-        <FreeTextReport />
+      <div role="tabpanel" id="report-panel-text" aria-labelledby="report-tab-text" tabIndex={0} hidden={active !== "text"} className={panel}>
+        <FreeTextReport enter={enter} />
       </div>
-      <div role="tabpanel" id="report-panel-hostel" aria-labelledby="report-tab-hostel" hidden={active !== "hostel"}>
-        <HostelForm />
+      <div role="tabpanel" id="report-panel-hostel" aria-labelledby="report-tab-hostel" tabIndex={0} hidden={active !== "hostel"} className={panel}>
+        <HostelForm enter={enter} shown={active === "hostel"} />
       </div>
     </div>
   );
