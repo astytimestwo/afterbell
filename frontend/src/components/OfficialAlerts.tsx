@@ -59,7 +59,7 @@ export function OfficialAlertsPanel() {
               </ul>
             </>
           )}
-          <p className="border-t border-line pt-3 text-xs leading-relaxed text-muted">
+          <p className="max-w-[90ch] border-t border-line pt-3 text-[13px] leading-5 text-muted">
             {data.note} Source: <SourceLink href={data.source.odisha_feed}>{data.source.name}</SourceLink>.
           </p>
         </div>
