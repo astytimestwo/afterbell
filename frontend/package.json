@@ -11,8 +11,8 @@
   },
   "dependencies": {
     "@fontsource-variable/anek-devanagari": "5.3.1",
-    "@fontsource-variable/anek-latin": "5.3.1",
     "@fontsource-variable/anek-odia": "5.3.1",
+    "@fontsource-variable/geist": "5.3.1",
     "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -26,7 +26,7 @@ export function LiveClock({
     return (
       <div className="figure text-ink" role="timer" aria-label={label}>
         {days > 0 && <p className="mb-1 text-lg leading-5 text-muted [font-stretch:87.5%]">{days} d</p>}
-        <p className="text-[64px] leading-[0.9] lg:text-[80px]">
+        <p className="text-[52px] leading-[0.9] lg:text-[60px]">
           {hh}:{mm}
           <span className={running ? "text-accent" : "text-muted"}>:{ss}</span>
         </p>

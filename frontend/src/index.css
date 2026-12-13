@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/geist/wght.css";
 @import "@fontsource-variable/anek-odia/wdth.css";
 @import "@fontsource-variable/anek-devanagari/wdth.css";
 
@@ -8,11 +8,11 @@
    Live instruments (the wall map, an incident's clock, the replay player) are navy glass set into the paper:
    put `night` on their container and every colour token flips for what is inside, so a component looks right in both.
    Provenance has its own grammar: a filled dot means real, a hatched square (and a hatched ground) means simulated.
-   Type is one family in three scripts, Anek (Latin, Odia, Devanagari), so an alert reads alike in English, Hindi and Odia.
-   Its width axis gives clocks and figures a condensed cut, like a departure board. See docs/DESIGN.md. */
+   Type is Geist, with Anek Odia and Anek Devanagari for the Odia and Hindi text Geist does not cover. Figures and
+   clocks are Geist set tight with even digits. See docs/DESIGN.md. */
 @theme {
-  --font-sans: "Anek Latin Variable", "Anek Odia Variable", "Anek Devanagari Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Anek Latin Variable", "Anek Odia Variable", "Anek Devanagari Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", "Anek Odia Variable", "Anek Devanagari Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist Variable", "Anek Odia Variable", "Anek Devanagari Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* Surfaces: the page, a sheet laid on it, and a tint for chosen or pressed things. */
   --color-paper: #fbfaf6;
@@ -104,15 +104,15 @@
     font-size: 15px;
     line-height: 22px;
   }
-  /* Headings are the semi-condensed cut: a signage voice, never a shout. */
+  /* Headings: Geist set tight, never a shout. */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
     color: var(--color-ink);
-    font-weight: 620;
-    font-stretch: 87.5%;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     line-height: 1.15;
     text-wrap: balance;
   }
@@ -161,12 +161,11 @@
   /* A figure or a clock: the condensed cut with even digits. Size it with a text utility. */
   .figure {
     font-family: var(--font-display);
-    font-stretch: 75%;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum";
     line-height: 1;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.04em;
   }
 
   .link {

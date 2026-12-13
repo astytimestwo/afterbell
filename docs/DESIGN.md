@@ -11,12 +11,12 @@ The interface is printed paper with navy instruments set into it.
 
 ## Type
 
-One family in three scripts: Anek Latin, Anek Odia and Anek Devanagari (Ek Type), so an alert reads alike in English, Hindi
-and Odia. The width axis does the work a second family would do:
+Geist for all Latin text, with Anek Odia and Anek Devanagari (Ek Type) for the Odia and Hindi text Geist does not cover.
+
 
 | Role | Setting |
 |---|---|
-| Clock, big figures | `figure` class (75% width, weight 600, tabular), sized with `text-[38px]` to `text-[80px]` |
+| Clock, big figures | `figure` class (weight 600, tight tracking, tabular), sized with `text-[38px]` to `text-[80px]` |
 | Page title | `PageHeader`: 40px, weight 640, 87.5% width |
 | Section title | `Section`: 20px; `Panel` title 17px; both 87.5% width (the `h2` default) |
 | Body | 15px/22px, 16px/26px for reading text, kept under about 72 characters a line |
