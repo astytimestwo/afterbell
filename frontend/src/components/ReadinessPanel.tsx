@@ -1,6 +1,7 @@
 import { TriangleAlert } from "lucide-react";
 import type { ReadinessPanelData } from "../lib/types";
 import { BandTag, DataBadge, SourceLink } from "./Badges";
+import { CountUp, ReadingGroup } from "./Focus";
 
 function FactorRow({ label, points, max, detail, basis }: { label: string; points: number; max: number; detail: string; basis: string }) {
   const share = max > 0 ? Math.max(0, Math.min(1, points / max)) : 0;
@@ -22,12 +23,13 @@ function FactorRow({ label, points, max, detail, basis }: { label: string; point
   );
 }
 
-/** Can this place treat this hazard today? Score, the items that matter, and every factor behind the score.
- *  It carries its own provenance, so it reads right in any sheet about 400 px wide or wider. */
+/** Can this place treat this hazard today? The score, the gap if there is one and the stock that matters stay in view;
+ *  the sourced facts and the factors behind the score wait in folds. It carries its own provenance, so it reads right
+ *  in any sheet about 400 px wide or wider. */
 export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPanelData; compact?: boolean }) {
   const facts = panel.real_facts ?? (panel.real_fact ? [{ ...panel.real_fact, secondary: false }] : []);
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
         <p className="text-[13px] leading-5 text-muted">
           {panel.label}
@@ -35,7 +37,9 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
         </p>
         <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="flex items-baseline gap-2 text-ink">
-            <span className="figure text-[44px]">{panel.score}</span>
+            <span className="figure text-[44px]">
+              <CountUp value={panel.score} />
+            </span>
             <span className="text-[17px] leading-6 text-muted">of 100</span>
           </p>
           <BandTag band={panel.band} />
@@ -48,32 +52,11 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
             <TriangleAlert size={18} className="mt-0.5 shrink-0" aria-hidden />
             <span>{panel.gap_text}</span>
           </p>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 pl-7 text-[13px] leading-5 text-muted">
-            <DataBadge simulated />
+          <p className="mt-2 pl-7 text-[13px] leading-6 text-muted">
+            <DataBadge simulated className="mr-2" />
             Stock figures in this prototype are simulated
           </p>
         </div>
-      )}
-
-      {facts.length > 0 && (
-        <ul className="space-y-3">
-          {facts.map((fact) => (
-            <li key={fact.text} className="text-[14px] leading-[21px] text-ink">
-              <DataBadge simulated={false} className="mr-2" />
-              {fact.text}
-              <span className="mt-1 block text-[13px] leading-[19px] text-muted">
-                {fact.secondary ? "Secondary source:" : fact.sources.length > 1 ? "Sources:" : "Source:"}{" "}
-                {fact.sources.map((source, index) => (
-                  <span key={source.url}>
-                    {index > 0 ? "; " : ""}
-                    <SourceLink href={source.url}>{source.label}</SourceLink>
-                  </span>
-                ))}
-                .
-              </span>
-            </li>
-          ))}
-        </ul>
       )}
 
       <div>
@@ -116,20 +99,57 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-[13px] leading-5 text-muted">
-          <DataBadge simulated className="mr-2" />
-          All stock figures. Hospital names and locations are real (OpenStreetMap). Distances are straight-line.
+        {/* One line of provenance for the table; that distances are straight-line waits with the factors. */}
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] leading-5 text-muted">
+          <span className="inline-flex items-center gap-2 whitespace-nowrap">
+            <DataBadge simulated />
+            stock figures
+          </span>
+          <span className="inline-flex items-center gap-2 whitespace-nowrap">
+            <DataBadge simulated={false} />
+            hospitals (OpenStreetMap)
+          </span>
         </p>
       </div>
 
-      {!compact && (
-        <div>
-          <h3 className="text-[15px] font-semibold leading-5">How the score is built</h3>
-          <ul className="mt-4 space-y-5">
-            {panel.factors.map((f) => (
-              <FactorRow key={f.key} label={f.label} points={f.points} max={f.max} detail={f.detail} basis={f.basis} />
-            ))}
-          </ul>
+      {(facts.length > 0 || !compact) && (
+        <div className="space-y-1">
+          {facts.length > 0 && (
+            <ReadingGroup
+              variant="inline"
+              level={3}
+              title={facts.length === 1 ? "1 fact from a published source" : `${facts.length} facts from published sources`}
+              aside={<DataBadge simulated={false} />}
+            >
+              <ul className="space-y-3 pt-1">
+                {facts.map((fact) => (
+                  <li key={fact.text} className="text-[14px] leading-[21px] text-ink">
+                    {fact.text}
+                    <span className="mt-1 block text-[13px] leading-[19px] text-muted">
+                      {fact.secondary ? "Secondary source:" : fact.sources.length > 1 ? "Sources:" : "Source:"}{" "}
+                      {fact.sources.map((source, index) => (
+                        <span key={source.url}>
+                          {index > 0 ? "; " : ""}
+                          <SourceLink href={source.url}>{source.label}</SourceLink>
+                        </span>
+                      ))}
+                      .
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </ReadingGroup>
+          )}
+          {!compact && (
+            <ReadingGroup variant="inline" level={3} title="How the score is built">
+              <ul className="space-y-5 pt-2">
+                {panel.factors.map((f) => (
+                  <FactorRow key={f.key} label={f.label} points={f.points} max={f.max} detail={f.detail} basis={f.basis} />
+                ))}
+              </ul>
+              <p className="mt-4 text-[13px] leading-5 text-muted">Distances are straight-line.</p>
+            </ReadingGroup>
+          )}
         </div>
       )}
     </div>
