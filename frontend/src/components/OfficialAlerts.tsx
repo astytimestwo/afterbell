@@ -52,7 +52,8 @@ export function OfficialAlertsPanel({ className = "" }: { className?: string }) 
               <ul className="divide-y divide-line">
                 {data.odisha.slice(0, inForce > 0 ? 6 : 3).map((alert) => (
                   <li key={alert.identifier} className="py-3">
-                    <p className="max-w-3xl text-[15px] leading-[22px] text-ink">{alert.headline_en || alert.title}</p>
+                    {!alert.active && <span className="chip mb-1.5 bg-raised text-muted">Expired, issued {formatIst(alert.published_at)}</span>}
+                    <p className={`max-w-3xl text-[15px] leading-[22px] ${alert.active ? "text-ink" : "text-muted"}`}>{alert.headline_en || alert.title}</p>
                     <p className="mt-1 text-[13px] text-muted">
                       {[alert.event, alert.severity, alert.sender].filter(Boolean).join(", ")}. Issued {formatIst(alert.published_at)}.{" "}
                       <span className={alert.active ? "font-semibold text-ink" : ""}>{alert.active ? "In force" : "Expired"}</span>.{" "}

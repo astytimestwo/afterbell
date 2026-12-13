@@ -1,4 +1,4 @@
-import { ArrowRight, PanelRightClose, PanelRightOpen, PlayCircle, X } from "lucide-react";
+import { ArrowRight, ChevronRight, PanelRightClose, PanelRightOpen, PlayCircle, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { BandTag, DataBadge, SeverityTag } from "../components/Badges";
@@ -9,7 +9,8 @@ import { OfficialAlertsPanel } from "../components/OfficialAlerts";
 import { CountUp } from "../components/Focus";
 import { LoadState } from "../components/Panel";
 import { useApi } from "../lib/api";
-import { syncServerTime } from "../lib/clock";
+import { syncServerTime, useNow } from "../lib/clock";
+import { incidentTitle } from "../lib/incident";
 import type { DistrictSummary, IncidentDetail, IncidentSummary, OfficialAlerts } from "../lib/types";
 
 type Summary = {
@@ -39,6 +40,24 @@ function tollLine(incident: IncidentSummary): string {
   return `${incident.total_ill} ill${incident.total_deaths > 0 ? `, ${incident.total_deaths} dead` : ""}`;
 }
 
+/** What an operator acts on: people ill and dead, then tasks done and how many are overdue (in red, with the word). */
+function StatusRow({ incident, tasks }: { incident: IncidentSummary; tasks: IncidentDetail["tasks"] | null }) {
+  const now = useNow(30000);
+  const done = tasks ? tasks.filter((t) => t.status === "done").length : null;
+  const overdue = tasks && incident.status === "open" ? tasks.filter((t) => t.status !== "done" && new Date(t.due_at).getTime() < now).length : 0;
+  return (
+    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px]">
+      <span className="font-semibold text-ink">{tollLine(incident)}</span>
+      {tasks && (
+        <span className="text-muted">
+          Tasks {done} of {tasks.length} done
+          {overdue > 0 && <span className="font-semibold text-critical">, {overdue} overdue</span>}
+        </span>
+      )}
+    </p>
+  );
+}
+
 /** The incident that most needs attention, with its clock at wall size. */
 function LeadIncident({ incident }: { incident: IncidentSummary }) {
   const detail = useApi<IncidentDetail>(`/incidents/${incident.id}`, 20000);
@@ -49,14 +68,14 @@ function LeadIncident({ incident }: { incident: IncidentSummary }) {
         <SeverityTag severity={incident.severity} />
         <DataBadge simulated={incident.is_simulated} />
       </div>
-      <h2 className="mt-3 text-[19px] leading-6">{incident.title}</h2>
+      <h2 className="mt-3 text-[19px] leading-6">{incidentTitle(incident.title, incident.is_simulated)}</h2>
+      <div className="mt-3">
+        <StatusRow incident={incident} tasks={tasks} />
+      </div>
       <div className="mt-4">
         <LiveClock since={incident.first_signal_at} until={incident.closed_at} size="lg" />
       </div>
-      <p className="mt-2 text-sm text-muted">
-        since the first signal. {tollLine(incident)}
-        {tasks ? `. ${tasks.filter((t) => t.status === "done").length} of ${tasks.length} tasks done` : ""}
-      </p>
+      <p className="mt-1 text-[13px] text-muted">since the first signal{incident.is_simulated ? " (simulated)" : ""}</p>
       <div className="mt-auto pt-4">
         <Link to={`/incidents/${incident.id}`} className="btn btn-primary w-full no-underline">
           Open the incident <ArrowRight size={16} aria-hidden />
@@ -67,9 +86,11 @@ function LeadIncident({ incident }: { incident: IncidentSummary }) {
 }
 
 function IncidentRow({ incident }: { incident: IncidentSummary }) {
+  const detail = useApi<IncidentDetail>(`/incidents/${incident.id}`, 30000);
   return (
     <li>
-      <Link to={`/incidents/${incident.id}`} className="block rounded-[10px] px-3 py-2.5 no-underline transition-colors hover:bg-raised">
+      <Link to={`/incidents/${incident.id}`} className="group relative block rounded-[10px] py-2.5 pl-3 pr-9 no-underline transition-colors hover:bg-raised">
+        <ChevronRight size={18} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted transition-transform group-hover:translate-x-0.5" aria-hidden />
         <div className="flex flex-wrap items-center gap-2">
           <SeverityTag severity={incident.severity} />
           <DataBadge simulated={incident.is_simulated} />
@@ -77,11 +98,11 @@ function IncidentRow({ incident }: { incident: IncidentSummary }) {
             <LiveClock since={incident.first_signal_at} until={incident.closed_at} />
           </span>
         </div>
-        <p className="mt-1.5 text-[15px] font-semibold leading-5 text-ink [font-stretch:87.5%]">{incident.title}</p>
-        <p className="text-[13px] text-muted">
-          {tollLine(incident)}
-          {incident.status === "closed" ? ". Closed" : ""}
-        </p>
+        <p className="mt-1.5 text-[15px] font-semibold leading-5 text-ink">{incidentTitle(incident.title, incident.is_simulated)}</p>
+        <div className="mt-1">
+          <StatusRow incident={incident} tasks={detail.data?.tasks ?? null} />
+        </div>
+        {incident.status === "closed" && <p className="text-[13px] text-muted">Closed</p>}
       </Link>
     </li>
   );

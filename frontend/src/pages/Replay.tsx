@@ -125,10 +125,10 @@ function Sources({ sources }: { sources: { label: string; url: string }[] }) {
 function BoardTile({ label, simulated, value, sub, alarm = false, quiet = false }: { label: string; simulated: boolean; value: ReactNode; sub: ReactNode; alarm?: boolean; quiet?: boolean }) {
   return (
     <div className={`flex min-w-0 flex-col rounded-[14px] p-4 ${alarm ? "bg-critical-soft" : "bg-card"}`}>
-      <div className="flex items-start justify-between gap-2">
-        <span className="text-[13px] leading-[18px] text-muted">{label}</span>
+      <span className="text-[13px] leading-[18px] text-muted">{label}</span>
+      <span className="mt-1.5">
         <DataBadge simulated={simulated} className="!h-5 !px-1.5 !text-[11px]" />
-      </div>
+      </span>
       <p className={`mt-auto flex items-center gap-1.5 pt-3 text-[24px] font-[640] leading-7 [font-stretch:80%] ${alarm ? "text-critical" : quiet ? "text-faint" : "text-ink"}`}>
         {alarm && <TriangleAlert size={20} className="shrink-0" aria-hidden />}
         {value}
@@ -147,14 +147,14 @@ function Transport({ playing, atEnd, atStart, onPlay, onStep, onRestart, compact
         {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
         {playing ? "Pause" : atEnd ? "Replay" : "Play"}
       </button>
-      <button className={`btn btn-quiet !px-2.5 ${compact ? "btn-sm" : ""}`} onClick={() => onStep(-1)} disabled={atStart} aria-label="Previous step">
+      <button className={`btn btn-quiet !px-2.5 ${compact ? "btn-sm" : ""}`} onClick={() => onStep(-1)} disabled={atStart} aria-label="Previous step" title="Previous step">
         <ChevronLeft size={18} />
       </button>
-      <button className={`btn btn-quiet !px-2.5 ${compact ? "btn-sm" : ""}`} onClick={() => onStep(1)} disabled={atEnd} aria-label="Next step">
+      <button className={`btn btn-quiet !px-2.5 ${compact ? "btn-sm" : ""}`} onClick={() => onStep(1)} disabled={atEnd} aria-label="Next step" title="Next step">
         <ChevronRight size={18} />
       </button>
       {!compact && (
-        <button className="btn btn-ghost !px-2.5" onClick={onRestart} aria-label="Back to the start">
+        <button className="btn btn-quiet !px-2.5" onClick={onRestart} aria-label="Restart the replay" title="Restart the replay">
           <RotateCcw size={18} />
         </button>
       )}
@@ -327,7 +327,7 @@ export default function Replay() {
                     label="Incident in Afterbell"
                     simulated
                     value={incident ? incident.severity_label : "Not opened"}
-                    sub={incident ? `Suspected methanol. ${incident.total_ill} ill, ${incident.total_deaths} dead` : "No report has reached the hub"}
+                    sub={incident ? `Suspected methanol. ${incident.total_ill} ill, ${incident.total_deaths} dead` : "No report received yet"}
                     quiet={!incident}
                   />
                   <BoardTile
@@ -351,7 +351,7 @@ export default function Replay() {
                     sub={
                       incident && recallTotal > 0
                         ? `Synthetic. ${incident.recall.by_status.contacted ?? 0} contacted, ${incident.recall.by_status.at_hospital ?? 0} at hospital`
-                        : "Everyone who drank, including the well"
+                        : "Everyone who drank, including people with no symptoms yet"
                     }
                     quiet={recallTotal === 0}
                   />
@@ -359,7 +359,7 @@ export default function Replay() {
                     label="The antidote, in reality"
                     simulated={false}
                     value={antidoteReached ? "Brought in" : "Not in Odisha"}
-                    sub={antidoteReached && antidote ? antidote.when : "Fomepizole: OTV, New Indian Express"}
+                    sub={antidoteReached && antidote ? antidote.when : antidote ? <>Fomepizole. <Sources sources={antidote.sources} /></> : "Fomepizole was not in the state"}
                   />
                 </div>
               </div>
@@ -393,7 +393,9 @@ export default function Replay() {
                     ) : null,
                   )}
                 </div>
-                <span />
+                <span className="self-start pt-7 text-[12px] leading-4 text-faint">One mark per step,
+                  <br />
+                  not to time scale</span>
                 <div className="relative mt-2">
                   {/* The playhead slides from step to step across both lanes. */}
                   <span
@@ -445,7 +447,7 @@ export default function Replay() {
                     <h3 className="mb-2 flex items-center gap-2 text-[16px]">
                       What happened <DataBadge simulated={false} />
                     </h3>
-                    <ol ref={realRef} className="relative max-h-[440px] overflow-auto pr-1">
+                    <ol ref={realRef} className="relative">
                       {data.real_track.map((event) => {
                         const reached = new Date(event.at).getTime() <= nowMs;
                         const isCurrent = event.key === currentRealKey;
@@ -453,7 +455,7 @@ export default function Replay() {
                           <li
                             key={event.key}
                             data-current={isCurrent}
-                            className={`rounded-r-[10px] border-l-[3px] px-3 py-3 transition-colors ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-ink" : "border-l-transparent opacity-60"}`}
+                            className={`rounded-r-[10px] border-l-[3px] px-3 py-3 transition-colors ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-ink" : "border-l-transparent"}`}
                           >
                             <p className="text-[13px] font-semibold text-ink">{event.when}</p>
                             <p className="mt-1 text-[15px] leading-[23px] text-ink">{event.text}</p>
@@ -470,7 +472,7 @@ export default function Replay() {
                     <h3 className="mb-2 flex items-center gap-2 text-[16px]">
                       With Afterbell <DataBadge simulated />
                     </h3>
-                    <ol ref={simRef} className="relative max-h-[440px] overflow-auto pr-1">
+                    <ol ref={simRef} className="relative">
                       {data.frames.map((f) => {
                         const reached = new Date(f.at).getTime() <= nowMs;
                         const isCurrent = f.index === currentFrameIndex;
@@ -478,7 +480,7 @@ export default function Replay() {
                           <li
                             key={f.index}
                             data-current={isCurrent}
-                            className={`rounded-r-[10px] border-l-[3px] px-3 py-3 transition-colors ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-navy-500" : "border-l-transparent opacity-60"}`}
+                            className={`rounded-r-[10px] border-l-[3px] px-3 py-3 transition-colors ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-navy-500" : "border-l-transparent"}`}
                           >
                             <p className="text-[13px] text-muted">
                               <span className="font-semibold text-ink">Thu 3 Dec, {timeFormat.format(new Date(f.at))}</span> {simKindLine(f)}

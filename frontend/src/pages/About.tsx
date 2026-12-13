@@ -218,6 +218,14 @@ export default function About() {
         )}
 
         <Rise i={7} className="grid items-start gap-4 lg:grid-cols-2">
+          <ReadingGroup title="What Afterbell is" summary="A response-coordination hub for sudden health emergencies in Odisha">
+            <p className="max-w-[72ch] text-base leading-[26px] text-ink">
+              Afterbell is a response-coordination hub for sudden health emergencies in Odisha, built for a
+              hackathon. It takes in reports from many sources, opens one incident record, shows whether the district is ready to treat it, assigns tasks
+              with deadlines, drafts the public alert in the official format, and keeps a timed record of every step. It is not run by, connected to or
+              endorsed by any government body. Alerts are drafted and previewed and never sent.
+            </p>
+          </ReadingGroup>
           {data && (
             // The clinician note stays in sight in the summary; the full list waits in the fold.
             <ReadingGroup title="Limits of the prototype" summary={`${plural(data.limits.length, "limit")}. Clinicians decide treatment.`}>
@@ -228,14 +236,6 @@ export default function About() {
               </ul>
             </ReadingGroup>
           )}
-          <ReadingGroup title="What Afterbell is" summary="A response-coordination hub for sudden health emergencies in Odisha">
-            <p className="max-w-[72ch] text-base leading-[26px] text-ink">
-              Afterbell is a response-coordination hub for sudden health emergencies in Odisha, built for a
-              hackathon. It takes in reports from many sources, opens one incident record, shows whether the district is ready to treat it, assigns tasks
-              with deadlines, drafts the public alert in the official format, and keeps a timed record of every step. It is not run by, connected to or
-              endorsed by any government body. Alerts are drafted and previewed and never sent.
-            </p>
-          </ReadingGroup>
         </Rise>
 
         <Rise i={8}>

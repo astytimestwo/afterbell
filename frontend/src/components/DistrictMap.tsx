@@ -181,11 +181,15 @@ export function DistrictMap({
 
   /** What each district is filled with, the number printed on it (data layers only), whether its lettering must be dark,
    *  and whether it is hatched: "Not ready" carries a hatch, so the bands differ by more than hue. */
+  const simulatedDistricts = useMemo(
+    () => new Set(incidents.filter((i) => i.status === "open" && i.is_simulated && i.district).map((i) => i.district as string)),
+    [incidents],
+  );
   const cells = useMemo(() => {
     const out = new Map<string, { fill: string; value: string | null; light: boolean; hatched: boolean }>();
     for (const [name, info] of byName) {
       if (mode === "incidents") {
-        out.set(name, { fill: info.open_incidents > 0 ? severityFill(info.worst_severity) : LAND, value: null, light: false, hatched: false });
+        out.set(name, { fill: info.open_incidents > 0 ? severityFill(info.worst_severity) : LAND, value: null, light: false, hatched: info.open_incidents > 0 && simulatedDistricts.has(name) });
       } else if (mode === "history") {
         const value = historyValue(info);
         out.set(name, { ...historyFill(value / maxHistory), value: historyMetric === "rate" ? value.toFixed(1) : String(value), hatched: false });
@@ -195,7 +199,7 @@ export function DistrictMap({
       }
     }
     return out;
-  }, [byName, mode, maxHistory, historyValue, historyMetric]);
+  }, [byName, mode, maxHistory, historyValue, historyMetric, simulatedDistricts]);
 
   const describe = (name: string): string[] => {
     const info = byName.get(name);

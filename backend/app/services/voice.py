@@ -82,7 +82,7 @@ def status() -> dict:
         "odia_audio": False,
         "note": "Gnani does not support Odia, so Odia alerts are shown as text."
         if enabled()
-        else "Voice is off: no Gnani key on this server. Gnani does not support Odia, so Odia alerts are shown as text either way.",
+        else "Read-aloud is not set up on this server. The voice service used for it has no Odia voice, so Odia alerts are shown as text either way.",
     }
 
 

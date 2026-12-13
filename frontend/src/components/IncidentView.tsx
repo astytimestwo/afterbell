@@ -9,6 +9,7 @@ import { Check, Download, FileText, MapPin } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useNow } from "../lib/clock";
+import { incidentTitle } from "../lib/incident";
 import { formatIst, formatIstTime, formatMinutes } from "../lib/time";
 import type { AlertDraft, ClockStage, IncidentDetail, LikelyCause, RecallPerson, TaskItem } from "../lib/types";
 import { DataBadge, ModeChip, SeverityTag, SourceLink } from "./Badges";
@@ -450,7 +451,7 @@ export function IncidentView({
               <DataBadge simulated={data.is_simulated} />
               <ModeChip>{closed ? "Closed" : "Open"}</ModeChip>
             </div>
-            <h1 className="mt-3 text-[30px] font-[640] leading-[1.08] sm:text-[36px]">{data.title}</h1>
+            <h1 className="mt-3 text-[30px] font-[640] leading-[1.08] sm:text-[36px]">{incidentTitle(data.title, data.is_simulated)}</h1>
             <p className="mt-2 flex items-start gap-1.5 text-[15px] leading-[22px] text-muted">
               <MapPin size={16} className="mt-[3px] shrink-0" aria-hidden /> {placeLine(data)}
             </p>
