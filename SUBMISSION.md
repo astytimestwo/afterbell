@@ -7,7 +7,7 @@ Text for the Devfolio form. Fill in the three links, then paste each block into 
 | Project name | Afterbell |
 | Tagline | The switchboard for sudden health emergencies in Odisha: many reports in, one incident, the official alert format out. |
 | Live link | (add after deployment) |
-| Repository | https://github.com/astytimestwo/sanket |
+| Repository | https://github.com/astytimestwo/afterbell |
 | Demo video | (add after recording) |
 
 ## The problem it solves
