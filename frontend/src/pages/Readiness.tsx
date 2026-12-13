@@ -364,7 +364,7 @@ export default function Readiness() {
             <div ref={detailRef} className="scroll-mt-20">
               {cell ? (
                 <Panel title={`${row.district}, ${hazard.label.toLowerCase()}`} aside={<DataBadge simulated />}>
-                  <ReadinessPanel panel={cell} />
+                  <ReadinessPanel panel={cell} named={false} />
                 </Panel>
               ) : (
                 <Panel title={`${row.district}, ${hazard.label.toLowerCase()}`}>
