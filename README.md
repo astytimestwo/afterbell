@@ -1,8 +1,8 @@
-# Sanket (ସଙ୍କେତ)
+# Afterbell
 
 **A response-coordination hub for sudden health emergencies in Odisha. Prototype, not an official alert system.**
 
-Built for HackOdisha 6.0. Sanket is Odia for "signal".
+Built for HackOdisha 6.0. The name is for what has to happen after the alarm bell rings: the response.
 
 ![The command view: the Odisha map with open incidents, the most severe incident with its clock, and the state's figures](docs/img/command-view.png)
 
@@ -12,18 +12,18 @@ On the evening of 2 December 2026, people in and around Simulia, Balasore distri
 
 Officials knew of the deaths within hours. What failed came after. On the morning of 3 December the cause was still described as "food poisoning or liquor" ([Sambad English](https://sambadenglish.com/latest-news/spurious-liquor-claims-seven-lives-in-odishas-baleshwar-12861640)). The antidote, fomepizole, was not available in Odisha and reached the state on the night of 4 to 5 December ([OTV](https://odishatv.in/odisha/odisha-hooch-tragedy-life-saving-fomepizole-injection-rushed-from-delhi-for-critical-patients-12868503), [New Indian Express](https://www.newindianexpress.com/states/odisha/2026/Dec/05/odisha-hooch-tragedy-toll-rises-to-36-as-accused-liquor-trader-dies-in-judicial-custody)). New patients kept arriving at SCB hospital until 7 December ([New Indian Express](https://www.newindianexpress.com/states/odisha/2026/Dec/12/odisha-death-toll-rises-to-21-at-scb-mch-16-in-icu)).
 
-Detection was not the gap. Readiness and response were. Sanket is built for that part.
+Detection was not the gap. Readiness and response were. Afterbell is built for that part.
 
-## What Sanket does
+## What Afterbell does
 
-Other tools handle one hazard for one kind of user. Sanket is the switchboard between those tools, field reporters and the official systems: many inputs, one incident record, output in the official standard.
+Other tools handle one hazard for one kind of user. Afterbell is the switchboard between those tools, field reporters and the official systems: many inputs, one incident record, output in the official standard.
 
 1. **Takes reports from many sources.** Free text from a health worker, a hospital or an ambulance log, a daily count from a hostel, or a report from another app over an API. English, Hindi or Odia.
 2. **Opens one incident.** Explainable rules decide what a report means. Two reports from neighbouring blocks within 24 hours join the same incident. The page says which rule fired and with what numbers.
 3. **Shows whether the district can treat it.** A readiness panel lists the antidote, anti-venom, dialysis and beds within reach, with every factor behind the score.
 4. **Assigns the work.** A playbook becomes a task list with owners and deadlines, and a clock records each step. The timed record downloads as one document, for the inquiry that follows.
 5. **Drafts the public alert in the official format.** English, Hindi and Odia text plus a CAP 1.2 file, always with status `Exercise`. Nothing is sent.
-6. **Replays a real event.** The Simulia timeline, with sources, beside what Sanket would have shown from the first three reports.
+6. **Replays a real event.** The Simulia timeline, with sources, beside what Afterbell would have shown from the first three reports.
 
 ![The Simulia replay: the moment as a caption, where things stand on a small board, and the real and simulated steps on one timeline](docs/img/replay.png)
 
@@ -55,7 +55,7 @@ flowchart LR
     R3[Partner app with API key]
   end
 
-  subgraph HUB["Sanket hub: FastAPI and SQLite"]
+  subgraph HUB["Afterbell hub: FastAPI and SQLite"]
     A[Mask names and phone numbers] --> B["Read the report: keyword rules (an LLM gateway only if a key is set)"]
     B --> C[Detection rules]
     C --> D["Incident: clock, playbook tasks, recall list"]
@@ -100,7 +100,7 @@ Open http://localhost:8000. The server log prints a throwaway operator passcode 
 | `make test` | `pytest` in `backend/` (121 tests) |
 | `make seed` | `python backend/scripts/seed.py`, safe to run again and again |
 | `make build` | Frontend build, lint and the tests |
-| `make docker` | `docker build -t sanket .` |
+| `make docker` | `docker build -t afterbell .` |
 
 Deployment steps for Render, Railway and Fly are in [docs/DEPLOY.md](docs/DEPLOY.md). CI runs the tests, builds the frontend, and builds and starts the container on every push. Environment variables are listed in [`.env.example`](.env.example).
 
@@ -116,7 +116,7 @@ No sign-in is needed for any of this.
 
 ## The likely-cause model
 
-For outbreak-type illness Sanket suggests a cause group from what is known before lab results: symptoms, setting, exposure, age group and month.
+For outbreak-type illness Afterbell suggests a cause group from what is known before lab results: symptoms, setting, exposure, age group and month.
 
 - **Data:** 6,821 outbreaks from the national weekly reports, all of India. Sentences about lab results and all disease names are removed first, because the reports usually state the diagnosis and a model that reads it learns nothing useful. The model input is a structured feature text, built the same way for live reports.
 - **Split:** by time. Trained on 5,443 outbreaks up to week 6 of 2026, tested on the 1,378 that came after. No outbreak is in both sets.
@@ -146,7 +146,7 @@ The model is weak on rare groups and it suggests, it does not diagnose. Methanol
 
 Stated as it is today. Each has a working fallback and the UI says which mode is active.
 
-| Tool | Job in Sanket | State |
+| Tool | Job in Afterbell | State |
 |---|---|---|
 | **Prune** (LLM gateway) | Every LLM call goes through it: report extraction, with caching switched off per request (`X-Prune-Cache: off`) and the report's unique id in the prompt, so two similar field reports can never share an answer. The gateway's metadata (model that answered, cache flag, masked fields, signed receipt) is stored in the audit table and shown on the Audit screen. | Not used in the submitted build: no key was set up, so reports are read by the keyword rules and the UI says "Rule-based mode". The client stays in the code, written to Prune's docs and tested against a fake gateway (`backend/tests/test_llm_gateway.py`); it has never run against the real service. |
 | **Adaption** (model training) | Training the likely-cause model on the outbreak data. The dataset is exported as prompt and completion pairs (5,443 training rows). | Not used in the submitted build: no Adaption model was trained, so the app uses the scikit-learn baseline and shows only its numbers. The exported dataset and the steps stay in the repo ([docs/ADAPTION.md](docs/ADAPTION.md)). |
@@ -155,7 +155,7 @@ Stated as it is today. Each has a working fallback and the UI says which mode is
 
 ## Hub API
 
-Two endpoints make Sanket a hub other apps can use. Full description at `/api/docs`.
+Two endpoints make Afterbell a hub other apps can use. Full description at `/api/docs`.
 
 ```
 POST /api/v1/signals                     (X-API-Key header)

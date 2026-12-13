@@ -44,17 +44,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t sanket .
+      - run: docker build -t afterbell .
       - name: Start it with no keys and check the health endpoint, the app and the replay
         run: |
-          docker run -d --name sanket -p 8000:8000 -e SACHET_ENABLED=0 sanket
+          docker run -d --name afterbell -p 8000:8000 -e SACHET_ENABLED=0 afterbell
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:8000/api/v1/health; then break; fi
             sleep 2
           done
           curl -fsS http://127.0.0.1:8000/api/v1/health
-          curl -fsS http://127.0.0.1:8000/ | grep -q "<title>Sanket"
+          curl -fsS http://127.0.0.1:8000/ | grep -q "<title>Afterbell"
           curl -fsS http://127.0.0.1:8000/api/v1/replay/simulia | grep -q '"runs_offline":true'
           curl -fsS http://127.0.0.1:8000/api/v1/model/metrics | grep -q '"available":true'
           curl -fsS http://127.0.0.1:8000/partner-app/ | grep -q "Snakebite report"
-          docker logs sanket | tail -20
+          docker logs afterbell | tail -20

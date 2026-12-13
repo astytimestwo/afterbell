@@ -1,4 +1,4 @@
-# Sanket: one container, one service.
+# Afterbell: one container, one service.
 # No make on your machine? The commands behind each target are listed in README.md.
 
 ifeq ($(OS),Windows_NT)
@@ -38,4 +38,4 @@ build:  ## Frontend build plus backend checks
 	cd backend && ../$(PY) -m pytest -q
 
 docker:  ## Build the single container
-	docker build -t sanket .
+	docker build -t afterbell .

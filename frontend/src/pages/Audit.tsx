@@ -237,8 +237,8 @@ export default function Audit() {
     <div>
       <PageHeader
         title="Audit"
-        lead="Every AI call Sanket makes."
-        aside={<InfoTip label="What is recorded">Every AI call Sanket makes, with what the gateway reported about it.</InfoTip>}
+        lead="Every AI call Afterbell makes."
+        aside={<InfoTip label="What is recorded">Every AI call Afterbell makes, with what the gateway reported about it.</InfoTip>}
       />
 
       {/* Raised above the blocks after it, so the learning loop's open "i" note is not drawn under them. */}
@@ -334,11 +334,11 @@ export default function Audit() {
             where the wording marks them, such as a title or "name is". The gateway reports what it masked as well.
           </p>
         </ReadingGroup>
-        <ReadingGroup title="About signed receipts" summary="Stored as received, not checked by Sanket">
+        <ReadingGroup title="About signed receipts" summary="Stored as received, not checked by Afterbell">
           <p className="max-w-[72ch] text-[15px] leading-6 text-muted">
             Prune's documentation describes the signed receipt as an Ed25519 signature that the gateway makes over a fixed set of receipt fields, among
             them the cache result, token counts, the models and a hash of the request, and says it can be checked against the gateway's published public
-            key. Sanket stores the signature and key id as received and does not check them itself.{" "}
+            key. Afterbell stores the signature and key id as received and does not check them itself.{" "}
             <SourceLink href={RECEIPTS_DOC}>Prune documentation on signed receipts</SourceLink>
           </p>
         </ReadingGroup>

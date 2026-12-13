@@ -1,6 +1,6 @@
 # Security
 
-Sanket is a hackathon prototype, not an official alert system. Reads are public; operator actions need a passcode exchanged for a signed HttpOnly cookie, partner apps need an API key, and sign-in and every endpoint that stores data are rate-limited.
+Afterbell is a hackathon prototype, not an official alert system. Reads are public; operator actions need a passcode exchanged for a signed HttpOnly cookie, partner apps need an API key, and sign-in and every endpoint that stores data are rate-limited.
 Every request body is validated with pydantic, every query goes through the ORM, fetched XML is parsed with `defusedxml`, and alerts are drafted with CAP status `Exercise` and never sent.
 The known gaps are listed near the end, followed by the tests that cover the rest.
 
@@ -135,7 +135,7 @@ Docs policy (`CSP_DOCS`), for paths starting with `/api/docs` only: the same as 
 - `render.yaml` generates `SANKET_SECRET_KEY` on Render and leaves the passcode and API keys to be typed into the dashboard (`sync: false`).
 - `backend/requirements.txt` pins the eight direct packages with `==`. `backend/requirements.lock`, made from it with `uv pip compile --universal`, pins every package, direct and indirect, and the container installs from that file.
 - `frontend/package-lock.json` is committed, and the `Dockerfile` installs with `npm ci`, which uses the locked versions.
-- The runtime image runs as the unprivileged user `sanket` (uid 10001), which owns only `backend/var`.
+- The runtime image runs as the unprivileged user `afterbell` (uid 10001), which owns only `backend/var`.
 
 ## Personal data
 
@@ -156,10 +156,10 @@ Docs policy (`CSP_DOCS`), for paths starting with `/api/docs` only: the same as 
 
 ## Alert safety
 
-- `build_cap` in `backend/app/services/cap.py` always writes status `Exercise`, a `note` saying the file is prototype output not sent to any alerting channel, the sender `sanket-prototype@sanket.invalid` on the reserved `.invalid` domain, the sender name "Sanket prototype (exercise, not an authority)", a `PrototypeExercise` parameter, and an exercise prefix on each headline in English, Hindi and Odia. It writes no geocodes.
+- `build_cap` in `backend/app/services/cap.py` always writes status `Exercise`, a `note` saying the file is prototype output not sent to any alerting channel, the sender `afterbell-prototype@afterbell.invalid` on the reserved `.invalid` domain, the sender name "Afterbell prototype (exercise, not an authority)", a `PrototypeExercise` parameter, and an exercise prefix on each headline in English, Hindi and Odia. It writes no geocodes.
 - `validate_cap` reports any status other than `Exercise`, and an Exercise alert without a note, as problems.
 - Drafting and approval (`draft_alert` and `approve_alert` in `backend/app/services/alerts.py`) store the draft and log the step. Neither makes a network call; the three clients under outbound requests are the only ones in the app.
-- The CAP file downloads as an attachment named `sanket-exercise-<id>.xml`.
+- The CAP file downloads as an attachment named `afterbell-exercise-<id>.xml`.
 
 ## AI calls
 

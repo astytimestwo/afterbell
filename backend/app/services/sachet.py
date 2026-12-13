@@ -1,7 +1,7 @@
 """Official alerts in: SACHET, India's national CAP alert feed (real data).
 
 SACHET's feed URLs end in `.xml` but answer with a server-rendered HTML page, whatever
-`Accept` header is sent. Each item on the page links to a CAP 1.2 XML file. Sanket reads
+`Accept` header is sent. Each item on the page links to a CAP 1.2 XML file. Afterbell reads
 the Odisha feed and the all-India feed, reads the CAP file of every Odisha item, and keeps
 a cached copy so the home screen still has the alerts when the feed cannot be reached.
 
@@ -59,7 +59,7 @@ FEEDS: tuple[tuple[str, str, str], ...] = (
     ("india", "All-India feed", ALL_INDIA_FEED),
 )
 ALLOWED_HOSTS = frozenset({"sachet.ndma.gov.in"})
-USER_AGENT = "SanketPrototype/0.1 (hackathon prototype; read-only)"
+USER_AGENT = "AfterbellPrototype/0.1 (hackathon prototype; read-only)"
 TIMEOUT_SECONDS = 20.0
 MAX_DETAIL_FETCHES = 15  # CAP files read per poll
 DETAIL_GAP_SECONDS = 0.5  # pause between CAP file requests
@@ -318,7 +318,7 @@ def parse_feed(content: bytes, page_url: str, charset: str | None = None) -> tup
 
 
 def parse_cap(content: bytes) -> CapDetail:
-    """The fields Sanket shows from one CAP 1.2 file. Raises FeedError when it cannot be read."""
+    """The fields Afterbell shows from one CAP 1.2 file. Raises FeedError when it cannot be read."""
     try:
         root = SafeET.fromstring(content, forbid_dtd=True)
     except DefusedXmlException as exc:

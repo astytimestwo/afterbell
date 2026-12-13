@@ -300,5 +300,5 @@ def alert_payload(alert: AlertOut, incident: Incident) -> dict:
         "validation": cap.validate_cap(alert.cap_xml),
         "sent": False,
         "is_simulated": alert.is_simulated,
-        "note": "Drafted and previewed only. Sanket never sends alerts; the CAP file has status Exercise.",
+        "note": "Drafted and previewed only. Afterbell never sends alerts; the CAP file has status Exercise.",
     }

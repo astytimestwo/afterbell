@@ -1,7 +1,7 @@
 """The Simulia replay.
 
 Two tracks side by side: what happened (real events, each with its source) and what
-Sanket would have shown (invented reports run through the real pipeline on the
+Afterbell would have shown (invented reports run through the real pipeline on the
 scenario's own clock). It runs in a private in-memory database with the LLM off, so
 it needs no network and no keys, and it never touches live data.
 

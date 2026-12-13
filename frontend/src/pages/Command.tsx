@@ -419,7 +419,7 @@ export default function Command() {
 
           <section className="flex flex-col rounded-[14px] bg-card p-5 max-lg:order-3">
             <h2 className="text-[17px] leading-6">Replay: the Simulia hooch tragedy</h2>
-            <p className="mt-1 text-sm text-muted">Balasore, December 2026, beside what Sanket would have shown</p>
+            <p className="mt-1 text-sm text-muted">Balasore, December 2026, beside what Afterbell would have shown</p>
             <div className="mt-auto pt-4">
               <Link to="/replay" className={`btn no-underline ${lead ? "btn-quiet" : "btn-accent"}`}>
                 <PlayCircle size={16} aria-hidden /> Open the replay

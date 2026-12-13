@@ -9,7 +9,7 @@ from app.services import replay
 router = APIRouter(prefix="/api/v1")
 
 
-@router.get("/replay/{scenario_id}", tags=["replay"], summary="A real event replayed beside what Sanket would have shown")
+@router.get("/replay/{scenario_id}", tags=["replay"], summary="A real event replayed beside what Afterbell would have shown")
 def get_replay(scenario_id: str) -> dict:
     """Real events with their sources on one track; invented reports run through the
     real pipeline on the other. Needs no network and no keys."""

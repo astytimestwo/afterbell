@@ -1,5 +1,5 @@
 {
-  "_note": "One alias table for every source. Keys are the names Sanket shows; values are other spellings seen in the outbreak reports, the alert feed, the census map and news, plus the Odia-script name (best effort, needs review by a native speaker). Matching is case-insensitive and ignores spaces, dots and hyphens.",
+  "_note": "One alias table for every source. Keys are the names Afterbell shows; values are other spellings seen in the outbreak reports, the alert feed, the census map and news, plus the Odia-script name (best effort, needs review by a native speaker). Matching is case-insensitive and ignores spaces, dots and hyphens.",
   "districts": {
     "Angul": ["Anugul", "Anugol", "ଅନୁଗୋଳ"],
     "Balangir": ["Bolangir", "Balangiri", "ବଲାଙ୍ଗୀର"],

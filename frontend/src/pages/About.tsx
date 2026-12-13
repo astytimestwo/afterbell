@@ -15,7 +15,7 @@ const checkedFormat = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: 
 
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
-// What a visitor should leave with. Each one sums up sentences given in full in "What Sanket is" and on the sheets below.
+// What a visitor should leave with. Each one sums up sentences given in full in "What Afterbell is" and on the sheets below.
 const STATEMENTS: { icon: LucideIcon; text: string }[] = [
   { icon: FlaskConical, text: "Prototype, not an official system" },
   { icon: BellOff, text: "Alerts are drafted, never sent" },
@@ -135,7 +135,7 @@ export default function About() {
 
   return (
     <div className="max-w-[1180px]">
-      <PageHeader title="About Sanket" lead="What is real, what is simulated, and where each fact comes from." />
+      <PageHeader title="About Afterbell" lead="What is real, what is simulated, and where each fact comes from." />
 
       <div className="space-y-10">
         {/* The focal row: three things to take away, before any reading. */}
@@ -228,9 +228,9 @@ export default function About() {
               </ul>
             </ReadingGroup>
           )}
-          <ReadingGroup title="What Sanket is" summary="A response-coordination hub for sudden health emergencies in Odisha">
+          <ReadingGroup title="What Afterbell is" summary="A response-coordination hub for sudden health emergencies in Odisha">
             <p className="max-w-[72ch] text-base leading-[26px] text-ink">
-              Sanket (<span lang="or">ସଙ୍କେତ</span>, Odia for "signal") is a response-coordination hub for sudden health emergencies in Odisha, built for a
+              Afterbell is a response-coordination hub for sudden health emergencies in Odisha, built for a
               hackathon. It takes in reports from many sources, opens one incident record, shows whether the district is ready to treat it, assigns tasks
               with deadlines, drafts the public alert in the official format, and keeps a timed record of every step. It is not run by, connected to or
               endorsed by any government body. Alerts are drafted and previewed and never sent.

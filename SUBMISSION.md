@@ -4,7 +4,7 @@ Text for the Devfolio form. Fill in the three links, then paste each block into 
 
 | Field | Value |
 |---|---|
-| Project name | Sanket |
+| Project name | Afterbell |
 | Tagline | The switchboard for sudden health emergencies in Odisha: many reports in, one incident, the official alert format out. |
 | Live link | (add after deployment) |
 | Repository | https://github.com/astytimestwo/sanket |
@@ -18,18 +18,18 @@ Officials knew of the deaths within hours. What failed came after. On the first 
 
 So the gap was not detection. It was readiness and response: nobody could see, in one place, what the reports added up to, whether the district could treat it, who had to do what by when, and who else had to be found.
 
-Sanket is a response-coordination hub for that gap:
+Afterbell is a response-coordination hub for that gap:
 
 - It takes reports from many sources: a health worker's message, a hospital, an ambulance log, a hostel's daily count, or another team's app over an API.
 - Explainable rules turn them into one incident. The page shows which rule fired and why.
 - A readiness panel shows whether the antidote, anti-venom, dialysis and beds are within reach. In the Simulia replay it shows zero antidote in the state within minutes of the first report.
 - A playbook becomes tasks with owners and deadlines, and a clock records every step.
 - The public alert is drafted in English, Hindi and Odia and as a CAP 1.2 file, the format India's national alert feed uses. It is marked as an exercise and never sent.
-- A replay puts the real Simulia timeline, with sources, beside what Sanket would have shown from the first three reports.
+- A replay puts the real Simulia timeline, with sources, beside what Afterbell would have shown from the first three reports.
 
 It is honest about what it is. Every number on screen is either real with a source or marked simulated. The replay claims only that the antidote gap and the recall list would have been visible within minutes. It does not claim the antidote would have arrived sooner or that lives would have been saved.
 
-Other teams built one app for one hazard. Sanket is the switchboard between those apps, the people in the field and the official systems.
+Other teams built one app for one hazard. Afterbell is the switchboard between those apps, the people in the field and the official systems.
 
 ## Challenges we ran into
 
@@ -49,8 +49,8 @@ Data: NCDC weekly outbreak reports, SACHET (National Disaster Management Authori
 
 ## Sponsor tracks
 
-Sanket is entered for ArgosX only. The team did not set up Prune, Gnani or Adaption, so the submitted build reads reports with keyword rules, has voice off and uses its own baseline model. Clients for those tools are in the code and tested against fakes, but none ran against the real service, so none is claimed.
+Afterbell is entered for ArgosX only. The team did not set up Prune, Gnani or Adaption, so the submitted build reads reports with keyword rules, has voice off and uses its own baseline model. Clients for those tools are in the code and tested against fakes, but none ran against the real service, so none is claimed.
 
 ### ArgosX
 
-Sanket handles health-related reports, so it was built with a security baseline from the first commit: public reads, a passcode exchanged for a signed HttpOnly cookie for operator actions, API keys for partner apps, rate limits on every write, pydantic validation on every input, ORM-only queries, generic errors, safe XML parsing, an allowlist for outbound requests, strict response headers and a non-root container. We then reviewed our own notes, found nine gaps (sign-out did not end the session on the server, a chunked request skipped the size cap, the API docs loaded script from a CDN, and others), fixed them and added a test for each. The measures, the gaps closed and the gaps still open are in docs/SECURITY.md. State today: not scanned yet; the score and the fixes go in docs/SECURITY.md after deployment.
+Afterbell handles health-related reports, so it was built with a security baseline from the first commit: public reads, a passcode exchanged for a signed HttpOnly cookie for operator actions, API keys for partner apps, rate limits on every write, pydantic validation on every input, ORM-only queries, generic errors, safe XML parsing, an allowlist for outbound requests, strict response headers and a non-root container. We then reviewed our own notes, found nine gaps (sign-out did not end the session on the server, a chunked request skipped the size cap, the API docs loaded script from a CDN, and others), fixed them and added a test for each. The measures, the gaps closed and the gaps still open are in docs/SECURITY.md. State today: not scanned yet; the score and the fixes go in docs/SECURITY.md after deployment.

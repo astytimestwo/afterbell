@@ -47,7 +47,7 @@ def meta(session: SessionDep) -> dict:
     feed = session.get(Meta, "sachet")
     model = registry.status()
     return {
-        "app": "Sanket",
+        "app": "Afterbell",
         "prototype": True,
         "notice": "Prototype, not an official alert system",
         "now": iso_z(utcnow()),
@@ -182,7 +182,7 @@ def incident_record(incident_id: str, session: SessionDep) -> Response:
     return Response(
         text,
         media_type="text/markdown; charset=utf-8",
-        headers={"Content-Disposition": f'attachment; filename="sanket-record-{safe_id}.md"', "X-Content-Type-Options": "nosniff"},
+        headers={"Content-Disposition": f'attachment; filename="afterbell-record-{safe_id}.md"', "X-Content-Type-Options": "nosniff"},
     )
 
 

@@ -1,6 +1,6 @@
-# Deploying Sanket
+# Deploying Afterbell
 
-Sanket is one Docker container: FastAPI serves the API and the built frontend on one port. Any host that runs a Dockerfile works. Render's free web service is the least work, so it comes first.
+Afterbell is one Docker container: FastAPI serves the API and the built frontend on one port. Any host that runs a Dockerfile works. Render's free web service is the least work, so it comes first.
 
 The container needs no API keys to start. It seeds its own data on every start, because free hosts wipe the disk on restart.
 
@@ -55,8 +55,8 @@ Set the internal port to 8000 in `fly.toml` and add `SANKET_TRUSTED_PROXY_HOPS =
 ## Run the container locally
 
 ```
-docker build -t sanket .
-docker run --rm -p 8000:8000 -e SANKET_OPERATOR_PASSCODE=choose-one sanket
+docker build -t afterbell .
+docker run --rm -p 8000:8000 -e SANKET_OPERATOR_PASSCODE=choose-one afterbell
 ```
 
 Then open http://localhost:8000.

@@ -57,11 +57,11 @@ def test_draft_download_and_approve(operator, samples):
     download = operator.get(f"/api/v1/alerts/{alert['id']}/cap.xml")
     assert download.status_code == 200
     assert download.headers["content-type"] == "application/xml; charset=utf-8"
-    assert download.headers["content-disposition"] == f'attachment; filename="sanket-exercise-{alert["id"]}.xml"'
+    assert download.headers["content-disposition"] == f'attachment; filename="afterbell-exercise-{alert["id"]}.xml"'
     assert download.headers["x-content-type-options"] == "nosniff"
     assert cap.validate_cap(download.content) == []
     assert b"<cap:status>Exercise</cap:status>" in download.content
-    assert f"SANKET-EXERCISE-{incident_id}-{alert['id']}".encode() in download.content
+    assert f"AFTERBELL-EXERCISE-{incident_id}-{alert['id']}".encode() in download.content
     assert f"<cap:areaDesc>{alerts.area_desc(area, 'Balasore')}</cap:areaDesc>".encode() in download.content
 
     approved = operator.post(f"/api/v1/alerts/{alert['id']}/approve")

@@ -1,4 +1,4 @@
-# Sanket design system: paper and instruments
+# Afterbell design system: paper and instruments
 
 The interface is printed paper with navy instruments set into it.
 

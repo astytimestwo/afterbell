@@ -322,7 +322,7 @@ function FreeTextReport({ enter }: { enter: Entrance }) {
       </div>
 
       <div className={`min-w-0 lg:sticky lg:top-20 lg:self-start ${sheet.className}`} style={sheet.style}>
-        <Panel title="What Sanket read" aside={mode ? <ModeChip>{mode}</ModeChip> : null}>
+        <Panel title="What Afterbell read" aside={mode ? <ModeChip>{mode}</ModeChip> : null}>
           {result ? (
             <div key={run} className="fade-in">
               <SignalResultCard result={result} />
@@ -567,7 +567,7 @@ export default function Report() {
       <div className={header.className} style={header.style}>
         <PageHeader
           title="Report intake"
-          lead="Send a test report and see what Sanket reads from it."
+          lead="Send a test report and see what Afterbell reads from it."
           aside={
             <InfoTip label="Where reports come from">
               Reports reach the hub as free text from health workers, hospitals, ambulance logs and partner apps, or as a daily count from a hostel. This prototype takes test reports

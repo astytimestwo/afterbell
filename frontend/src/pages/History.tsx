@@ -86,7 +86,7 @@ function ReportingSpeed({ speed }: { speed: NonNullable<HistoryData["reporting_s
           <DataBadge simulated={false} />
           <InfoTip label="How" align="right">
             Days from each report&apos;s start of outbreak to its date of reporting, 2024 to 2026, where both dates were read. Outbreaks already reach the system fast;
-            Sanket works on what happens after.
+            Afterbell works on what happens after.
           </InfoTip>
         </>
       }

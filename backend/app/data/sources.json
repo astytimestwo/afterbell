@@ -1,5 +1,5 @@
 {
-  "_note": "Every real-world fact Sanket states, with its source. Each link was re-opened on 12 December 2026 and the wording follows the page. Facts that could not be confirmed were dropped. The README and the About screen read from this file.",
+  "_note": "Every real-world fact Afterbell states, with its source. Each link was re-opened on 12 December 2026 and the wording follows the page. Facts that could not be confirmed were dropped. The README and the About screen read from this file.",
   "checked_on": "2026-12-12",
   "facts": [
     {
@@ -186,7 +186,7 @@
     {
       "id": "health-sentinel",
       "topic": "What already exists",
-      "text": "Health Sentinel, an AI system that scans news for outbreak signals, has run with the National Centre for Disease Control since April 2022 and supports 13 languages including Odia. Sanket does not scan news.",
+      "text": "Health Sentinel, an AI system that scans news for outbreak signals, has run with the National Centre for Disease Control since April 2022 and supports 13 languages including Odia. Afterbell does not scan news.",
       "sources": [
         {
           "label": "Health Sentinel paper, arXiv",
@@ -208,7 +208,7 @@
     {
       "id": "reporting-speed",
       "topic": "What already exists",
-      "text": "In the national weekly outbreak reports from January 2024 to September 2026, Odisha reported 249 of its 493 dated outbreaks on the day they began, and 451 (91%) within two days. Across India the figures are 2,602 of 6,034 on the same day and 5,081 (84%) within two days. Outbreaks already reach the system fast; Sanket works on what happens after the report.",
+      "text": "In the national weekly outbreak reports from January 2024 to September 2026, Odisha reported 249 of its 493 dated outbreaks on the day they began, and 451 (91%) within two days. Across India the figures are 2,602 of 6,034 on the same day and 5,081 (84%) within two days. Outbreaks already reach the system fast; Afterbell works on what happens after the report.",
       "sources": [
         {
           "label": "National Centre for Disease Control, weekly outbreak reports (IDSP)",
@@ -219,7 +219,7 @@
     {
       "id": "sachet",
       "topic": "What already exists",
-      "text": "SACHET is the National Disaster Management Authority's alert portal. The alerts on it are issued by national agencies such as the weather and water authorities and by state disaster management authorities. Sanket reads its public feed and cannot publish to it.",
+      "text": "SACHET is the National Disaster Management Authority's alert portal. The alerts on it are issued by national agencies such as the weather and water authorities and by state disaster management authorities. Afterbell reads its public feed and cannot publish to it.",
       "sources": [
         {
           "label": "SACHET, About",
@@ -330,7 +330,7 @@
     }
   ],
   "limits": [
-    "Sanket is a hackathon prototype built in 36 hours. It is not an official system and is not connected to any government channel.",
+    "Afterbell is a hackathon prototype built in 36 hours. It is not an official system and is not connected to any government channel.",
     "The replay shows what would have been visible on screen. It does not claim that the antidote would have arrived sooner or that lives would have been saved.",
     "The rule-based report reader works from keyword lists in English, Hindi and Odia. It misses unusual wording, and its Hindi and Odia terms have not been reviewed by a native speaker.",
     "Phone numbers in the usual Indian formats are masked. Names are masked only where the wording gives them away, such as a title or the words \"name is\"; a bare name, or a name in Hindi or Odia script, gets through.",

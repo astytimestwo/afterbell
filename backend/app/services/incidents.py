@@ -158,10 +158,10 @@ def open_incident(
     session.flush()
 
     add_event(session, incident, "first_signal", first_signal_at, first_actor, "First report received.")
-    add_event(session, incident, "incident_opened", now, "Sanket", f"Opened by rule: {detection.flag['label']}.")
+    add_event(session, incident, "incident_opened", now, "Afterbell", f"Opened by rule: {detection.flag['label']}.")
     cause = incident.likely_cause
     if cause.get("source") == "rule":
-        add_event(session, incident, "cause_suspected", now, "Sanket rule", f"{cause['label']}. Rule-based.")
+        add_event(session, incident, "cause_suspected", now, "Afterbell rule", f"{cause['label']}. Rule-based.")
     elif cause.get("source") == "model":
         add_event(
             session,
@@ -181,7 +181,7 @@ def open_incident(
             incident,
             "note",
             now,
-            "Sanket",
+            "Afterbell",
             "Readiness check: no facility in Odisha shows antidote stock (simulated stock). Out-of-state request task created.",
         )
     session.flush()

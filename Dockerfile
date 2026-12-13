@@ -27,10 +27,10 @@ COPY examples/partner-app examples/partner-app
 COPY --from=frontend /build/frontend/dist frontend/dist
 
 # Run as an unprivileged user. backend/var holds the SQLite file and is rebuilt on every start.
-RUN useradd --create-home --uid 10001 sanket \
+RUN useradd --create-home --uid 10001 afterbell \
     && mkdir -p backend/var \
-    && chown -R sanket:sanket backend/var
-USER sanket
+    && chown -R afterbell:afterbell backend/var
+USER afterbell
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \

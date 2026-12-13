@@ -30,15 +30,15 @@ def test_generated_alert_is_a_valid_exercise():
     assert cap.validate_cap(xml) == []
 
     root = SafeET.fromstring(xml.encode("utf-8"))
-    assert root.findtext("cap:identifier", namespaces=NS) == "SANKET-EXERCISE-PREVIEW-methanol_recall"
-    assert root.findtext("cap:sender", namespaces=NS) == "sanket-prototype@sanket.invalid"
+    assert root.findtext("cap:identifier", namespaces=NS) == "AFTERBELL-EXERCISE-PREVIEW-methanol_recall"
+    assert root.findtext("cap:sender", namespaces=NS) == "afterbell-prototype@afterbell.invalid"
     assert root.findtext("cap:sender", namespaces=NS).endswith(".invalid")
     assert root.findtext("cap:sent", namespaces=NS) == "2026-12-12T18:00:00+05:30"
     assert root.findtext("cap:status", namespaces=NS) == "Exercise"
     assert root.findtext("cap:msgType", namespaces=NS) == "Alert"
     assert root.findtext("cap:scope", namespaces=NS) == "Public"
     assert root.findtext("cap:note", namespaces=NS) == (
-        "EXERCISE ONLY. Prototype output from Sanket, a hackathon project. Not an official alert. "
+        "EXERCISE ONLY. Prototype output from Afterbell, a hackathon project. Not an official alert. "
         "Not sent to any alerting channel. Do not act on it."
     )
 
@@ -51,7 +51,7 @@ def test_generated_alert_is_a_valid_exercise():
         assert info.findtext("cap:responseType", namespaces=NS) == "Execute"
         assert info.findtext("cap:effective", namespaces=NS) == "2026-12-12T18:00:00+05:30"
         assert info.findtext("cap:expires", namespaces=NS) == "2026-12-14T18:00:00+05:30"  # 48 hours
-        assert info.findtext("cap:senderName", namespaces=NS) == "Sanket prototype (exercise, not an authority)"
+        assert info.findtext("cap:senderName", namespaces=NS) == "Afterbell prototype (exercise, not an authority)"
         assert info.findtext("cap:parameter/cap:valueName", namespaces=NS) == "PrototypeExercise"
         assert info.findtext("cap:parameter/cap:value", namespaces=NS) == "true"
         assert info.findtext("cap:area/cap:areaDesc", namespaces=NS) == "Simulia block, Balasore district, Odisha"
@@ -80,7 +80,7 @@ def test_hostile_text_is_escaped():
 
 def test_identifier_never_carries_restricted_characters():
     identifier = cap.cap_identifier("INC 12,<a>&", "ALT-1")
-    assert identifier.startswith("SANKET-EXERCISE-") and not re.search(r"[\s,<&]", identifier)
+    assert identifier.startswith("AFTERBELL-EXERCISE-") and not re.search(r"[\s,<&]", identifier)
 
 
 def test_headline_prefix_is_added_once():
@@ -99,7 +99,7 @@ def test_headline_prefix_is_added_once():
         (lambda x: x.replace("<cap:sent>2026-12-12", "<cap:sent>2026-13-45"), "is not a real date"),
         (lambda x: x.replace("<cap:urgency>Immediate</cap:urgency>", "<cap:urgency>Soon</cap:urgency>", 1), "'Soon' is not a CAP 1.2 value"),
         (lambda x: re.sub(r"\s*<cap:note>[^<]*</cap:note>", "", x), "must carry a <note>"),
-        (lambda x: x.replace("SANKET-EXERCISE-PREVIEW", "SANKET EXERCISE, PREVIEW"), "must not contain spaces"),
+        (lambda x: x.replace("AFTERBELL-EXERCISE-PREVIEW", "AFTERBELL EXERCISE, PREVIEW"), "must not contain spaces"),
         (lambda x: re.sub(r"(<cap:category>Health</cap:category>)(\s*)(<cap:event>[^<]*</cap:event>)", r"\3\2\1", x, count=1), "out of order"),
         (lambda x: x.replace("<cap:alert ", '<!DOCTYPE cap:alert [<!ENTITY a "a">]>\n<cap:alert ', 1), "DTD"),
         (lambda x: x[:200], "not well-formed"),

@@ -162,7 +162,7 @@ def get_alert_cap(alert_id: IdPath, session: SessionDep) -> Response:
         content=alert.cap_xml.encode("utf-8"),
         media_type="application/xml; charset=utf-8",
         headers={
-            "Content-Disposition": f'attachment; filename="sanket-exercise-{safe_id}.xml"',
+            "Content-Disposition": f'attachment; filename="afterbell-exercise-{safe_id}.xml"',
             "X-Content-Type-Options": "nosniff",
         },
     )

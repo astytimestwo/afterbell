@@ -2,7 +2,7 @@
 // this component, so the replay shows exactly what an operator would see.
 //
 // Focused: one navy instrument at the top (what, where, how bad, the clock and its stages), one slim row that says why
-// Sanket flagged it (the reasons fold open on request), then tabs with one panel at a time. Tasks come first; the recall
+// Afterbell flagged it (the reasons fold open on request), then tabs with one panel at a time. Tasks come first; the recall
 // list, the public alert, readiness, the reports and the timed record wait behind their tabs.
 
 import { Check, Download, FileText, MapPin } from "lucide-react";
@@ -138,7 +138,7 @@ function TipLinks({ sources }: { sources: { label: string; url: string }[] }) {
   );
 }
 
-/** Why Sanket flagged it, in one row: the rule and the likely cause, each with its chip. The reasons fold open below. */
+/** Why Afterbell flagged it, in one row: the rule and the likely cause, each with its chip. The reasons fold open below. */
 function WhyRow({ data }: { data: IncidentDetail }) {
   const cause = data.likely_cause;
   const [open, setOpen] = useState(false);
@@ -325,7 +325,7 @@ function AlertCard({ alert, actions, capXml }: { alert: AlertDraft; actions?: In
     const url = URL.createObjectURL(new Blob([loadedCap], { type: "application/xml" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `sanket-exercise-${alert.id}.xml`;
+    link.download = `afterbell-exercise-${alert.id}.xml`;
     link.click();
     URL.revokeObjectURL(url);
   };

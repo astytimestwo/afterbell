@@ -29,7 +29,7 @@ def incident_record(detail: dict) -> str:
     lines = [
         f"# Timed record: {detail['title']}",
         "",
-        f"**{simulated}Produced by Sanket, a prototype. Not an official record.**",
+        f"**{simulated}Produced by Afterbell, a prototype. Not an official record.**",
         "",
         "| | |",
         "|---|---|",

@@ -20,17 +20,14 @@ const NAV = [
 
 function Wordmark() {
   return (
-    <NavLink to="/" className="flex shrink-0 items-center gap-2.5 no-underline" aria-label="Sanket, home">
+    <NavLink to="/" className="flex shrink-0 items-center gap-2.5 no-underline" aria-label="Afterbell, home">
       {/* The mark: a signal going out from one point, as in the favicon. */}
       <svg viewBox="0 0 32 32" width="30" height="30" className="shrink-0" aria-hidden>
         <rect width="32" height="32" rx="8" fill="#14213d" />
         <circle cx="16" cy="16" r="3.2" fill="#e8833a" />
         <path d="M9.2 9.2a9.6 9.6 0 0 0 0 13.6M22.8 9.2a9.6 9.6 0 0 1 0 13.6" fill="none" stroke="#fbfaf6" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
-      <span className="font-display text-[21px] font-[680] leading-none text-ink [font-stretch:87.5%]">Sanket</span>
-      <span className="text-[17px] leading-none text-faint" lang="or">
-        ସଙ୍କେତ
-      </span>
+      <span className="font-display text-[22px] font-[650] leading-none tracking-[-0.03em] text-ink">afterbell</span>
     </NavLink>
   );
 }

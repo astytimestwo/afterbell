@@ -1,6 +1,6 @@
 # Data
 
-Each dataset Sanket uses: where it came from, how it was parsed and what was left out. Sanket is a hackathon prototype, not an official alert system. Every count below was read from the file named beside it or produced by running the code named beside it. The scripts that build the files are in `backend/scripts/`.
+Each dataset Afterbell uses: where it came from, how it was parsed and what was left out. Afterbell is a hackathon prototype, not an official alert system. Every count below was read from the file named beside it or produced by running the code named beside it. The scripts that build the files are in `backend/scripts/`.
 
 ## Summary
 

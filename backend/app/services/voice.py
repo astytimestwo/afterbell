@@ -151,7 +151,7 @@ def briefing(session: Session, now: datetime, lang: str = "en") -> dict:
 
 def _english(date_text: str, numbers: dict, items: list[dict]) -> str:
     count = numbers["open_incidents"]
-    parts = [f"Sanket briefing for {date_text}. This is a prototype. Incidents and stock figures are simulated."]
+    parts = [f"Afterbell briefing for {date_text}. This is a prototype. Incidents and stock figures are simulated."]
     if count == 0:
         parts.append("No incidents are open.")
     else:
@@ -203,7 +203,7 @@ def _client() -> httpx.Client:
         timeout=30.0,
         follow_redirects=False,
         transport=_transport,
-        headers={"X-API-Key-ID": get_settings().gnani_api_key or "", "User-Agent": "SanketPrototype/0.1"},
+        headers={"X-API-Key-ID": get_settings().gnani_api_key or "", "User-Agent": "AfterbellPrototype/0.1"},
     )
 
 

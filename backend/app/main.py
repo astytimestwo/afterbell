@@ -1,4 +1,4 @@
-"""Sanket: one FastAPI service that serves the API and the built frontend."""
+"""Afterbell: one FastAPI service that serves the API and the built frontend."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ DOCS_PAGE = """<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sanket hub API</title>
+    <title>Afterbell hub API</title>
     <link rel="stylesheet" href="/api/docs/assets/swagger-ui.css" />
   </head>
   <body>
@@ -47,7 +47,7 @@ DOCS_PAGE = """<!doctype html>
 """
 
 DESCRIPTION = """
-**Prototype, not an official alert system.** Sanket is a response-coordination hub for
+**Prototype, not an official alert system.** Afterbell is a response-coordination hub for
 sudden health emergencies in Odisha: many inputs, one incident record, output in the
 official alert format (CAP 1.2, status `Exercise`). Nothing is ever sent anywhere.
 
@@ -108,7 +108,7 @@ async def lifespan(app: FastAPI):
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
-        title="Sanket hub API",
+        title="Afterbell hub API",
         version="0.1.0",
         description=DESCRIPTION,
         docs_url=None,  # served below from this origin, with no third-party script
@@ -199,7 +199,7 @@ def _mount_frontend(app: FastAPI) -> None:
         async def no_frontend():
             return JSONResponse(
                 {
-                    "app": "Sanket",
+                    "app": "Afterbell",
                     "notice": "Prototype, not an official alert system",
                     "detail": "The frontend is not built. Run `npm run build` in frontend/, or open /api/docs.",
                 }

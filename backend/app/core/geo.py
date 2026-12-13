@@ -119,7 +119,7 @@ def gazetteer() -> Gazetteer:
 
 
 def normalise_district(name: str | None) -> str | None:
-    """Map any known spelling to the name Sanket shows. Unknown names give None."""
+    """Map any known spelling to the name Afterbell shows. Unknown names give None."""
     if not name:
         return None
     cleaned = re.sub(r"\(.*?\)", "", name)

@@ -186,5 +186,5 @@ def export_learning_loop(actor: OperatorDep) -> Response:
     return Response(
         body,
         media_type="application/x-ndjson; charset=utf-8",
-        headers={"Content-Disposition": 'attachment; filename="sanket-confirmed-outcomes.jsonl"', "X-Content-Type-Options": "nosniff"},
+        headers={"Content-Disposition": 'attachment; filename="afterbell-confirmed-outcomes.jsonl"', "X-Content-Type-Options": "nosniff"},
     )

@@ -77,7 +77,7 @@ DHH_MAX_KM = 25.0  # a district HQ hospital must be this close to the HQ town
 # ---------------------------------------------------------------------------
 
 # District headquarters towns (Wikipedia list above). The first spelling is
-# the one Sanket shows; every entry is tried as a Nominatim search term.
+# the one Afterbell shows; every entry is tried as a Nominatim search term.
 DISTRICT_HQ: dict[str, list[str]] = {
     "Angul": ["Angul"],
     "Balangir": ["Balangir", "Bolangir"],

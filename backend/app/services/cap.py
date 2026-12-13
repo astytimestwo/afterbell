@@ -1,6 +1,6 @@
-"""Standard alert out: CAP 1.2 XML for Sanket's drafted alerts, and a validator.
+"""Standard alert out: CAP 1.2 XML for Afterbell's drafted alerts, and a validator.
 
-Every file Sanket writes has status `Exercise`, a note saying it is prototype output, a
+Every file Afterbell writes has status `Exercise`, a note saying it is prototype output, a
 sender on the reserved `.invalid` domain, and "EXERCISE" at the start of each headline.
 Nothing is ever sent anywhere: the file is for preview and download only.
 
@@ -25,10 +25,10 @@ from app.core.timeutil import to_ist
 
 CAP_NS = "urn:oasis:names:tc:emergency:cap:1.2"
 XMLDSIG_NS = "http://www.w3.org/2000/09/xmldsig#"
-SENDER = "sanket-prototype@sanket.invalid"
-SENDER_NAME = "Sanket prototype (exercise, not an authority)"
+SENDER = "afterbell-prototype@afterbell.invalid"
+SENDER_NAME = "Afterbell prototype (exercise, not an authority)"
 EXERCISE_NOTE = (
-    "EXERCISE ONLY. Prototype output from Sanket, a hackathon project. Not an official alert. "
+    "EXERCISE ONLY. Prototype output from Afterbell, a hackathon project. Not an official alert. "
     "Not sent to any alerting channel. Do not act on it."
 )
 EXERCISE_PREFIX = {"en": "EXERCISE: ", "hi": "अभ्यास: ", "or": "ଅଭ୍ୟାସ: "}
@@ -114,7 +114,7 @@ _XML_ILLEGAL = re.compile(r"[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\U00010000-\U0
 
 @dataclass(frozen=True)
 class InfoText:
-    """One language block. `lang` is Sanket's key (en, hi, or); `language` the CAP code."""
+    """One language block. `lang` is Afterbell's key (en, hi, or); `language` the CAP code."""
 
     lang: str
     language: str
@@ -124,8 +124,8 @@ class InfoText:
 
 
 def cap_identifier(incident_id: str, alert_id: str) -> str:
-    """`SANKET-EXERCISE-<incident>-<alert>`, with no spaces, commas, `<` or `&`."""
-    raw = f"SANKET-EXERCISE-{incident_id}-{alert_id}"
+    """`AFTERBELL-EXERCISE-<incident>-<alert>`, with no spaces, commas, `<` or `&`."""
+    raw = f"AFTERBELL-EXERCISE-{incident_id}-{alert_id}"
     return _ID_UNSAFE.sub("-", raw)[:200]
 
 
@@ -180,7 +180,7 @@ def build_cap(
     """A CAP 1.2 alert with status Exercise and one info block per language (en, hi, or).
 
     `now` is naive UTC. `template` gives event, category, urgency, severity, certainty,
-    response_type and expires_hours. No geocodes are written: Sanket has no official
+    response_type and expires_hours. No geocodes are written: Afterbell has no official
     location codes and does not make them up.
     """
     expires = now + timedelta(hours=int(template.get("expires_hours", 24)))
@@ -191,14 +191,14 @@ def build_cap(
     _add(root, "identifier", cap_identifier(incident_id, alert_id))
     _add(root, "sender", SENDER)
     _add(root, "sent", cap_time(now))
-    _add(root, "status", "Exercise")  # always: Sanket never writes an Actual alert
+    _add(root, "status", "Exercise")  # always: Afterbell never writes an Actual alert
     _add(root, "msgType", "Alert")
     _add(root, "scope", "Public")
     _add(root, "note", EXERCISE_NOTE)
     for text in sorted(infos, key=lambda t: order.get(t.lang, len(order))):
         info = ET.SubElement(root, _q("info"))
         # Standard language tags (en-IN, hi-IN, or-IN). SACHET's own feed uses the
-        # non-standard codes HI and OD; Sanket follows the CAP standard instead.
+        # non-standard codes HI and OD; Afterbell follows the CAP standard instead.
         _add(info, "language", text.language)
         _add(info, "category", template.get("category", "Health"))
         _add(info, "event", template["event"])
@@ -296,7 +296,7 @@ def validate_cap(xml: str | bytes) -> list[str]:
     """Problems found in a CAP 1.2 file, as plain sentences. An empty list means valid.
 
     Checks the structure (required elements, order, repeats), the CAP enumerations, the
-    time format, the identifier and sender rules, and Sanket's own rules: status must be
+    time format, the identifier and sender rules, and Afterbell's own rules: status must be
     Exercise and an Exercise alert must carry a note.
     """
     data = xml.encode("utf-8") if isinstance(xml, str) else xml
@@ -324,7 +324,7 @@ def validate_cap(xml: str | bytes) -> list[str]:
 
     statuses = _texts(root, "status")
     if statuses and statuses[0] != "Exercise":
-        problems.append("alert: <status> must be Exercise. Sanket never writes a live alert.")
+        problems.append("alert: <status> must be Exercise. Afterbell never writes a live alert.")
     if statuses and statuses[0] == "Exercise" and not any(_texts(root, "note")):
         problems.append("alert: an Exercise alert must carry a <note> saying so.")
     scopes = _texts(root, "scope")

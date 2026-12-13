@@ -69,7 +69,7 @@ def test_body_without_a_declared_length_is_refused(client):
 def test_frontend_paths_cannot_escape_the_build_folder(client):
     for path in ("/..%2f..%2fbackend%2frequirements.txt", "/%2e%2e/%2e%2e/README.md", "/assets/..%2f..%2f..%2fREADME.md"):
         response = client.get(path)
-        assert "fastapi==" not in response.text and "# Sanket" not in response.text, path
+        assert "fastapi==" not in response.text and "# Afterbell" not in response.text, path
 
 
 def test_sign_out_ends_the_session_on_the_server(client):

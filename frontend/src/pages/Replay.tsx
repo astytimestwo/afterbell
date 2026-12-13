@@ -1,4 +1,4 @@
-// The Simulia replay: what happened (real, sourced) beside what Sanket would have
+// The Simulia replay: what happened (real, sourced) beside what Afterbell would have
 // shown (simulated reports run through the real pipeline). The whole replay is one
 // response computed on the server, so it plays with no network after loading.
 //
@@ -270,7 +270,7 @@ export default function Replay() {
               {/* As tall as the subtitle row with its "i" button, so the key sits level with it rather than below it. */}
               <p className="flex min-h-9 flex-wrap items-center gap-2 text-[13px] text-muted">
                 <DataBadge simulated={false} /> news reports
-                <DataBadge simulated className="ml-2" /> Sanket&apos;s response
+                <DataBadge simulated className="ml-2" /> Afterbell&apos;s response
               </p>
             </header>
 
@@ -311,7 +311,7 @@ export default function Replay() {
                     <div className="caption-in mt-5" style={{ animationDelay: "90ms" }}>
                       <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
                         <DataBadge simulated />
-                        With Sanket. {simKindLine(current.frame)}
+                        With Afterbell. {simKindLine(current.frame)}
                       </p>
                       <p className="mt-3 max-w-[40ch] text-[24px] font-[620] leading-[33px] text-ink [font-stretch:87.5%] sm:text-[30px] sm:leading-[38px]">{current.frame.title}</p>
                       {current.frame.kind === "signal" && current.frame.info.text && (
@@ -324,7 +324,7 @@ export default function Replay() {
                 {/* Where things stand at this moment: four squares. */}
                 <div className="grid auto-rows-fr grid-cols-2 gap-2.5 self-start" aria-label="Where things stand">
                   <BoardTile
-                    label="Incident in Sanket"
+                    label="Incident in Afterbell"
                     simulated
                     value={incident ? incident.severity_label : "Not opened"}
                     sub={incident ? `Suspected methanol. ${incident.total_ill} ill, ${incident.total_deaths} dead` : "No report has reached the hub"}
@@ -380,7 +380,7 @@ export default function Replay() {
                     ) : null,
                   )}
                 </div>
-                <span className="text-[13px] leading-5 text-muted">With Sanket</span>
+                <span className="text-[13px] leading-5 text-muted">With Afterbell</span>
                 <div className="relative h-5 cursor-pointer" onClick={jumpFromLane} aria-hidden>
                   <span className="absolute inset-x-[9px] top-1/2 h-px -translate-y-1/2 bg-line" />
                   {steps.map((step, i) =>
@@ -432,7 +432,7 @@ export default function Replay() {
               <ReadingGroup
                 className="rise"
                 title="Both tracks in full"
-                summary={`${data.real_track.length} real events from news reports, beside ${data.frames.length} simulated steps in Sanket`}
+                summary={`${data.real_track.length} real events from news reports, beside ${data.frames.length} simulated steps in Afterbell`}
                 aside={
                   <>
                     <DataBadge simulated={false} />
@@ -468,7 +468,7 @@ export default function Replay() {
                   </div>
                   <div className="min-w-0">
                     <h3 className="mb-2 flex items-center gap-2 text-[16px]">
-                      With Sanket <DataBadge simulated />
+                      With Afterbell <DataBadge simulated />
                     </h3>
                     <ol ref={simRef} className="relative max-h-[440px] overflow-auto pr-1">
                       {data.frames.map((f) => {
