@@ -43,11 +43,13 @@ export default function IncidentPage() {
 
   return (
     <div>
-      <Link to="/" className="mb-3 inline-flex items-center gap-2 text-sm text-muted no-underline hover:text-ink">
+      {/* Pulled left by its own padding, so the arrow lines up with the edge of the instrument below. */}
+      <Link to="/" className="btn btn-ghost btn-sm -ml-3 mb-3 no-underline">
         <ArrowLeft size={16} aria-hidden /> Command view
       </Link>
+      {/* An action can fail far down the page (a task, the recall list, closing), so the message stays in view under the bar. */}
       {actionError && (
-        <div className="mb-3 rounded-lg bg-critical-soft px-4 py-3 text-sm text-critical" role="alert">
+        <div className="sticky top-[72px] z-20 mb-3 rounded-[10px] bg-critical-soft px-4 py-3 text-sm text-critical shadow-[0_8px_24px_rgb(20_33_61/0.12)]" role="alert">
           {actionError}
         </div>
       )}
