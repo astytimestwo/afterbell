@@ -144,7 +144,8 @@ function Heatmap({ data }: { data: HistoryData }) {
                       style={{ backgroundColor: count === 0 ? EMPTY : navy(RAMP[step]) }}
                       title={cell ? `${district}, ${MONTHS[index]}: ${count} outbreak${count === 1 ? "" : "s"}, ${cell.cases} cases, ${cell.deaths} deaths` : `${district}, ${MONTHS[index]}: none reported`}
                     >
-                      {count === 0 ? "0" : count}
+                      {/* An empty month stays a pale cell with no figure, so the eye goes to the months that had outbreaks. */}
+                      {count === 0 ? <span className="sr-only">0</span> : count}
                     </td>
                   );
                 })}
