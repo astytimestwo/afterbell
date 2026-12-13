@@ -629,3 +629,35 @@
 .deck-slide[data-in="true"] .deck-draw {
   stroke-dashoffset: 0;
 }
+/* The hero's wordmark, spelt in: each letter rises out of a clipped line. */
+.deck-slide .deck-letter {
+  transform: translateY(105%);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(350ms + var(--i, 0) * 55ms);
+}
+.deck-slide[data-in="true"] .deck-letter {
+  transform: none;
+}
+/* The gap ruler: the orange span draws from the moment the gap is on screen to the antidote's arrival. */
+.deck-slide .deck-span {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1800ms cubic-bezier(0.65, 0, 0.35, 1) 900ms;
+}
+.deck-slide[data-in="true"] .deck-span {
+  transform: scaleX(1);
+}
+@keyframes deck-pin {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+.deck-slide[data-in="true"] .deck-pin {
+  animation: deck-pin 600ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both;
+}
