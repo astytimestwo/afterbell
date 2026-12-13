@@ -208,5 +208,6 @@ Real figures read from each source on 13 December 2026 and built into `backend/a
 | Population of the 30 districts (sums to 41,974,218) | Census 2011, table A-01 | History layer "per 100,000" |
 | Snakebite deaths by district, FY2023-24 and FY2024-25 | Odisha Assembly written reply (Annexure-A), as published by Ommcom News, 13 March 2025. Secondary: transcribed from the published image; every column matches its printed total | Snakebite readiness panel (marked "Secondary source"), About |
 | ST and SC hostels and boarders by district | ST & SC Development Department, Annual Activity Report 2025-26. The district table adds to 5,863 hostels; the report's text says 5,967 | Hostel page, About |
+| How fast outbreaks are reported: Odisha 249 of 493 on the day they began, 451 within two days; India 2,602 of 6,034 and 5,081 | Computed from the NCDC weekly outbreak reports already in `ncdc/outbreaks.jsonl`: days from "date of start of outbreak" to "date of reporting", over rows where both dates were read | Command wall ("Outbreaks since 2024"), History, About |
 
 Not found: monthly snakebite deaths for Odisha, and any primary source saying fomepizole is marketed in India.

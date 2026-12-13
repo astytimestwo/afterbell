@@ -129,6 +129,8 @@ def district_summary(session: SessionDep) -> dict:
         "districts": list(by_district.values()),
         "hazards": board["hazards"],
         "key_stock": key_stock,
+        # How fast Odisha's outbreaks reached the national reports (real), for the outbreaks figure on the command view.
+        "reporting_speed": {k: v for k, v in readiness.reference()["reporting_speed"]["odisha"].items() if k in ("with_both_dates", "same_day", "within_2_days")},
         "attribution": "District boundaries: DataMeet India community, Census 2011 districts, CC BY 2.5 IN",
         "is_simulated": True,
         "history_source": "NCDC weekly outbreak reports, 2024 to 2026 (real)",

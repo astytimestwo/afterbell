@@ -30,7 +30,35 @@ type HistoryData = {
   by_group: { group: string; label: string; outbreaks: number }[];
   rows: HistoryRow[];
   ingest: { note: string };
+  reporting_speed?: Record<"odisha" | "india", { with_both_dates: number; same_day: number; within_2_days: number }>;
 };
+
+/** How fast outbreaks reached the national reports: Odisha beside India, all years. */
+function ReportingSpeed({ speed }: { speed: NonNullable<HistoryData["reporting_speed"]> }) {
+  const pct = (n: number, of: number) => Math.round((n / of) * 100);
+  const rows = [
+    { name: "Odisha", ...speed.odisha },
+    { name: "India", ...speed.india },
+  ];
+  return (
+    <Panel title="Reported the day they began" aside={<DataBadge simulated={false} />}>
+      <dl className="grid grid-cols-2 gap-4">
+        {rows.map((r) => (
+          <div key={r.name}>
+            <dt className="text-xs text-muted">{r.name}</dt>
+            <dd className="tabular font-display text-[28px] font-medium leading-8 text-ink">{pct(r.same_day, r.with_both_dates)}%</dd>
+            <dd className="mt-1 text-xs text-muted">
+              {r.same_day.toLocaleString("en-IN")} of {r.with_both_dates.toLocaleString("en-IN")}; {pct(r.within_2_days, r.with_both_dates)}% within two days
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-3 text-xs text-muted">
+        Days from each report&apos;s start of outbreak to its date of reporting, 2024 to 2026, where both dates were read. Outbreaks already reach the system fast; Sanket works on what happens after.
+      </p>
+    </Panel>
+  );
+}
 
 type ClassScore = { group: string; label: string; precision: number; recall: number; f1: number; support: number };
 type Metrics = {
@@ -289,7 +317,9 @@ export default function History() {
                     {data.ingest.note}
                   </p>
                 </Panel>
-                <Panel title="By cause group" aside={<DataBadge simulated={false} />}>
+                <div className="min-w-0 space-y-4">
+                  {data.reporting_speed && <ReportingSpeed speed={data.reporting_speed} />}
+                  <Panel title="By cause group" aside={<DataBadge simulated={false} />}>
                   <ul className="space-y-3">
                     {data.by_group.map((g) => (
                       <li key={g.group} className="text-sm">
@@ -304,7 +334,8 @@ export default function History() {
                     ))}
                   </ul>
                   <p className="mt-3 text-xs text-muted">Groups are assigned from the disease named in each report. The mapping is in data/cause_groups.json.</p>
-                </Panel>
+                  </Panel>
+                </div>
               </div>
             </>
           )}

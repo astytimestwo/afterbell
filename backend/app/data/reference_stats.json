@@ -255,6 +255,29 @@
       }
     }
   },
+  "reporting_speed": {
+    "label": "National Centre for Disease Control, weekly outbreak reports (IDSP), week 1 of 2024 to week 38 of 2026",
+    "url": "https://ncdc.mohfw.gov.in/includes/WeeklyOutbreaks.php",
+    "note": "Days from each report's 'date of start of outbreak' to its 'date of reporting', counted over the rows where the parser read both dates. India includes Odisha.",
+    "odisha": {
+      "outbreaks": 521,
+      "with_both_dates": 493,
+      "same_day": 249,
+      "within_1_day": 402,
+      "within_2_days": 451,
+      "over_7_days": 4,
+      "median_days": 0.0
+    },
+    "india": {
+      "outbreaks": 6821,
+      "with_both_dates": 6034,
+      "same_day": 2602,
+      "within_1_day": 4319,
+      "within_2_days": 5081,
+      "over_7_days": 125,
+      "median_days": 1.0
+    }
+  },
   "hostels": {
     "label": "ST & SC Development Department, Odisha, Annual Activity Report 2025-26",
     "url": "https://stsc.odisha.gov.in/sites/default/files/2026-02/Annual%20Activity%20Report%202025-26_0.pdf",

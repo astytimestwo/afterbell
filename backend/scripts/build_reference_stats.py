@@ -8,6 +8,7 @@ District names are normalised through the app's own alias table. Run from the re
 import csv
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,6 +17,7 @@ from app.core.geo import gazetteer, normalise_district  # noqa: E402
 
 REF = ROOT / "app" / "data" / "reference"
 OUT = ROOT / "app" / "data" / "reference_stats.json"
+OUTBREAKS = ROOT / "app" / "data" / "ncdc" / "outbreaks.jsonl"
 
 NCRB_PDF = {
     2018: "https://www.ncrb.gov.in/uploads/nationalcrimerecordsbureau/post/1695990724ADSI-2018-FULL-REPORT-20180.pdf",
@@ -53,6 +55,29 @@ def by_district(rows, name_key, value_fn):
     return dict(sorted(out.items()))
 
 
+def reporting_lag(rows: list[dict]) -> dict:
+    """Days from 'date of start of outbreak' to 'date of reporting', over rows where both dates read cleanly."""
+    lags = []
+    for row in rows:
+        try:
+            days = (date.fromisoformat(row["report_date"]) - date.fromisoformat(row["start_date"])).days
+        except (TypeError, ValueError):
+            continue
+        if days >= 0:
+            lags.append(days)
+    lags.sort()
+    n = len(lags)
+    return {
+        "outbreaks": len(rows),
+        "with_both_dates": n,
+        "same_day": sum(1 for d in lags if d == 0),
+        "within_1_day": sum(1 for d in lags if d <= 1),
+        "within_2_days": sum(1 for d in lags if d <= 2),
+        "over_7_days": sum(1 for d in lags if d > 7),
+        "median_days": (lags[(n - 1) // 2] + lags[n // 2]) / 2 if n else None,
+    }
+
+
 def main() -> None:
     gazetteer()
     census = [r for r in csv.DictReader(open(REF / "census2011_A1_odisha_districts.csv", encoding="utf-8")) if r["level"] == "DISTRICT"]
@@ -72,6 +97,11 @@ def main() -> None:
             "boarders": int(r["boarders_in_SSD_schools"]) + int(r["boarders_in_SME_school_hostels"]),
         },
     )
+
+    outbreaks = [json.loads(line) for line in OUTBREAKS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    odisha_speed = reporting_lag([r for r in outbreaks if r["state"] == "Odisha"])
+    india_speed = reporting_lag(outbreaks)
+    assert odisha_speed["outbreaks"] == 521 and india_speed["outbreaks"] == 6821
 
     data = {
         "_note": "Real reference figures, each read from the source linked beside it and re-opened on 13 December 2026. Built by backend/scripts/build_reference_stats.py from backend/app/data/reference/.",
@@ -115,6 +145,13 @@ def main() -> None:
             "totals": {"fy2023_24": 1150, "fy2024_25": 709},
             "by_district": snakebite,
         },
+        "reporting_speed": {
+            "label": "National Centre for Disease Control, weekly outbreak reports (IDSP), week 1 of 2024 to week 38 of 2026",
+            "url": "https://ncdc.mohfw.gov.in/includes/WeeklyOutbreaks.php",
+            "note": "Days from each report's 'date of start of outbreak' to its 'date of reporting', counted over the rows where the parser read both dates. India includes Odisha.",
+            "odisha": odisha_speed,
+            "india": india_speed,
+        },
         "hostels": {
             "label": "ST & SC Development Department, Odisha, Annual Activity Report 2025-26",
             "url": "https://stsc.odisha.gov.in/sites/default/files/2026-02/Annual%20Activity%20Report%202025-26_0.pdf",
@@ -124,7 +161,7 @@ def main() -> None:
         },
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("wrote", OUT, "hostels", data["hostels"]["totals"])
+    print("wrote", OUT, "hostels", data["hostels"]["totals"], "reporting", odisha_speed, india_speed)
 
 
 if __name__ == "__main__":

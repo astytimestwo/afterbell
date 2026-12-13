@@ -14,6 +14,7 @@ from app.core.geo import gazetteer
 from app.ml import registry
 from app.ml.labels import group_label, group_order
 from app.models.tables import OutbreakHistory
+from app.services import readiness
 
 router = APIRouter(prefix="/api/v1")
 SessionDep = Annotated[Session, Depends(get_session)]
@@ -89,6 +90,8 @@ def history(
             }
             for r in rows[:limit]
         ],
+        # All years, Odisha and India, from the same reports: days from start of outbreak to date of reporting.
+        "reporting_speed": readiness.reference()["reporting_speed"],
         "ingest": {
             "generated_at": report.get("generated_at"),
             "note": "Parsed from the weekly PDF reports. Rows the parser could not read cleanly were left out; see docs/DATA.md.",

@@ -187,6 +187,18 @@ def test_reference_figures_are_served_and_add_up(client):
     assert all(d["population"] for d in summary["districts"])
 
 
+def test_reporting_speed_is_served_and_matches_the_about_text(client):
+    speed = client.get("/api/v1/reference").json()["reporting_speed"]
+    odisha, india = speed["odisha"], speed["india"]
+    assert odisha["outbreaks"] == 521 and odisha["same_day"] <= odisha["within_1_day"] <= odisha["within_2_days"] <= odisha["with_both_dates"]
+    assert client.get("/api/v1/districts/summary").json()["reporting_speed"]["same_day"] == odisha["same_day"]
+    assert client.get("/api/v1/history").json()["reporting_speed"]["india"] == india
+    # The sentence on the About page quotes these counts; it must not drift from the data.
+    fact = next(f for f in client.get("/api/v1/sources").json()["facts"] if f["id"] == "reporting-speed")
+    for n in (odisha["same_day"], odisha["with_both_dates"], odisha["within_2_days"], india["same_day"], india["with_both_dates"], india["within_2_days"]):
+        assert f"{n:,}" in fact["text"]
+
+
 def test_readiness_panels_carry_sourced_facts(client):
     board = client.get("/api/v1/readiness").json()
     balasore = next(r for r in board["districts"] if r["district"] == "Balasore")

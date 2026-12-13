@@ -206,6 +206,17 @@
       ]
     },
     {
+      "id": "reporting-speed",
+      "topic": "What already exists",
+      "text": "In the national weekly outbreak reports from January 2024 to September 2026, Odisha reported 249 of its 493 dated outbreaks on the day they began, and 451 (91%) within two days. Across India the figures are 2,602 of 6,034 on the same day and 5,081 (84%) within two days. Outbreaks already reach the system fast; Sanket works on what happens after the report.",
+      "sources": [
+        {
+          "label": "National Centre for Disease Control, weekly outbreak reports (IDSP)",
+          "url": "https://ncdc.mohfw.gov.in/includes/WeeklyOutbreaks.php"
+        }
+      ]
+    },
+    {
       "id": "sachet",
       "topic": "What already exists",
       "text": "SACHET is the National Disaster Management Authority's alert portal. The alerts on it are issued by national agencies such as the weather and water authorities and by state disaster management authorities. Sanket reads its public feed and cannot publish to it.",
@@ -257,7 +268,7 @@
       "id": "reference",
       "name": "Census, NCRB and other reference figures",
       "kind": "real",
-      "detail": "District population (Census 2011), deaths from illicit liquor and snakebite (NCRB, 2018 to 2024), dialysis centres (Lok Sabha answer, 2026), snakebite deaths by district (Odisha Assembly reply, 2025) and ST and SC hostels by district (2025-26). Read from each source on 13 December 2026; the tables are in backend/app/data/reference.",
+      "detail": "District population (Census 2011), deaths from illicit liquor and snakebite (NCRB, 2018 to 2024), dialysis centres (Lok Sabha answer, 2026), snakebite deaths by district (Odisha Assembly reply, 2025), ST and SC hostels by district (2025-26), and how fast outbreaks are reported (computed from the outbreak reports above). Read from each source on 13 December 2026; the tables are in backend/app/data/reference.",
       "licence": "Government of India and Government of Odisha publications",
       "url": "https://censusindia.gov.in/nada/index.php/catalog/42526"
     },

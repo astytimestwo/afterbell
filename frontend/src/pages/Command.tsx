@@ -15,6 +15,7 @@ type Summary = {
   districts: DistrictSummary[];
   hazards: { key: string; label: string }[];
   key_stock?: Record<string, { item: string; label: string; units_statewide: number; is_simulated: boolean }>;
+  reporting_speed?: { with_both_dates: number; same_day: number; within_2_days: number };
 };
 type IncidentList = { incidents: IncidentSummary[]; now: string };
 
@@ -86,16 +87,17 @@ function IncidentRow({ incident }: { incident: IncidentSummary }) {
 }
 
 /** One figure under the map: what it counts and whether it is real on one small line, the number alone under it. */
-function Stat({ label, value, simulated, to, flag }: { label: string; value: ReactNode; simulated: boolean; to?: string; flag?: string }) {
+function Stat({ label, value, simulated, to, flag, note }: { label: string; value: ReactNode; simulated: boolean; to?: string; flag?: string; note?: string }) {
   const body = (
     <>
       <dt className="flex flex-col items-start gap-1 text-xs text-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2">
         {label}
         <DataBadge simulated={simulated} />
       </dt>
-      <dd className="mt-1 flex items-baseline gap-2">
+      <dd className="mt-1 flex flex-wrap items-baseline gap-x-2">
         <span className={`tabular font-display text-[28px] font-medium leading-8 ${flag ? "text-critical" : "text-ink"}`}>{value}</span>
         {flag && <span className="text-sm font-medium text-critical">{flag}</span>}
+        {note && <span className="whitespace-nowrap text-xs text-muted">{note}</span>}
       </dd>
     </>
   );
@@ -249,6 +251,8 @@ export default function Command() {
   const hazards = summary.data?.hazards ?? [];
   const pickedDistrict = districts.find((d) => d.district === picked) ?? null;
   const antidote = summary.data?.key_stock?.methanol;
+  const speed = summary.data?.reporting_speed;
+  const sameDay = speed && speed.with_both_dates ? Math.round((speed.same_day / speed.with_both_dates) * 100) : null;
   const outbreaks = districts.reduce((sum, d) => sum + (d.history?.outbreaks ?? 0), 0);
   const mostOutbreaks = Math.max(0, ...districts.map((d) => d.history?.outbreaks ?? 0));
   const inForce = alerts.data ? alerts.data.odisha.filter((a) => a.active).length : null;
@@ -351,7 +355,13 @@ export default function Command() {
             <Stat label="Open incidents" value={list.data ? open.length : "–"} simulated />
             <Stat label="Antidote in Odisha" value={antidote ? antidote.units_statewide : "–"} simulated to="/readiness" flag={antidote && antidote.units_statewide === 0 ? "Gap" : undefined} />
             <Stat label="Alerts in force" value={inForce ?? "–"} simulated={false} />
-            <Stat label="Outbreaks since 2024" value={summary.data ? outbreaks : "–"} simulated={false} to="/history" />
+            <Stat
+              label="Outbreaks since 2024"
+              value={summary.data ? outbreaks : "–"}
+              simulated={false}
+              to="/history"
+              note={sameDay !== null ? `${sameDay}% reported same day` : undefined}
+            />
           </dl>
         </section>
 
