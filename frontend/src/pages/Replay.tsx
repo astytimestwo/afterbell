@@ -2,11 +2,11 @@
 // shown (simulated reports run through the real pipeline). The whole replay is one
 // response computed on the server, so it plays with no network after loading.
 
-import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { ChevronLeft, ChevronRight, Info, Pause, Play, RotateCcw, TriangleAlert } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { DataBadge, ModeChip, SeverityTag, SourceLink } from "../components/Badges";
 import { IncidentView } from "../components/IncidentView";
-import { LoadState, Panel } from "../components/Panel";
+import { LoadState } from "../components/Panel";
 import { useApi } from "../lib/api";
 import type { IncidentDetail } from "../lib/types";
 
@@ -72,7 +72,7 @@ const clockFormat = new Intl.DateTimeFormat("en-IN", {
   minute: "2-digit",
   hourCycle: "h23",
 });
-const dayFormat = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short" });
+const dayFormat = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric" });
 const timeFormat = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 const SPEEDS = [
@@ -81,32 +81,16 @@ const SPEEDS = [
   { label: "Fast", ms: 1100 },
 ];
 
-/** A status tile. Its outline follows the provenance rule: dashed for the simulation, solid for what really happened. */
-function Tile({
-  label,
-  value,
-  detail,
-  tone = "plain",
-  simulated,
-}: {
-  label: string;
-  value: string;
-  detail: string;
-  tone?: "plain" | "alarm" | "quiet";
-  simulated: boolean;
-}) {
-  const tones = {
-    plain: "border-line-strong bg-card",
-    alarm: "border-critical bg-critical-soft",
-    quiet: "border-line-strong bg-paper",
-  };
-  return (
-    <div className={`rounded-lg border px-4 py-3 ${simulated ? "border-dashed" : ""} ${tones[tone]}`}>
-      <p className="text-xs text-muted">{label}</p>
-      <p className={`mt-1 font-display text-lg font-medium leading-tight ${tone === "alarm" ? "text-critical" : tone === "quiet" ? "text-muted" : "text-ink"}`}>{value}</p>
-      <p className="mt-1 text-xs leading-snug text-muted">{detail}</p>
-    </div>
-  );
+// The scrubber's thumb is 18 px wide, so its centre runs from 9 px to the width less 9 px; the lane marks use the same run.
+const at = (i: number, n: number) => `calc(9px + (100% - 18px) * ${n > 1 ? i / (n - 1) : 0})`;
+
+/** "Thu, 3 Dec, 06:22" as "Thu 3 Dec, 06:22". */
+function scenarioTime(ms: number): string {
+  return clockFormat.format(ms).replace(/^(\w+),/, "$1");
+}
+
+function simKindLine(frame: Frame): string {
+  return frame.kind === "signal" ? "Simulated report" : `Simulated action${frame.actor ? `, ${frame.actor.toLowerCase()}` : ""}`;
 }
 
 function scrollToCurrent(container: HTMLElement | null) {
@@ -117,6 +101,59 @@ function scrollToCurrent(container: HTMLElement | null) {
     return;
   }
   container.scrollTop = Math.max(0, current.offsetTop - container.clientHeight / 2 + current.clientHeight / 2);
+}
+
+function Sources({ sources }: { sources: { label: string; url: string }[] }) {
+  return (
+    <>
+      {sources.map((source, i) => (
+        <span key={source.url}>
+          {i > 0 ? "; " : ""}
+          <SourceLink href={source.url}>{source.label}</SourceLink>
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** One of the four figures that say where things stand at this moment of the replay. */
+function Tile({ label, simulated, value, detail, alarm = false, quiet = false }: { label: string; simulated: boolean; value: string; detail: ReactNode; alarm?: boolean; quiet?: boolean }) {
+  return (
+    <div className={`flex min-w-0 flex-col gap-2 rounded-[10px] p-4 ${alarm ? "bg-critical-soft" : ""}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-[13px] leading-[18px] text-muted">{label}</span>
+        <DataBadge simulated={simulated} />
+      </div>
+      <p className={`flex items-start gap-1.5 text-[19px] font-[640] leading-6 [font-stretch:87.5%] ${alarm ? "text-critical" : quiet ? "text-faint" : "text-ink"}`}>
+        {alarm && <TriangleAlert size={18} className="mt-[3px] shrink-0" aria-hidden />}
+        {value}
+      </p>
+      <p className="text-[13px] leading-[19px] text-muted">{detail}</p>
+    </div>
+  );
+}
+
+/** The play controls, shared by the player and the compact bar that follows the page down. */
+function Transport({ playing, atEnd, atStart, onPlay, onStep, onRestart, compact = false }: { playing: boolean; atEnd: boolean; atStart: boolean; onPlay: () => void; onStep: (delta: number) => void; onRestart: () => void; compact?: boolean }) {
+  return (
+    <div className="flex items-center gap-2">
+      <button className={`btn btn-accent ${compact ? "btn-sm min-w-[88px]" : "min-w-[104px]"}`} onClick={onPlay}>
+        {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
+        {playing ? "Pause" : atEnd ? "Replay" : "Play"}
+      </button>
+      <button className={`btn btn-quiet !px-2.5 ${compact ? "btn-sm" : ""}`} onClick={() => onStep(-1)} disabled={atStart} aria-label="Previous step">
+        <ChevronLeft size={18} />
+      </button>
+      <button className={`btn btn-quiet !px-2.5 ${compact ? "btn-sm" : ""}`} onClick={() => onStep(1)} disabled={atEnd} aria-label="Next step">
+        <ChevronRight size={18} />
+      </button>
+      {!compact && (
+        <button className="btn btn-ghost !px-2.5" onClick={onRestart} aria-label="Back to the start">
+          <RotateCcw size={18} />
+        </button>
+      )}
+    </div>
+  );
 }
 
 export default function Replay() {
@@ -130,6 +167,8 @@ export default function Replay() {
   const [speed, setSpeed] = useState(1);
   const realRef = useRef<HTMLOListElement>(null);
   const simRef = useRef<HTMLOListElement>(null);
+  const playerRef = useRef<HTMLElement>(null);
+  const [playerInView, setPlayerInView] = useState(true);
 
   const steps = useMemo<Step[]>(() => {
     if (!data) return [];
@@ -139,6 +178,16 @@ export default function Replay() {
     ];
     return merged.sort((a, b) => a.at - b.at || (a.type === "real" ? -1 : 1));
   }, [data]);
+
+  // A day label under the track wherever the day changes, so the uneven spread of the steps can be read.
+  const dayMarks = useMemo(() => {
+    const marks: { index: number; label: string }[] = [];
+    steps.forEach((step, index) => {
+      const label = dayFormat.format(step.at).replace(",", "");
+      if (marks.length === 0 || marks[marks.length - 1].label !== label) marks.push({ index, label });
+    });
+    return marks;
+  }, [steps]);
 
   useEffect(() => {
     if (!playing) return;
@@ -155,7 +204,17 @@ export default function Replay() {
     scrollToCurrent(simRef.current);
   }, [position, data]);
 
-  const current = steps[Math.min(position, Math.max(0, steps.length - 1))];
+  // When the player has scrolled out of view (to read the incident page below), a compact bar keeps the controls at hand.
+  useEffect(() => {
+    const node = playerRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => setPlayerInView(entry.isIntersecting), { rootMargin: "-64px 0px 0px 0px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [data]);
+
+  const n = steps.length;
+  const current = steps[Math.min(position, Math.max(0, n - 1))];
   const nowMs = current?.at ?? 0;
   const framesSoFar = data ? data.frames.filter((f) => new Date(f.at).getTime() <= nowMs) : [];
   const frame = framesSoFar[framesSoFar.length - 1] ?? null;
@@ -165,175 +224,216 @@ export default function Replay() {
   const antidoteReached = antidote ? new Date(antidote.at).getTime() <= nowMs : false;
   const currentRealKey = current?.type === "real" ? current.real.key : null;
   const currentFrameIndex = current?.type === "sim" ? current.frame.index : null;
+  const firstReportStep = steps.findIndex((s) => s.type === "sim");
+  const atEnd = position >= n - 1;
 
   const go = (next: number) => {
     setPlaying(false);
-    setPosition(Math.max(0, Math.min(steps.length - 1, next)));
+    setPosition(Math.max(0, Math.min(n - 1, next)));
+  };
+  const togglePlay = () => {
+    if (atEnd) setPosition(0);
+    setPlaying((v) => !v);
+  };
+  const transport = { playing, atEnd, atStart: position === 0, onPlay: togglePlay, onStep: (d: number) => go(position + d), onRestart: () => go(0) };
+  const timeText = current ? (current.type === "real" && !current.real.time_known ? current.real.when : `${scenarioTime(nowMs)} IST`) : "";
+
+  // A click on a lane jumps to the nearest step.
+  const jumpFromLane = (event: MouseEvent<HTMLDivElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const share = (event.clientX - box.left - 9) / Math.max(1, box.width - 18);
+    go(Math.round(Math.max(0, Math.min(1, share)) * (n - 1)));
   };
 
   return (
     <div>
       <LoadState loading={loading && !data} error={data ? null : error}>
         {data && current && (
-          <div className="space-y-4">
-            <header className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,560px)] xl:items-end">
+          <>
+            <header className="mb-6 grid gap-x-12 gap-y-3 pt-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-end">
               <div>
-                <h1 className="text-2xl font-medium sm:text-[28px]">Replay: {data.title.replace(/^The /, "the ")}</h1>
-                <p className="mt-1 text-base text-muted">{data.subtitle}: what happened, beside what Sanket would have shown from the first three reports</p>
+                <h1 className="text-[32px] leading-[1.05] font-[640] sm:text-[40px]">{data.title}, replayed</h1>
+                <p className="mt-3 max-w-[62ch] text-[17px] leading-7 text-muted">
+                  {data.subtitle}. What happened, beside what Sanket would have shown from the first three reports.
+                </p>
               </div>
-              <p className="rounded-lg border border-line-strong bg-card px-4 py-3 text-sm font-medium leading-relaxed text-ink" role="note">
-                {data.claim}
+              {/* What the replay claims, and what it does not. Quiet, but on the first screen. */}
+              <p className="flex gap-2.5 text-[14px] leading-[21px] text-muted" role="note">
+                <Info size={18} className="mt-0.5 shrink-0 text-faint" aria-hidden />
+                <span>{data.claim}</span>
               </p>
             </header>
 
-            {/* Player: steps through both tracks in time order. */}
-            {/* Sticky under the top bar from tablet width up; on a phone the wrapped player would cover a third of the screen. */}
-            <section className="rounded-lg border border-line-strong bg-card px-4 py-3 md:sticky md:top-14 md:z-[900]" aria-label="Replay controls">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-                <div className="flex items-center gap-2">
-                  <button
-                    className="btn btn-accent min-w-[92px]"
-                    onClick={() => {
-                      if (position >= steps.length - 1) setPosition(0);
-                      setPlaying((v) => !v);
-                    }}
-                  >
-                    {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
-                    {playing ? "Pause" : position >= steps.length - 1 ? "Replay" : "Play"}
-                  </button>
-                  <button className="btn btn-quiet !px-2" onClick={() => go(position - 1)} disabled={position === 0} aria-label="Previous step">
-                    <ChevronLeft size={16} />
-                  </button>
-                  <button className="btn btn-quiet !px-2" onClick={() => go(position + 1)} disabled={position >= steps.length - 1} aria-label="Next step">
-                    <ChevronRight size={16} />
-                  </button>
-                  <button className="btn btn-quiet !px-2" onClick={() => go(0)} aria-label="Back to the start">
-                    <RotateCcw size={16} />
-                  </button>
+            {/* The player: the one instrument on this page. Two lanes over one track, a filled dot for each real event and a
+                hatched square for each simulated step, then the moment itself, large, as a caption. */}
+            <section ref={playerRef} className="night rounded-[20px] p-5 sm:p-6" aria-label="Replay controls">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Transport {...transport} />
+                <p className="figure order-first w-full min-w-0 text-[30px] leading-8 text-ink sm:order-none sm:w-auto sm:flex-1 sm:text-[36px] sm:leading-9" aria-live="off">
+                  {timeText}
+                </p>
+                <div className="flex items-center gap-4">
+                  <span className="tabular whitespace-nowrap text-sm text-muted">
+                    Step {position + 1} of {n}
+                  </span>
+                  <div className="flex gap-1" role="group" aria-label="Speed">
+                    {SPEEDS.map((s, i) => (
+                      <button key={s.label} className="seg !px-2.5 !py-1 !text-[13px]" aria-pressed={speed === i} onClick={() => setSpeed(i)}>
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="min-w-[220px] flex-1">
+              </div>
+
+              <div className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4">
+                {/* The lanes are a picture of the track; the slider under them is the control. */}
+                <span className="text-[13px] leading-5 text-muted">What happened</span>
+                <div className="relative h-5 cursor-pointer" onClick={jumpFromLane} aria-hidden>
+                  <span className="absolute inset-x-[9px] top-1/2 h-px -translate-y-1/2 bg-line" />
+                  {steps.map((step, i) =>
+                    step.type === "real" ? (
+                      <span
+                        key={`r${i}`}
+                        className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full ${i === position ? "h-3.5 w-3.5 bg-accent ring-4 ring-accent-soft" : i < position ? "h-2.5 w-2.5 bg-ink" : "h-2.5 w-2.5 bg-faint opacity-50"}`}
+                        style={{ left: at(i, n) }}
+                      />
+                    ) : null,
+                  )}
+                </div>
+                <span className="text-[13px] leading-5 text-muted">With Sanket</span>
+                <div className="relative h-5 cursor-pointer" onClick={jumpFromLane} aria-hidden>
+                  <span className="absolute inset-x-[9px] top-1/2 h-px -translate-y-1/2 bg-line" />
+                  {steps.map((step, i) =>
+                    step.type === "sim" ? (
+                      <span
+                        key={`s${i}`}
+                        className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[3px] ${i === position ? "h-3.5 w-3.5 text-accent ring-4 ring-accent-soft" : i < position ? "h-2.5 w-2.5 text-ink" : "h-2.5 w-2.5 text-faint opacity-50"}`}
+                        style={{ left: at(i, n), background: "repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 3.5px)", boxShadow: "inset 0 0 0 1.5px currentColor" }}
+                      />
+                    ) : null,
+                  )}
+                </div>
+                <span />
+                <div className="mt-2">
                   <input
                     type="range"
                     min={0}
-                    max={steps.length - 1}
+                    max={n - 1}
                     value={position}
                     onChange={(e) => go(Number(e.target.value))}
-                    className="scrubber"
-                    style={{ "--p": `${steps.length > 1 ? (position / (steps.length - 1)) * 100 : 0}%` } as CSSProperties}
+                    className="scrubber block"
+                    style={{ "--p": `${n > 1 ? (position / (n - 1)) * 100 : 0}%` } as CSSProperties}
                     aria-label="Scrub through the replay"
-                    aria-valuetext={`Step ${position + 1} of ${steps.length}, ${clockFormat.format(nowMs)}`}
+                    aria-valuetext={`Step ${position + 1} of ${n}, ${timeText}`}
                   />
-                  {/* Every step under the track, lined up with the thumb: a filled dot is a real event, a hollow one a simulated step. */}
-                  <div className="relative h-2" aria-hidden>
-                    {steps.map((step, i) => {
-                      const reached = i <= position;
-                      const tone =
-                        i === position
-                          ? step.type === "real"
-                            ? "bg-ink outline outline-2 outline-offset-2 outline-line-strong"
-                            : "border-2 border-ink bg-card"
-                          : step.type === "real"
-                            ? reached
-                              ? "bg-ink"
-                              : "bg-line-strong"
-                            : `border bg-card ${reached ? "border-ink" : "border-line-strong"}`;
-                      return (
-                        <span
-                          key={`${step.type}-${i}`}
-                          className={`absolute top-0 h-2 w-2 -translate-x-1/2 rounded-full ${tone}`}
-                          style={{ left: `calc(8px + (100% - 16px) * ${steps.length > 1 ? i / (steps.length - 1) : 0})` }}
-                        />
-                      );
-                    })}
-                  </div>
-                  <div className="mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted">
-                    <span>{dayFormat.format(steps[0].at)}</span>
-                    <span className="order-3 flex w-full flex-wrap items-center gap-x-3 sm:order-none sm:w-auto">
-                      <span className="inline-flex items-center gap-1">
-                        <span className="h-2 w-2 rounded-full bg-ink" aria-hidden />
-                        Real event
+                  {/* Day labels where the day changes. On a phone only the first and last fit. */}
+                  <div className="relative mt-1 h-4 text-[12px] leading-4 text-faint" aria-hidden>
+                    {dayMarks.map((mark, k) => (
+                      <span
+                        key={mark.label}
+                        className={`absolute whitespace-nowrap ${k === 0 ? "" : k === dayMarks.length - 1 ? "-translate-x-full" : "-translate-x-1/2 max-md:hidden"}`}
+                        style={{ left: k === dayMarks.length - 1 ? `calc(${at(mark.index, n)} + 9px)` : k === 0 ? 0 : at(mark.index, n) }}
+                      >
+                        {mark.label}
                       </span>
-                      <span className="inline-flex items-center gap-1">
-                        <span className="h-2 w-2 rounded-full border border-ink" aria-hidden />
-                        Simulated step
-                      </span>
-                      <span className="tabular text-ink">
-                        Step {position + 1} of {steps.length}
-                      </span>
-                    </span>
-                    <span>{dayFormat.format(steps[steps.length - 1].at)}</span>
-                  </div>
-                </div>
-                <div className="sm:text-right">
-                  <p className="text-xs text-muted">Scenario time</p>
-                  <p className="tabular font-display text-lg font-medium leading-tight text-ink">
-                    {current.type === "real" && !current.real.time_known ? current.real.when : `${clockFormat.format(nowMs)} IST`}
-                  </p>
-                </div>
-                <label className="flex items-center gap-2 text-xs text-muted">
-                  Speed
-                  <select className="rounded-md border border-line-strong bg-card px-2 py-1 text-sm text-ink" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
-                    {SPEEDS.map((s, i) => (
-                      <option key={s.label} value={i}>
-                        {s.label}
-                      </option>
                     ))}
-                  </select>
-                </label>
+                  </div>
+                </div>
+              </div>
+
+              {/* The moment, as a caption. */}
+              <div className="mt-6 border-t border-line pt-5" aria-live="polite">
+                {current.type === "real" ? (
+                  <>
+                    <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
+                      <DataBadge simulated={false} />
+                      <span>What happened, {current.real.when}</span>
+                    </p>
+                    <p className="mt-2 max-w-[70ch] text-[20px] leading-[29px] text-ink sm:text-[22px] sm:leading-8">{current.real.text}</p>
+                    <p className="mt-2 text-[13px] text-muted">
+                      Source: <Sources sources={current.real.sources} />
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
+                      <DataBadge simulated />
+                      <span>
+                        With Sanket, {timeFormat.format(current.at)}. {simKindLine(current.frame)}
+                      </span>
+                    </p>
+                    <p className="mt-2 max-w-[70ch] text-[20px] font-[620] leading-[29px] text-ink [font-stretch:87.5%] sm:text-[22px] sm:leading-8">{current.frame.title}</p>
+                    {current.frame.kind === "signal" && current.frame.info.text && (
+                      <p className="mt-2 max-w-[70ch] text-[15px] leading-6 text-muted">&ldquo;{current.frame.info.text}&rdquo;</p>
+                    )}
+                  </>
+                )}
               </div>
             </section>
 
-            {/* Where things stand at this moment of the replay. */}
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {/* Where things stand at this moment: four equal figures in one sheet. */}
+            <section className="mt-6 grid gap-1 rounded-[14px] border border-line bg-card p-1 sm:grid-cols-2 xl:grid-cols-4" aria-label="At this moment">
               <Tile
-                label="Incident in Sanket (simulation)"
+                label="Incident in Sanket"
+                simulated
                 value={incident ? `${incident.severity_label}: suspected methanol` : "Not opened yet"}
                 detail={
                   incident
                     ? `Opened ${timeFormat.format(new Date(incident.opened_at))} on 3 Dec by a rule. ${incident.signals.length} report${incident.signals.length === 1 ? "" : "s"} joined, ${incident.total_ill} ill, ${incident.total_deaths} dead.`
                     : "No report has reached the hub"
                 }
-                tone={incident ? "plain" : "quiet"}
-                simulated
+                quiet={!incident}
               />
               <Tile
-                label="Antidote stock in Odisha (simulated stock, real fact)"
+                label="Antidote stock in Odisha"
+                simulated
                 value={incident ? "0 units. None in the state" : "Not checked yet"}
                 detail={
                   incident
-                    ? `Visible on the readiness panel from ${timeFormat.format(new Date(data.milestones.gap_visible_at ?? incident.opened_at))} on 3 Dec, with an out-of-state request task.`
+                    ? `Simulated stock that matches the real fact. Visible on the readiness panel from ${timeFormat.format(new Date(data.milestones.gap_visible_at ?? incident.opened_at))} on 3 Dec, with an out-of-state request task.`
                     : "The readiness check runs when an incident opens"
                 }
-                tone={incident ? "alarm" : "quiet"}
-                simulated
+                alarm={Boolean(incident)}
+                quiet={!incident}
               />
               <Tile
-                label="Recall list (synthetic people)"
+                label="Recall list"
+                simulated
                 value={incident && incident.recall.total > 0 ? `${incident.recall.total} people listed` : "Empty"}
                 detail={
                   incident && incident.recall.total > 0
-                    ? `${incident.recall.by_status.contacted ?? 0} contacted, ${incident.recall.by_status.at_hospital ?? 0} at hospital, ${incident.recall.by_status.not_contacted ?? 0} not yet contacted.`
+                    ? `Synthetic people. ${incident.recall.by_status.contacted ?? 0} contacted, ${incident.recall.by_status.at_hospital ?? 0} at hospital, ${incident.recall.by_status.not_contacted ?? 0} not yet contacted.`
                     : "Everyone who drank from the same source, including people who feel well"
                 }
-                tone={incident && incident.recall.total > 0 ? "plain" : "quiet"}
-                simulated
+                quiet={!(incident && incident.recall.total > 0)}
               />
               <Tile
-                label="What happened: antidote (real)"
+                label="The antidote, in reality"
+                simulated={false}
                 value={antidoteReached ? "Brought in from outside the state" : "Not in Odisha"}
                 detail={
-                  antidoteReached && antidote
-                    ? `${antidote.when}. Sources: ${antidote.sources.map((s) => s.label).join(", ")}.`
-                    : "Fomepizole was not available in the state. Sources: OTV, New Indian Express."
+                  antidoteReached && antidote ? (
+                    <>
+                      {antidote.when}. Sources: <Sources sources={antidote.sources} />.
+                    </>
+                  ) : (
+                    "Fomepizole was not available in the state. Sources: OTV, New Indian Express."
+                  )
                 }
-                tone={antidoteReached ? "plain" : "quiet"}
-                simulated={false}
               />
-            </div>
+            </section>
 
-            <div className="grid gap-4 lg:grid-cols-2">
-              <Panel title="What happened" aside={<DataBadge simulated={false} />} bodyClassName="">
-                <ol ref={realRef} className="relative max-h-[420px] divide-y divide-line overflow-auto">
+            {/* The two tracks in full, side by side: two equal sheets. The simulated one wears the hatch on its title row. */}
+            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+              <section className="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-line bg-card" aria-labelledby="real-track">
+                <header className="flex items-center justify-between gap-3 px-5 py-3.5">
+                  <h2 id="real-track" className="text-[17px] leading-6">
+                    What happened
+                  </h2>
+                  <DataBadge simulated={false} />
+                </header>
+                <ol ref={realRef} className="relative max-h-[440px] flex-1 overflow-auto px-2 pb-2">
                   {data.real_track.map((event) => {
                     const reached = new Date(event.at).getTime() <= nowMs;
                     const isCurrent = event.key === currentRealKey;
@@ -341,28 +441,28 @@ export default function Replay() {
                       <li
                         key={event.key}
                         data-current={isCurrent}
-                        className={`border-l-[3px] px-4 py-3 ${isCurrent ? "border-l-ink bg-raised" : reached ? "border-l-navy-500" : "border-l-transparent [&>p]:!text-muted"}`}
+                        className={`rounded-r-[10px] border-l-[3px] px-3 py-3 ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-ink" : "border-l-transparent opacity-60"}`}
                       >
-                        <p className="text-xs font-medium text-ink">{event.when}</p>
-                        <p className="mt-1 text-sm leading-snug text-ink">{event.text}</p>
-                        <p className="mt-1 text-xs text-muted">
-                          Source:{" "}
-                          {event.sources.map((source, i) => (
-                            <span key={source.url}>
-                              {i > 0 ? "; " : ""}
-                              <SourceLink href={source.url}>{source.label}</SourceLink>
-                            </span>
-                          ))}
+                        <p className="text-[13px] font-semibold text-ink">{event.when}</p>
+                        <p className="mt-1 text-[15px] leading-[23px] text-ink">{event.text}</p>
+                        <p className="mt-1 text-[13px] text-muted">
+                          Source: <Sources sources={event.sources} />
                         </p>
                       </li>
                     );
                   })}
                 </ol>
-                <p className="border-t border-line px-4 py-3 text-xs text-muted">{data.death_count_note}</p>
-              </Panel>
+                <p className="border-t border-line px-5 py-3 text-[13px] leading-5 text-muted">{data.death_count_note}</p>
+              </section>
 
-              <Panel title="With Sanket (simulation)" aside={<DataBadge simulated />} bodyClassName="">
-                <ol ref={simRef} className="relative max-h-[420px] divide-y divide-line overflow-auto">
+              <section className="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-line bg-card" aria-labelledby="sim-track">
+                <header className="hatch flex items-center justify-between gap-3 px-5 py-3.5">
+                  <h2 id="sim-track" className="text-[17px] leading-6">
+                    With Sanket
+                  </h2>
+                  <DataBadge simulated />
+                </header>
+                <ol ref={simRef} className="relative max-h-[440px] flex-1 overflow-auto px-2 pb-2">
                   {data.frames.map((f) => {
                     const reached = new Date(f.at).getTime() <= nowMs;
                     const isCurrent = f.index === currentFrameIndex;
@@ -370,59 +470,79 @@ export default function Replay() {
                       <li
                         key={f.index}
                         data-current={isCurrent}
-                        className={`border-l-[3px] border-dashed px-4 py-3 ${isCurrent ? "border-l-ink bg-raised" : reached ? "border-l-muted" : "border-l-transparent [&>p]:!text-muted [&_span]:!text-muted"}`}
+                        className={`rounded-r-[10px] border-l-[3px] px-3 py-3 ${isCurrent ? "border-l-accent bg-accent-soft" : reached ? "border-l-navy-500" : "border-l-transparent opacity-60"}`}
                       >
-                        <p className="text-xs font-medium text-ink">
-                          Thu 3 Dec, {timeFormat.format(new Date(f.at))}
-                          <span className="ml-2 font-normal text-muted">
-                            {f.kind === "signal" ? "Simulated report" : `Simulated action${f.actor ? `, ${f.actor.toLowerCase()}` : ""}`}
-                          </span>
+                        <p className="text-[13px] text-muted">
+                          <span className="font-semibold text-ink">Thu 3 Dec, {timeFormat.format(new Date(f.at))}</span> {simKindLine(f)}
                         </p>
-                        <p className="mt-1 text-sm font-medium leading-snug text-ink">{f.title}</p>
+                        <p className="mt-1 text-[15px] font-semibold leading-[22px] text-ink">{f.title}</p>
                         {f.kind === "signal" && f.info.text && (
                           <>
-                            <p className="mt-1 border-l-2 border-line-strong pl-3 text-sm leading-snug text-ink">{f.info.text}</p>
+                            <p className="mt-2 rounded-[8px] bg-raised px-3 py-2 text-[14px] leading-[21px] text-ink">{f.info.text}</p>
                             {reached && f.info.read && (
-                              <p className="mt-2 text-xs leading-snug text-muted">
+                              <p className="mt-2 text-[13px] leading-5 text-muted">
                                 Read by rules: {f.info.read.number_ill ?? "count not stated"} ill
                                 {f.info.read.deaths ? `, ${f.info.read.deaths} dead` : ""}, {f.info.read.exposure.replace(/_/g, " ")} exposure,{" "}
                                 {f.info.read.symptoms.join(", ").toLowerCase()}. Place: {f.info.read.place}.
                               </p>
                             )}
                             {reached && f.info.rule && (
-                              <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                              <p className="mt-2 flex flex-wrap items-center gap-2 text-[13px]">
                                 {f.info.incident_created && <SeverityTag severity="critical" />}
-                                <span className="font-medium text-ink">
+                                <span className="font-semibold text-ink">
                                   {f.info.incident_created ? `Rule fired: ${f.info.rule}. Incident opened.` : "Joined the open incident (neighbouring block, within 24 hours)."}
                                 </span>
                               </p>
                             )}
                           </>
                         )}
-                        {f.info.skipped && <p className="mt-1 text-xs text-muted">{f.info.skipped}</p>}
+                        {f.info.skipped && <p className="mt-1 text-[13px] text-muted">{f.info.skipped}</p>}
                       </li>
                     );
                   })}
                 </ol>
-                <p className="border-t border-line px-4 py-3 text-xs text-muted">{data.simulated_note}</p>
-              </Panel>
+                <p className="border-t border-line px-5 py-3 text-[13px] leading-5 text-muted">{data.simulated_note}</p>
+              </section>
             </div>
 
-            <section aria-label="The incident as the operator would see it">
-              <div className="mb-3 flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-medium">The incident page at this moment</h2>
+            <section className="mt-12" aria-labelledby="incident-now">
+              <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <h2 id="incident-now" className="text-[24px] leading-8">
+                  The incident page at this moment
+                </h2>
                 <DataBadge simulated />
                 {incident && nowMs > simEndMs && <ModeChip>The simulation ends at {timeFormat.format(simEndMs)} on 3 Dec. Shown as it stood then.</ModeChip>}
               </div>
               {incident ? (
                 <IncidentView data={incident} replayNowMs={Math.min(nowMs, simEndMs)} capByAlert={data.cap_by_alert} signedOutHint={false} />
               ) : (
-                <p className="rounded-lg border border-line bg-card px-4 py-6 text-sm text-muted">
-                  No incident yet. Press Play, or step forward to 06:10 on 3 December, when the first simulated report arrives.
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-line bg-card px-5 py-5">
+                  <p className="text-[15px] text-muted">No incident yet. The first simulated report reaches the hub at 06:10 on 3 December.</p>
+                  {firstReportStep >= 0 && (
+                    <button className="btn btn-primary" onClick={() => go(firstReportStep)}>
+                      Jump to the first report
+                    </button>
+                  )}
+                </div>
               )}
             </section>
-          </div>
+
+            {/* The compact bar: shown only while the player is off screen. */}
+            {!playerInView && (
+              <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1050] flex justify-center px-4 lg:bottom-12">
+                <section
+                  className="night pointer-events-auto flex w-full max-w-[640px] items-center gap-4 rounded-[14px] px-3 py-2 shadow-[0_18px_48px_rgb(20_33_61/0.35)]"
+                  aria-label="Replay controls, compact"
+                >
+                  <Transport {...transport} compact />
+                  <p className="figure min-w-0 flex-1 truncate text-[20px] leading-6 text-ink">{timeText}</p>
+                  <span className="tabular hidden whitespace-nowrap text-[13px] text-muted sm:inline">
+                    {position + 1} of {n}
+                  </span>
+                </section>
+              </div>
+            )}
+          </>
         )}
       </LoadState>
     </div>
