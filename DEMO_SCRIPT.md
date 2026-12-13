@@ -25,7 +25,6 @@ Say the numbers only as they appear on screen. Every figure below was checked ag
 
 | Not ready | What to do |
 |---|---|
-| No Adaption model | Shot 3: say only the baseline number. The History screen says the Adaption model is not evaluated yet. |
 | The official feed is unreachable | The panel says "Cached at" with the time. Say that instead of "live". |
 
 ## Lines not to say

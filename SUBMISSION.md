@@ -43,17 +43,13 @@ Other teams built one app for one hazard. Sanket is the switchboard between thos
 
 ## Technologies we used
 
-Python, FastAPI, SQLModel, SQLite, pydantic, httpx, defusedxml, React, TypeScript, Vite, Tailwind CSS, an SVG district map drawn from DataMeet boundaries, scikit-learn (training only), pdfplumber (reading the outbreak reports), Docker, CAP 1.2 (OASIS Common Alerting Protocol), Adaption.
+Python, FastAPI, SQLModel, SQLite, pydantic, httpx, defusedxml, React, TypeScript, Vite, Tailwind CSS, an SVG district map drawn from DataMeet boundaries, scikit-learn (training only), pdfplumber (reading the outbreak reports), Docker, CAP 1.2 (OASIS Common Alerting Protocol).
 
 Data: NCDC weekly outbreak reports, SACHET (National Disaster Management Authority) alert feed, OpenStreetMap, DataMeet district boundaries.
 
 ## Sponsor tracks
 
-Each paragraph says what is built and what still depends on a key. Update the last sentence of each once the keys are in and it has run for real.
-
-### Adaption
-
-Our likely-cause model suggests a cause group for an outbreak from what is known before lab results. We built the dataset from 6,821 real outbreaks in India's national weekly reports, with lab-result sentences and disease names removed so the model cannot read the diagnosis, and a split by time. The scikit-learn baseline scores 73.1% accuracy and macro-F1 0.570 on 1,378 held-out outbreaks. The same data is exported as 5,443 prompt and completion pairs for Adaption's AutoScientist, and a script scores the Adaption-trained adapter on the same held-out rows with the same code, so the two models are shown side by side on the History screen. State today: dataset, steps and scoring are ready (docs/ADAPTION.md); the Adaption model has not been trained yet.
+Sanket is entered for ArgosX only. The team did not set up Prune, Gnani or Adaption, so the submitted build reads reports with keyword rules, has voice off and uses its own baseline model. Clients for those tools are in the code and tested against fakes, but none ran against the real service, so none is claimed.
 
 ### ArgosX
 

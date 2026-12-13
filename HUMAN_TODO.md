@@ -21,7 +21,7 @@ Set these as environment variables on the host, then redeploy. Tell Claude when 
 |---|---|---|---|
 | 5 | ~~Prune~~: skipped by the team on 13 December 2026 | | The submitted build reads reports with keyword rules and the UI says "Rule-based mode". |
 | 6 | ~~Prune check on the Audit screen~~: skipped with it | | |
-| 7 | Adaption: every teammate signs up through the hackathon referral link, then follow [docs/ADAPTION.md](docs/ADAPTION.md) | `ADAPTION_API_KEY` (in your shell only) | The History screen shows only the baseline numbers. |
+| 7 | ~~Adaption~~: skipped by the team on 13 December 2026 | | The History screen shows only the baseline numbers. |
 | 8 | ~~Gnani~~: skipped by the team on 13 December 2026 | | The briefing is text only and the UI says voice is off. |
 | 9 | ~~Gnani check of "Play the briefing"~~: skipped with it | | |
 | 10 | ArgosX: sign up, scan the live URL | | Paste the findings to Claude. Record the score in [docs/SECURITY.md](docs/SECURITY.md). |

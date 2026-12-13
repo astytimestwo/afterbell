@@ -248,18 +248,17 @@ function MetricsCard({ data }: { data: MetricsData }) {
         </div>
       </details>
 
-      <div className="grid gap-3 border-t border-line pt-3 text-sm sm:grid-cols-2">
-        <div>
-          <p className="font-medium text-ink">Adaption model</p>
-          {data.adaption && data.adaption.accuracy !== undefined ? (
+      <div className={`grid gap-3 border-t border-line pt-3 text-sm ${data.adaption?.accuracy !== undefined ? "sm:grid-cols-2" : ""}`}>
+        {/* Shown only once a second model has been scored; the submitted build has none. */}
+        {data.adaption && data.adaption.accuracy !== undefined && (
+          <div>
+            <p className="font-medium text-ink">Adaption model</p>
             <p className="text-ink">
               Accuracy {pct(data.adaption.accuracy)}, macro-F1 {data.adaption.macro_f1?.toFixed(3)} on the same {data.adaption.n_test} held-out outbreaks.
               {data.adaption.model ? ` ${data.adaption.model}.` : ""}
             </p>
-          ) : (
-            <p className="text-muted">{data.adaption_note}</p>
-          )}
-        </div>
+          </div>
+        )}
         <div>
           <p className="font-medium text-ink">What the model does not cover</p>
           <p className="text-muted">{data.rules_note}</p>
