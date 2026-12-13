@@ -260,6 +260,15 @@
     box-shadow: inset 2px 0 0 var(--color-ink);
   }
 
+  /* What floats on the wall map (layers, key, a picked district): no border, so the map stays the one framed thing;
+     a tint of the page and a slight blur keep it legible over the graticule. */
+  .plate {
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--color-paper) 84%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
   /* The replay scrubber: a hairline track that fills up to the step, with the thumb at "now".
      The fill length comes from --p, set on the element by the page. */
   .scrubber {
