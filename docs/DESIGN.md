@@ -56,6 +56,22 @@ half, empty) and the word. Never colour alone.
 | `seg` | a choice among a few (`aria-pressed` or `aria-selected`) |
 | `link` | inline links |
 
+## Focus: lead with one thing, fold the rest
+
+A screen leads with one thing in its first view (the map, the replay stage, a form, a list of tasks). Under it sit a
+few groups, each folded to a title and one key fact. Reading is offered, never pushed:
+
+| Kit (`components/Focus.tsx`) | Use |
+|---|---|
+| `ReadingGroup` | a folded group: title, one key fact, chevron. `variant="inline"` inside a sheet |
+| `Tabs`, `TabPanel` | one panel at a time on a dense record (the incident page) |
+| `InfoTip` | one or two sentences behind a small "i" button |
+| `CountUp` | every big number runs to its value, so a change is seen |
+
+Motion answers a change or marks the one entrance of a screen: `rise` (staggered with `--i`), `caption-in`, `fade-in`,
+`pop`, `ring-out` (a value that just changed), `grow` (a bar drawing itself). The map's pulse is the only loop.
+Everything stops under reduced motion.
+
 ## Words
 
 Name things by what the user does. One sentence of lead per page at most. An explanation that only a curious reader
