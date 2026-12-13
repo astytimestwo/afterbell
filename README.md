@@ -25,7 +25,7 @@ Other tools handle one hazard for one kind of user. Sanket is the switchboard be
 5. **Drafts the public alert in the official format.** English, Hindi and Odia text plus a CAP 1.2 file, always with status `Exercise`. Nothing is sent.
 6. **Replays a real event.** The Simulia timeline, with sources, beside what Sanket would have shown from the first three reports.
 
-![The Simulia replay: real events on the left, simulated reports on the right](docs/img/replay.png)
+![The Simulia replay: the moment as a caption, where things stand on a small board, and the real and simulated steps on one timeline](docs/img/replay.png)
 
 The replay is exact about its claim: it shows that the antidote gap and the recall list would have been visible within minutes of the first reports. It does not claim that the antidote would have arrived sooner or that lives would have been saved.
 
