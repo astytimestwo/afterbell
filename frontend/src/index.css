@@ -1,55 +1,92 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/anek-odia/wdth.css";
+@import "@fontsource-variable/anek-devanagari/wdth.css";
 
-/* Dark control room. The screen is a night-shift operations wall: near-black navy
-   surfaces, warm white text, and one orange marker for what needs action. The map of
-   Odisha and the incident clock are the two bright things; everything else stays quiet.
-   Outlines mean provenance only: a solid line is real data, a dashed line is simulated. */
+/* Paper and instruments.
+   The app is printed paper: warm white, navy ink, and a hairline only where a group needs one.
+   Live instruments (the wall map, an incident's clock, the replay player) are navy glass set into the paper:
+   put `night` on their container and every colour token flips for what is inside, so a component looks right in both.
+   Provenance has its own grammar: a filled dot means real, a hatched square (and a hatched ground) means simulated.
+   Type is one family in three scripts, Anek (Latin, Odia, Devanagari), so an alert reads alike in English, Hindi and Odia.
+   Its width axis gives clocks and figures a condensed cut, like a departure board. See docs/DESIGN.md. */
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-sans: "Anek Latin Variable", "Anek Odia Variable", "Anek Devanagari Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anek Latin Variable", "Anek Odia Variable", "Anek Devanagari Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Surfaces, darkest first. The brand navy is the raised step. */
-  --color-paper: #080c17;
-  --color-card: #0e1525;
-  --color-raised: #14213d;
-  --color-line: rgba(226, 232, 246, 0.1);
-  --color-line-strong: rgba(226, 232, 246, 0.22);
+  /* Surfaces: the page, a sheet laid on it, and a tint for chosen or pressed things. */
+  --color-paper: #fbfaf6;
+  --color-card: #ffffff;
+  --color-raised: #f1efe7;
+  --color-line: rgb(20 33 61 / 0.11);
+  --color-line-strong: rgb(20 33 61 / 0.22);
 
-  /* Three text roles. */
-  --color-ink: #f3f1ea;
-  --color-muted: #a7b0c4;
-  --color-faint: #8d98b0;
+  /* Three text roles. Faint still clears 4.5:1 on paper and on a sheet. */
+  --color-ink: #14213d;
+  --color-muted: #46526e;
+  --color-faint: #646e89;
 
-  /* The navy scale, re-pitched for a dark page: fills, rules and mid tones. */
   --color-navy: #14213d;
-  --color-navy-800: #111b31;
-  --color-navy-700: #1c2b4d;
-  --color-navy-500: #8794b0;
-  --color-navy-200: rgba(226, 232, 246, 0.24);
-  --color-navy-100: #c9d0de;
-  --color-navy-50: #14213d;
+  --color-navy-800: #1a2846;
+  --color-navy-700: #2b3b60;
+  --color-navy-500: #6b7a9c;
+  --color-navy-200: rgb(20 33 61 / 0.22);
+  --color-navy-100: #d5dae5;
+  --color-navy-50: #eef0f5;
 
+  /* The signal: what is live or next. A running second, the playhead, the next stage of a clock. */
   --color-accent: #e8833a;
-  --color-accent-ink: #f5a05c;
-  --color-accent-soft: rgba(232, 131, 58, 0.16);
+  --color-accent-ink: #a84f10;
+  --color-accent-soft: rgb(232 131 58 / 0.14);
 
   /* Status tones, always shown with a word and an icon as well. */
-  --color-critical: #ff7468;
-  --color-critical-soft: rgba(255, 116, 104, 0.14);
-  --color-high: #ffb259;
-  --color-high-soft: rgba(255, 178, 89, 0.14);
-  --color-moderate: #e6d46a;
-  --color-moderate-soft: rgba(230, 212, 106, 0.12);
-  --color-low: #9fb0d0;
-  --color-low-soft: rgba(159, 176, 208, 0.14);
-  --color-ok: #5ad6a0;
-  --color-ok-soft: rgba(90, 214, 160, 0.13);
+  --color-critical: #b3261e;
+  --color-critical-soft: #fbe4e1;
+  --color-high: #8f5200;
+  --color-high-soft: #fcebd2;
+  --color-moderate: #6e5d00;
+  --color-moderate-soft: #f5edc6;
+  --color-low: #3d5a8a;
+  --color-low-soft: #e4eaf4;
+  --color-ok: #1f6e4e;
+  --color-ok-soft: #dcefe5;
 
   /* One easing curve and one short duration for every hover and press. */
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   --default-transition-duration: 150ms;
+}
+
+/* An instrument set into the page. Everything inside reads the night values of the same tokens. */
+.night {
+  --color-paper: #0e1930;
+  --color-card: #16233f;
+  --color-raised: #1f2f50;
+  --color-line: rgb(226 232 246 / 0.11);
+  --color-line-strong: rgb(226 232 246 / 0.24);
+  --color-ink: #f3f1ea;
+  --color-muted: #b0b9cd;
+  --color-faint: #929db5;
+  --color-navy-800: #111b31;
+  --color-navy-700: #1c2b4d;
+  --color-navy-500: #8794b0;
+  --color-navy-200: rgb(226 232 246 / 0.24);
+  --color-navy-100: #c9d0de;
+  --color-navy-50: #1c2b4d;
+  --color-accent-ink: #f5a05c;
+  --color-accent-soft: rgb(232 131 58 / 0.18);
+  --color-critical: #ff7a6e;
+  --color-critical-soft: rgb(255 122 110 / 0.16);
+  --color-high: #ffb259;
+  --color-high-soft: rgb(255 178 89 / 0.15);
+  --color-moderate: #e6d46a;
+  --color-moderate-soft: rgb(230 212 106 / 0.13);
+  --color-low: #9fb0d0;
+  --color-low-soft: rgb(159 176 208 / 0.15);
+  --color-ok: #5ad6a0;
+  --color-ok-soft: rgb(90 214 160 / 0.14);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  color-scheme: dark;
 }
 
 @layer base {
@@ -57,41 +94,47 @@
     font-family: var(--font-sans);
     color: var(--color-ink);
     background: var(--color-paper);
-    color-scheme: dark;
+    color-scheme: light;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   body {
     margin: 0;
     min-height: 100vh;
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 15px;
+    line-height: 22px;
   }
+  /* Headings are the semi-condensed cut: a signage voice, never a shout. */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
     color: var(--color-ink);
-    font-weight: 500;
-    line-height: 1.2;
+    font-weight: 620;
+    font-stretch: 87.5%;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
   a {
     color: inherit;
   }
   ::selection {
-    background: rgba(232, 131, 58, 0.35);
+    background: rgb(232 131 58 / 0.3);
   }
-  /* Focus is shown in the text colour. Orange is kept for the one action that matters. */
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
-  /* Emphasis tops out at 600: hierarchy comes from size and colour, not from bold. */
   b,
   strong {
-    font-weight: 600;
+    font-weight: 650;
   }
   button {
     cursor: pointer;
@@ -99,14 +142,13 @@
   button:disabled {
     cursor: not-allowed;
   }
-  /* Scrolling lists inside panels get a thin, dark scrollbar. */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(226, 232, 246, 0.22) transparent;
+    scrollbar-color: var(--color-line-strong) transparent;
   }
   /* One stroke for every icon. */
   .lucide {
-    stroke-width: 1.5;
+    stroke-width: 1.75;
   }
   /* Numbers that tick should not jitter. */
   .tabular {
@@ -116,132 +158,221 @@
 }
 
 @layer components {
+  /* A figure or a clock: the condensed cut with even digits. Size it with a text utility. */
+  .figure {
+    font-family: var(--font-display);
+    font-stretch: 75%;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+    line-height: 1;
+    letter-spacing: -0.005em;
+  }
+
   .link {
     color: var(--color-ink);
     text-decoration: underline;
     text-decoration-color: var(--color-navy-200);
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
   .link:hover {
     text-decoration-color: var(--color-ink);
   }
-  /* One chip shape for every badge and tag: 20 px tall on one line, 4 px corners. */
+
+  /* A small fact about the system (a mode, a count, a symptom). Filled, never outlined, square-cornered. */
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    min-height: 20px;
-    padding: 1px 6px;
-    border: 1px solid transparent;
-    border-radius: 4px;
-    font-size: 12px;
+    min-height: 22px;
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-size: 12.5px;
     line-height: 16px;
-    font-weight: 500;
+    font-weight: 560;
     vertical-align: middle;
   }
+
+  /* Provenance. A pill, so it never reads as a status: a filled dot for real, a hatched square for simulated. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 9px 0 8px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    line-height: 1;
+    font-weight: 600;
+    white-space: nowrap;
+    vertical-align: middle;
+    background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+  }
+  .tag::before {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .tag-real {
+    color: var(--color-ink);
+  }
+  .tag-sim {
+    color: var(--color-muted);
+  }
+  .tag-sim::before {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 3.5px);
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+
+  /* The ground of anything simulated: the same hatch as the tag, faint enough to read through. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-ink) 6%, transparent) 0 1.5px,
+      transparent 1.5px 7px
+    );
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border-radius: 6px;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.25rem;
-    border: 1px solid transparent;
+    min-height: 40px;
+    border-radius: 10px;
+    padding: 0 16px;
+    font-size: 15px;
+    font-weight: 620;
+    line-height: 20px;
+    white-space: nowrap;
+    border: 0;
     transition:
       background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
       transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  /* On a dark page the primary button is the off-white of the text; orange is kept for the one action that matters. */
+  .btn-sm {
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  /* The main action: ink on paper, paper on an instrument. */
   .btn-primary {
     background: var(--color-ink);
     color: var(--color-paper);
   }
   .btn-primary:hover:not(:disabled) {
-    background: #ffffff;
+    background: color-mix(in srgb, var(--color-ink) 86%, var(--color-paper));
   }
+  /* The signal colour as a button: only for the action that starts something running (Play). */
   .btn-accent {
     background: var(--color-accent);
-    color: var(--color-paper);
+    color: #14213d;
   }
   .btn-accent:hover:not(:disabled) {
-    background: #f39650;
+    background: #f09550;
   }
   .btn-quiet {
-    background: var(--color-raised);
-    border-color: var(--color-line-strong);
+    background: var(--color-card);
     color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-line-strong);
   }
   .btn-quiet:hover:not(:disabled) {
-    border-color: var(--color-navy-500);
-    background: var(--color-navy-700);
+    box-shadow: inset 0 0 0 1px var(--color-navy-500);
+  }
+  .night .btn-quiet {
+    background: var(--color-raised);
+    box-shadow: none;
+  }
+  .night .btn-quiet:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-raised) 80%, var(--color-ink));
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--color-raised);
   }
   .btn:active:not(:disabled) {
     transform: scale(0.98);
   }
-  /* A disabled button goes dark and quiet, so it never outshines a working one beside it. */
   .btn:disabled {
     background: var(--color-raised);
-    border-color: var(--color-line);
+    box-shadow: none;
     color: var(--color-faint);
   }
+
   .field {
     width: 100%;
     border: 1px solid var(--color-line-strong);
-    border-radius: 6px;
-    background: var(--color-paper);
-    padding: 0.5rem 0.75rem;
-    font-size: 1rem;
-    line-height: 1.5rem;
+    border-radius: 10px;
+    background: var(--color-card);
+    padding: 9px 12px;
+    font-size: 16px;
+    line-height: 24px;
     color: var(--color-ink);
   }
   .field::placeholder {
     color: var(--color-faint);
+  }
+  .field:hover {
+    border-color: var(--color-navy-500);
   }
   .field:focus {
     outline: 2px solid var(--color-ink);
     outline-offset: 0;
     border-color: var(--color-ink);
   }
+  select.field {
+    appearance: none;
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2346526e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  .night select.field {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b0b9cd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
 
-  /* A segmented switch: the chosen option is raised and underlined, as in the menu. Outlines are kept for provenance. */
+  /* A choice among a few (a year, a language). The chosen one is inked in; the rest sit on a tint. */
   .seg {
-    border: 1px solid var(--color-line-strong);
-    border-radius: 6px;
-    padding: 4px 12px;
+    border-radius: 8px;
+    padding: 5px 12px;
     font-size: 14px;
     line-height: 20px;
-    font-weight: 500;
+    font-weight: 560;
     color: var(--color-muted);
-    background: transparent;
+    background: var(--color-raised);
     transition:
       background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .seg:hover {
     color: var(--color-ink);
-    border-color: var(--color-navy-500);
   }
   .seg[aria-pressed="true"],
   .seg[aria-selected="true"] {
-    background: var(--color-raised);
-    color: var(--color-ink);
-    box-shadow: inset 0 -2px 0 var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
 
-  /* A map layer in the panel beside the map: a quiet row, and the chosen one raised with a rule on its left,
-     so it never reads as a second row of page tabs under the menu. */
+  /* A map layer in the rail beside the map. The chosen one is raised with a rule on its left. */
   .layer {
     display: flex;
     width: 100%;
     align-items: center;
-    border-radius: 6px;
-    padding: 6px 10px;
-    font-size: 14px;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 15px;
     line-height: 20px;
     color: var(--color-muted);
     text-align: left;
@@ -255,43 +386,41 @@
   }
   .layer[aria-pressed="true"] {
     color: var(--color-ink);
-    font-weight: 500;
+    font-weight: 600;
     background: var(--color-raised);
-    box-shadow: inset 2px 0 0 var(--color-ink);
+    box-shadow: inset 2px 0 0 var(--color-accent);
   }
 
-  /* What floats on the wall map (layers, key, a picked district): no border, so the map stays the one framed thing;
-     a tint of the page and a slight blur keep it legible over the graticule. */
+  /* What floats on the wall map (the key, a picked district): no border, a tint of the instrument and a slight blur. */
   .plate {
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--color-paper) 84%, transparent);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-paper) 86%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
 
-  /* The replay scrubber: a hairline track that fills up to the step, with the thumb at "now".
-     The fill length comes from --p, set on the element by the page. */
+  /* The replay scrubber: a track that fills up to the step, with the thumb at "now". The fill length comes from --p. */
   .scrubber {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 20px;
+    height: 22px;
     background: transparent;
   }
   .scrubber::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: 2px;
-    background: linear-gradient(to right, var(--color-ink) 0 var(--p, 0%), var(--color-line-strong) var(--p, 0%) 100%);
+    background: linear-gradient(to right, var(--color-accent) 0 var(--p, 0%), var(--color-line-strong) var(--p, 0%) 100%);
   }
   .scrubber::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 16px;
-    height: 16px;
-    margin-top: -6px;
+    width: 18px;
+    height: 18px;
+    margin-top: -7px;
     border-radius: 50%;
-    background: var(--color-ink);
-    border: 2px solid var(--color-card);
-    box-shadow: 0 0 0 1px var(--color-ink);
+    background: var(--color-accent);
+    border: 3px solid var(--color-paper);
+    box-shadow: 0 0 0 1px var(--color-accent);
   }
   .scrubber::-moz-range-track {
     height: 4px;
@@ -301,15 +430,15 @@
   .scrubber::-moz-range-progress {
     height: 4px;
     border-radius: 2px;
-    background: var(--color-ink);
+    background: var(--color-accent);
   }
   .scrubber::-moz-range-thumb {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--color-ink);
-    border: 2px solid var(--color-card);
-    box-shadow: 0 0 0 1px var(--color-ink);
+    background: var(--color-accent);
+    border: 3px solid var(--color-paper);
+    box-shadow: 0 0 0 1px var(--color-accent);
   }
 }
 

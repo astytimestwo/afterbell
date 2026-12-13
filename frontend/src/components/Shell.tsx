@@ -20,14 +20,15 @@ const NAV = [
 
 function Wordmark() {
   return (
-    <NavLink to="/" className="flex shrink-0 items-center gap-2 no-underline" aria-label="Sanket, home">
+    <NavLink to="/" className="flex shrink-0 items-center gap-2.5 no-underline" aria-label="Sanket, home">
       {/* The mark: a signal going out from one point, as in the favicon. */}
-      <svg viewBox="0 0 32 32" width="28" height="28" className="shrink-0" aria-hidden>
+      <svg viewBox="0 0 32 32" width="30" height="30" className="shrink-0" aria-hidden>
+        <rect width="32" height="32" rx="8" fill="#14213d" />
         <circle cx="16" cy="16" r="3.2" fill="#e8833a" />
-        <path d="M9.2 9.2a9.6 9.6 0 0 0 0 13.6M22.8 9.2a9.6 9.6 0 0 1 0 13.6" fill="none" stroke="#f3f1ea" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M9.2 9.2a9.6 9.6 0 0 0 0 13.6M22.8 9.2a9.6 9.6 0 0 1 0 13.6" fill="none" stroke="#fbfaf6" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
-      <span className="font-display text-lg font-medium leading-none text-ink">Sanket</span>
-      <span className="text-base leading-none text-muted" lang="or">
+      <span className="font-display text-[21px] font-[680] leading-none text-ink [font-stretch:87.5%]">Sanket</span>
+      <span className="text-[17px] leading-none text-faint" lang="or">
         ସଙ୍କେତ
       </span>
     </NavLink>
@@ -46,7 +47,7 @@ function modeRows(meta: Meta | null): string[] {
 function WallClock() {
   const now = useNow(1000);
   // Only the time of day: the date is in every incident's own record.
-  return <span className="tabular whitespace-nowrap text-muted">{formatIstClock(now).split(", ")[1]}</span>;
+  return <span className="tabular whitespace-nowrap font-semibold text-muted">{formatIstClock(now).split(", ")[1]}</span>;
 }
 
 function OperatorBox({ inline = false }: { inline?: boolean }) {
@@ -78,8 +79,11 @@ function OperatorBox({ inline = false }: { inline?: boolean }) {
   if (operator) {
     return (
       <div className="flex items-center gap-3 text-sm">
-        <span className="whitespace-nowrap font-medium text-ink">Signed in as operator</span>
-        <button className="whitespace-nowrap text-muted underline underline-offset-2 hover:text-ink" onClick={() => void logout()}>
+        <span className="inline-flex items-center gap-2 whitespace-nowrap font-semibold text-ink">
+          <span className="h-2 w-2 rounded-full bg-ok" aria-hidden />
+          Operator
+        </span>
+        <button className="whitespace-nowrap text-muted underline decoration-navy-200 underline-offset-[3px] hover:text-ink" onClick={() => void logout()}>
           Sign out
         </button>
       </div>
@@ -111,7 +115,7 @@ function OperatorBox({ inline = false }: { inline?: boolean }) {
         id={inline ? "passcode-menu" : "passcode"}
         type="password"
         autoComplete="current-password"
-        className="field !py-1 !text-sm"
+        className="field !py-1.5 !text-[15px]"
         value={passcode}
         onChange={(e) => setPasscode(e.target.value)}
         autoFocus
@@ -122,24 +126,24 @@ function OperatorBox({ inline = false }: { inline?: boolean }) {
         </p>
       )}
       <div className="flex items-center gap-3">
-        <button className="btn btn-primary !py-1" disabled={busy || !passcode}>
+        <button className="btn btn-primary btn-sm" disabled={busy || !passcode}>
           Sign in
         </button>
-        <button type="button" className="text-muted underline underline-offset-2 hover:text-ink" onClick={() => setOpen(false)}>
+        <button type="button" className="text-muted underline decoration-navy-200 underline-offset-[3px] hover:text-ink" onClick={() => setOpen(false)}>
           Cancel
         </button>
       </div>
-      <p className="text-xs leading-4 text-faint">Reading needs no sign-in. Signing in unlocks reports, tasks and alert drafts.</p>
+      <p className="text-[13px] leading-5 text-faint">Reading needs no sign-in. Signing in unlocks reports, tasks and alert drafts.</p>
     </form>
   );
   return (
     <div className="relative" ref={box}>
       {!(inline && open) && (
-        <button className="btn btn-quiet whitespace-nowrap !py-1" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+        <button className="btn btn-quiet btn-sm whitespace-nowrap" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
           Operator sign-in
         </button>
       )}
-      {open && (inline ? form : <div className="absolute right-0 top-full z-10 mt-2 w-72 rounded-lg border border-line-strong bg-raised p-4 shadow-[0_16px_40px_rgba(0,0,0,0.6)]">{form}</div>)}
+      {open && (inline ? form : <div className="absolute right-0 top-full z-10 mt-2 w-76 rounded-[14px] border border-line bg-card p-4 shadow-[0_18px_48px_rgb(20_33_61/0.18)]">{form}</div>)}
     </div>
   );
 }
@@ -177,7 +181,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <header ref={header} className={`sticky top-0 z-[1100] bg-paper transition-shadow ${scrolled || menuOpen ? "shadow-[0_1px_0_var(--color-line)]" : ""}`}>
-        <div className="mx-auto grid h-14 max-w-[1680px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-6">
+        <div className="mx-auto grid h-16 max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-6">
           <div className="col-start-1 flex items-center gap-3">
             <Wordmark />
             {/* Shown on every page, beside the name: this is a prototype and must never pass for an official system. The full sentence is in the foot. */}
@@ -188,15 +192,15 @@ export function Shell({ children }: { children: ReactNode }) {
             </span>
           </div>
           <nav aria-label="Screens" className="col-start-2 hidden h-full lg:block">
-            <ul className="flex h-full items-stretch">
+            <ul className="flex h-full items-stretch gap-1">
               {NAV.map(({ to, label, end }) => (
                 <li key={to} className="flex">
                   <NavLink
                     to={to}
                     end={end}
                     className={({ isActive }) =>
-                      `flex items-center whitespace-nowrap px-3 text-sm no-underline transition-colors ${
-                        isActive ? "font-medium text-ink shadow-[inset_0_-2px_0_var(--color-ink)]" : "text-muted hover:text-ink"
+                      `flex items-center whitespace-nowrap px-3 text-[15px] font-[560] no-underline transition-colors ${
+                        isActive ? "text-ink shadow-[inset_0_-2px_0_var(--color-ink)]" : "text-muted hover:text-ink"
                       }`
                     }
                   >
@@ -211,18 +215,18 @@ export function Shell({ children }: { children: ReactNode }) {
               <OperatorBox />
             </div>
             <button
-              className="rounded-md border border-line-strong p-2 text-ink lg:hidden"
+              className="rounded-[10px] p-2.5 text-ink hover:bg-raised lg:hidden"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
             >
-              {menuOpen ? <X size={16} /> : <Menu size={16} />}
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
         {menuOpen && (
-          <div id="mobile-menu" className="max-h-[calc(100vh-56px)] space-y-4 overflow-y-auto px-4 pb-4 lg:hidden">
+          <div id="mobile-menu" className="max-h-[calc(100vh-64px)] space-y-4 overflow-y-auto px-4 pb-5 lg:hidden">
             <nav aria-label="Screens">
               <ul>
                 {NAV.map(({ to, label, end }) => (
@@ -231,7 +235,7 @@ export function Shell({ children }: { children: ReactNode }) {
                       to={to}
                       end={end}
                       onClick={() => setMenuOpen(false)}
-                      className={({ isActive }) => `block rounded-md px-3 py-2 text-base no-underline ${isActive ? "bg-raised font-medium text-ink" : "text-muted hover:text-ink"}`}
+                      className={({ isActive }) => `block rounded-[10px] px-3 py-2.5 text-[17px] font-[560] no-underline ${isActive ? "bg-raised text-ink" : "text-muted hover:text-ink"}`}
                     >
                       {label}
                     </NavLink>
@@ -246,22 +250,21 @@ export function Shell({ children }: { children: ReactNode }) {
         )}
       </header>
 
-      <main className="mx-auto w-full min-w-0 max-w-[1680px] flex-1 px-4 py-4 sm:px-6">{children}</main>
+      <main className="mx-auto w-full min-w-0 max-w-[1600px] flex-1 px-4 pb-10 pt-4 sm:px-6">{children}</main>
 
-      {/* One short line along the foot, under one rule: the prototype notice, the mode of each service, the map credit and the time in IST. */}
-      <footer ref={footer} className="z-[1000] border-t border-line bg-paper py-1 text-[11px] leading-4 text-faint lg:sticky lg:bottom-0">
-        <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-4 text-center sm:px-6">
-          <span className="text-muted" role="note">
+      {/* The status line, under one rule: the prototype notice, the mode of each service, the map credit and the time in IST.
+          Items are set apart by space, not by separators. */}
+      <footer ref={footer} className="z-[1000] border-t border-line bg-paper py-1.5 text-[12.5px] leading-5 text-faint lg:sticky lg:bottom-0">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-center gap-x-5 gap-y-0.5 px-4 text-center sm:px-6">
+          <span className="font-semibold text-muted" role="note">
             Prototype, not an official alert system
           </span>
           {[...modes, "Map: DataMeet, CC BY 2.5 IN"].map((item) => (
-            <span key={item} className="whitespace-nowrap before:mr-2 before:content-['·']">
+            <span key={item} className="whitespace-nowrap">
               {item}
             </span>
           ))}
-          <span className="before:mr-2 before:text-faint before:content-['·']">
-            <WallClock />
-          </span>
+          <WallClock />
         </div>
       </footer>
     </div>

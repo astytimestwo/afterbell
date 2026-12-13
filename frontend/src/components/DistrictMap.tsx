@@ -22,7 +22,7 @@ const SHORT_HAZARD: Record<string, string> = {
 const WIDTH = 1000; // drawing units across the state
 const PAD = 30;
 const LAND = "#3a5894"; // well above the page colour, so the state is the brightest large shape on the wall
-const GAP = "#080c17"; // district borders are cut in the page colour, like joints between tiles
+const GAP = "#0e1930"; // district borders are cut in the instrument colour (`night` paper), like joints between tiles
 const INK = "#f3f1ea";
 
 /** The history layer: five steps of one blue, lighter for more outbreaks; a district with none is darker than the land.
@@ -416,7 +416,7 @@ export function DistrictMap({
                 // Each label carries an outline in its own district's tone, so it stays readable where it runs over a border or a neighbour.
                 const halo = cell?.light
                   ? "[-webkit-text-stroke:3px_rgb(216_224_239/0.9)] [paint-order:stroke_fill]"
-                  : "[-webkit-text-stroke:3px_rgb(8_12_23/0.7)] [paint-order:stroke_fill]";
+                  : "[-webkit-text-stroke:3px_rgb(14_25_48/0.7)] [paint-order:stroke_fill]";
                 const name = <span className={`whitespace-nowrap text-[11px] leading-3 ${cell?.light ? "text-paper" : "text-ink"}`}>{d.name}</span>;
                 return (
                   <span key={d.name} className={`absolute -translate-x-1/2 -translate-y-1/2 text-center leading-none ${halo}`} style={{ left: `${pos.left}%`, top: `${pos.top}%` }}>

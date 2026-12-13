@@ -2,7 +2,7 @@ import { useApi } from "../lib/api";
 import { formatIst } from "../lib/time";
 import type { OfficialAlerts as OfficialAlertsData } from "../lib/types";
 import { DataBadge, ModeChip, SourceLink } from "./Badges";
-import { Panel } from "./Panel";
+import { Section } from "./Panel";
 
 /** Today's real alerts from SACHET, the national alert feed, for Odisha. */
 export function OfficialAlertsPanel() {
@@ -18,7 +18,7 @@ export function OfficialAlertsPanel() {
   );
 
   return (
-    <Panel
+    <Section
       title="Official alerts for Odisha"
       aside={
         <>
@@ -64,6 +64,6 @@ export function OfficialAlertsPanel() {
           </p>
         </div>
       )}
-    </Panel>
+    </Section>
   );
 }

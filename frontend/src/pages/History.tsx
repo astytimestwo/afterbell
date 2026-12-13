@@ -121,7 +121,7 @@ function Heatmap({ data }: { data: HistoryData }) {
                     <td
                       key={index}
                       className={`tabular h-7 rounded-xs text-center ${count === 0 ? "text-faint" : strength > 0.5 ? "font-medium text-paper" : "font-medium text-ink"}`}
-                      style={{ backgroundColor: count === 0 ? "rgba(226,232,246,0.04)" : `rgba(243,241,234,${strength})` }}
+                      style={{ backgroundColor: count === 0 ? "rgba(20,33,61,0.035)" : `rgba(20,33,61,${strength})` }}
                       title={cell ? `${district}, ${MONTHS[index]}: ${count} outbreak${count === 1 ? "" : "s"}, ${cell.cases} cases, ${cell.deaths} deaths` : `${district}, ${MONTHS[index]}: none reported`}
                     >
                       {count === 0 ? "0" : count}
@@ -235,7 +235,7 @@ function MetricsCard({ data }: { data: MetricsData }) {
                       <td
                         key={c}
                         className={`tabular h-7 rounded-xs text-center ${r === c ? "font-medium" : ""} ${value / rowMax > 0.55 ? "text-paper" : value === 0 ? "text-faint" : "text-ink"}`}
-                        style={{ backgroundColor: value === 0 ? "rgba(226,232,246,0.04)" : r === c ? `rgba(243,241,234,${0.14 + 0.72 * (value / rowMax)})` : `rgba(255,178,89,${0.14 + 0.72 * (value / rowMax)})` }}
+                        style={{ backgroundColor: value === 0 ? "rgba(20,33,61,0.035)" : r === c ? `rgba(20,33,61,${0.14 + 0.72 * (value / rowMax)})` : `rgba(143,82,0,${0.14 + 0.72 * (value / rowMax)})` }}
                       >
                         {value}
                       </td>

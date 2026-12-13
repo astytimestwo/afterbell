@@ -6,7 +6,7 @@ import { BriefingPanel } from "../components/Briefing";
 import { DistrictMap, HISTORY_FILLS, type MapMode } from "../components/DistrictMap";
 import { LiveClock } from "../components/LiveClock";
 import { OfficialAlertsPanel } from "../components/OfficialAlerts";
-import { LoadState, Panel } from "../components/Panel";
+import { LoadState } from "../components/Panel";
 import { useApi } from "../lib/api";
 import { syncServerTime } from "../lib/clock";
 import type { DistrictSummary, IncidentDetail, IncidentSummary, OfficialAlerts } from "../lib/types";
@@ -43,21 +43,21 @@ function LeadIncident({ incident }: { incident: IncidentSummary }) {
   const detail = useApi<IncidentDetail>(`/incidents/${incident.id}`, 20000);
   const tasks = detail.data?.tasks ?? null;
   return (
-    <section className="flex flex-col rounded-lg border border-line bg-card p-4 max-lg:order-1" aria-label="Most severe open incident">
+    <section className="flex flex-col rounded-[14px] bg-card p-5 max-lg:order-1" aria-label="Most severe open incident">
       <div className="flex flex-wrap items-center gap-2">
         <SeverityTag severity={incident.severity} />
         <DataBadge simulated={incident.is_simulated} />
       </div>
-      <h2 className="mt-2 text-base font-medium leading-snug">{incident.title}</h2>
-      <div className="mt-2">
+      <h2 className="mt-3 text-[19px] leading-6">{incident.title}</h2>
+      <div className="mt-4">
         <LiveClock since={incident.first_signal_at} until={incident.closed_at} size="lg" />
       </div>
-      <p className="mt-1 text-xs text-muted">
+      <p className="mt-2 text-sm text-muted">
         since the first signal. {tollLine(incident)}
         {tasks ? `. ${tasks.filter((t) => t.status === "done").length} of ${tasks.length} tasks done` : ""}
       </p>
-      <div className="mt-auto pt-3">
-        <Link to={`/incidents/${incident.id}`} className="btn btn-accent w-full no-underline">
+      <div className="mt-auto pt-4">
+        <Link to={`/incidents/${incident.id}`} className="btn btn-primary w-full no-underline">
           Open the incident <ArrowRight size={16} aria-hidden />
         </Link>
       </div>
@@ -68,16 +68,16 @@ function LeadIncident({ incident }: { incident: IncidentSummary }) {
 function IncidentRow({ incident }: { incident: IncidentSummary }) {
   return (
     <li>
-      <Link to={`/incidents/${incident.id}`} className="block px-4 py-2 no-underline transition-colors hover:bg-raised">
+      <Link to={`/incidents/${incident.id}`} className="block rounded-[10px] px-3 py-2.5 no-underline transition-colors hover:bg-raised">
         <div className="flex flex-wrap items-center gap-2">
           <SeverityTag severity={incident.severity} />
           <DataBadge simulated={incident.is_simulated} />
-          <span className="ml-auto text-sm">
+          <span className="ml-auto">
             <LiveClock since={incident.first_signal_at} until={incident.closed_at} />
           </span>
         </div>
-        <p className="mt-1 font-display text-sm font-medium leading-snug text-ink">{incident.title}</p>
-        <p className="text-xs text-muted">
+        <p className="mt-1.5 text-[15px] font-semibold leading-5 text-ink [font-stretch:87.5%]">{incident.title}</p>
+        <p className="text-[13px] text-muted">
           {tollLine(incident)}
           {incident.status === "closed" ? ". Closed" : ""}
         </p>
@@ -90,19 +90,19 @@ function IncidentRow({ incident }: { incident: IncidentSummary }) {
 function Stat({ label, value, simulated, to, flag, note }: { label: string; value: ReactNode; simulated: boolean; to?: string; flag?: string; note?: string }) {
   const body = (
     <>
-      <dt className="min-w-0 text-xs leading-4">
+      <dt className="min-w-0 text-[13px] leading-[18px]">
         <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-muted">
           {label}
           <DataBadge simulated={simulated} />
         </span>
-        {flag && <span className="mt-0.5 block font-medium text-critical">{flag}</span>}
+        {flag && <span className="mt-0.5 block font-semibold text-critical">{flag}</span>}
         {note && <span className="mt-0.5 block text-faint">{note}</span>}
       </dt>
-      <dd className={`tabular font-display text-[26px] font-medium leading-7 ${flag ? "text-critical" : "text-ink"}`}>{value}</dd>
+      <dd className={`figure text-[38px] ${flag ? "text-critical" : "text-ink"}`}>{value}</dd>
     </>
   );
   // The term comes first for screen readers; the number is drawn first.
-  const row = "flex min-w-0 flex-row-reverse items-center justify-end gap-2.5";
+  const row = "flex min-w-0 flex-row-reverse items-center justify-end gap-3";
   return to ? (
     <Link to={to} className={`${row} rounded no-underline hover:[&_dt>span:first-child]:text-ink`}>
       {body}
@@ -267,9 +267,10 @@ export default function Command() {
 
   return (
     <div>
-      {/* The wall fills the screen between the bar and the foot: the map on the left, three equal cards on the right. */}
-      <div className={`grid gap-4 lg:h-[calc(100vh-var(--chrome,96px)-32px)] lg:min-h-[600px] lg:grid-rows-[minmax(0,1fr)] ${feedOpen ? columns : ""}`}>
-        <section className="flex min-w-0 flex-col rounded-lg border border-line max-lg:order-2 lg:min-h-0" aria-labelledby="wall-title">
+      {/* The wall is the one instrument on the page: navy glass that fills the screen between the bar and the foot,
+          the map on the left and three equal cards on the right. Below it, on paper, the official feed and the briefing. */}
+      <div className={`night grid gap-3 rounded-[20px] p-3 lg:h-[calc(100vh-var(--chrome,96px)-32px)] lg:min-h-[600px] lg:grid-rows-[minmax(0,1fr)] ${feedOpen ? columns : ""}`}>
+        <section className="flex min-w-0 flex-col max-lg:order-2 lg:min-h-0" aria-labelledby="wall-title">
           {/* The map is the wall. On a phone the title and one list of layers sit above it; from 768 px they float on the map instead. */}
           <div className="flex items-center justify-between gap-4 px-4 pt-3 md:p-0">
             <h1 id="wall-title" className="text-xl font-medium md:sr-only">
@@ -301,7 +302,7 @@ export default function Command() {
               ))}
             </div>
             {/* Numbers right-aligned in one slot, so the labels make a single column. */}
-            <dl className="flex flex-col gap-4 pb-1 pr-1 [&_dd]:w-[52px] [&_dd]:shrink-0 [&_dd]:text-right">{figures}</dl>
+            <dl className="flex flex-col gap-5 pb-1 pr-1 [&_dd]:w-[60px] [&_dd]:shrink-0 [&_dd]:text-right">{figures}</dl>
           </aside>
           <div className="relative h-[min(80vw,520px)] min-w-0 flex-1 md:h-[560px] lg:h-auto">
             <div className="absolute inset-0 p-2">
@@ -371,17 +372,17 @@ export default function Command() {
           </div>
 
           {/* Below 1280 px the four figures sit under one rule beneath the map. */}
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line px-4 py-2.5 md:grid-cols-4 lg:grid-cols-2 xl:hidden">{figures}</dl>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line px-4 py-3 md:grid-cols-4 lg:grid-cols-2 xl:hidden">{figures}</dl>
         </section>
 
         {/* The feed: cards of equal height, each at least as tall as what it holds. On a narrow screen the lead incident goes above the map and the rest below it. */}
-        <div id="wall-feed" className={`max-lg:contents lg:min-h-0 lg:gap-4 lg:[grid-auto-rows:minmax(min-content,1fr)] ${feedOpen ? "lg:grid" : "lg:hidden"}`}>
+        <div id="wall-feed" className={`max-lg:contents lg:min-h-0 lg:gap-3 lg:[grid-auto-rows:minmax(min-content,1fr)] ${feedOpen ? "lg:grid" : "lg:hidden"}`}>
           <LoadState loading={list.loading && !list.data} error={list.data ? null : list.error}>
             {lead ? (
               <LeadIncident incident={lead} />
             ) : (
-              <section className="rounded-lg border border-line bg-card p-4 max-lg:order-1">
-                <h2 className="text-base font-medium">No incidents are open</h2>
+              <section className="rounded-[14px] bg-card p-5 max-lg:order-1">
+                <h2 className="text-[19px] leading-6">No incidents are open</h2>
                 <p className="mt-1 text-sm text-muted">
                   Send a test report from{" "}
                   <Link className="link" to="/report">
@@ -392,26 +393,29 @@ export default function Command() {
               </section>
             )}
             {others.length > 0 && (
-              <Panel
-                title={lead ? "Other incidents" : "Incidents"}
-                aside={<span>{othersOpen} open</span>}
-                className="flex flex-col max-lg:order-3"
-                bodyClassName="pb-2 lg:relative lg:min-h-[76px] lg:flex-1"
-              >
+              <section className="flex flex-col rounded-[14px] bg-card max-lg:order-3" aria-labelledby="others-title">
+                <header className="flex items-baseline justify-between gap-3 px-5 pb-1 pt-4">
+                  <h2 id="others-title" className="text-[17px] leading-6">
+                    {lead ? "Other incidents" : "Incidents"}
+                  </h2>
+                  <span className="text-[13px] text-muted">{othersOpen} open</span>
+                </header>
                 {/* On the wall the list scrolls inside its card, so a long feed never pushes the three cards out of step. */}
-                <ul className="lg:absolute lg:inset-0 lg:overflow-y-auto">
-                  {others.map((incident) => (
-                    <IncidentRow key={incident.id} incident={incident} />
-                  ))}
-                </ul>
-              </Panel>
+                <div className="px-2 pb-2 lg:relative lg:min-h-[76px] lg:flex-1">
+                  <ul className="lg:absolute lg:inset-x-2 lg:inset-y-0 lg:overflow-y-auto lg:pb-2">
+                    {others.map((incident) => (
+                      <IncidentRow key={incident.id} incident={incident} />
+                    ))}
+                  </ul>
+                </div>
+              </section>
             )}
           </LoadState>
 
-          <section className="flex flex-col rounded-lg border border-line bg-card p-4 max-lg:order-3">
-            <h2 className="text-base font-medium">Replay: the Simulia hooch tragedy</h2>
+          <section className="flex flex-col rounded-[14px] bg-card p-5 max-lg:order-3">
+            <h2 className="text-[17px] leading-6">Replay: the Simulia hooch tragedy</h2>
             <p className="mt-1 text-sm text-muted">Balasore, December 2026, beside what Sanket would have shown</p>
-            <div className="mt-auto pt-3">
+            <div className="mt-auto pt-4">
               <Link to="/replay" className={`btn no-underline ${lead ? "btn-quiet" : "btn-accent"}`}>
                 <PlayCircle size={16} aria-hidden /> Open the replay
               </Link>
@@ -420,7 +424,7 @@ export default function Command() {
         </div>
       </div>
 
-      <div className={`mt-4 grid gap-4 lg:items-start ${columns}`}>
+      <div className={`mt-10 grid gap-x-10 gap-y-10 lg:items-start ${columns}`}>
         <OfficialAlertsPanel />
         <BriefingPanel />
       </div>

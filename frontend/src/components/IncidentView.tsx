@@ -253,7 +253,7 @@ export function IncidentView({
   return (
     <div className="space-y-4">
       {/* Header: what, where, how bad, and the clock. */}
-      <section className="rounded-lg border border-line bg-card">
+      <section className="night rounded-[20px]">
         <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4 p-4 sm:p-5">
           <div className="min-w-0 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">

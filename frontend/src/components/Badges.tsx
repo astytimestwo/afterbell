@@ -2,17 +2,15 @@ import { CircleAlert, Info, OctagonAlert, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Severity } from "../lib/types";
 
-/** Real data gets a solid outline and a filled dot, simulated data a dashed outline and a hollow dot.
- *  Outlines mean provenance and nothing else in this interface. The word is always shown. */
+/** Provenance, as a pill: a filled dot for real data, a hatched square for simulated data. The word is always shown.
+ *  The hatch is the same one that lies under simulated regions (`hatch`), so the two read as one sign. */
 export function DataBadge({ simulated, className = "" }: { simulated: boolean; className?: string }) {
   return simulated ? (
-    <span className={`chip whitespace-nowrap border-dashed border-muted text-muted ${className}`} title="Simulated: invented for the prototype, not a fact">
-      <span className="h-1.5 w-1.5 rounded-full border border-current" aria-hidden />
+    <span className={`tag tag-sim ${className}`} title="Simulated: invented for the prototype, not a fact">
       Simulated
     </span>
   ) : (
-    <span className={`chip whitespace-nowrap border-muted text-ink ${className}`} title="Real: taken from a published source">
-      <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
+    <span className={`tag tag-real ${className}`} title="Real: taken from a published source">
       Real
     </span>
   );
@@ -25,11 +23,11 @@ const SEVERITY: Record<Severity, { label: string; tone: string; icon: ReactNode 
   low: { label: "Low", tone: "text-low bg-low-soft", icon: <Info size={16} aria-hidden /> },
 };
 
-/** Severity is never colour alone: an icon shape and the word go with it. */
+/** Severity is never colour alone: an icon shape and the word go with it. Square corners, so it never reads as provenance. */
 export function SeverityTag({ severity, className = "" }: { severity: Severity; className?: string }) {
   const s = SEVERITY[severity] ?? SEVERITY.low;
   return (
-    <span className={`chip whitespace-nowrap pl-1 ${s.tone} ${className}`}>
+    <span className={`chip whitespace-nowrap pl-1.5 font-semibold ${s.tone} ${className}`}>
       {s.icon}
       {s.label}
     </span>

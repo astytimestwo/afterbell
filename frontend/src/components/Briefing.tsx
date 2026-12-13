@@ -2,7 +2,7 @@ import { Volume2 } from "lucide-react";
 import { useState } from "react";
 import { useApi } from "../lib/api";
 import { DataBadge, ModeChip } from "./Badges";
-import { Panel } from "./Panel";
+import { Section } from "./Panel";
 
 type BriefingData = {
   language: "en" | "hi";
@@ -49,7 +49,7 @@ export function BriefingPanel() {
   };
 
   return (
-    <Panel
+    <Section
       title="Briefing"
       aside={
         <>
@@ -92,6 +92,6 @@ export function BriefingPanel() {
           {audioError}
         </p>
       )}
-    </Panel>
+    </Section>
   );
 }

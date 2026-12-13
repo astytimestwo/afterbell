@@ -295,14 +295,16 @@ export default function Readiness() {
           <div className="min-w-0 space-y-3 [scrollbar-width:thin] xl:sticky xl:top-[72px] xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:max-h-[calc(100vh-var(--chrome,96px)-32px)] xl:self-start xl:overflow-y-auto">
             {mapMode && (
               <div>
-                <DistrictMap
-                  districts={mapDistricts}
-                  mode={mapMode}
-                  height={240}
-                  labels="none"
-                  highlight={row.district}
-                  onSelectDistrict={(district) => select(district, hazard.key, false)}
-                />
+                <div className="night rounded-[14px] p-2">
+                  <DistrictMap
+                    districts={mapDistricts}
+                    mode={mapMode}
+                    height={240}
+                    labels="none"
+                    highlight={row.district}
+                    onSelectDistrict={(district) => select(district, hazard.key, false)}
+                  />
+                </div>
                 <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
                   <span>Shaded by {hazard.label.toLowerCase()} band:</span>
                   <BandTag band="Ready" /> <BandTag band="Partly ready" /> <BandTag band="Not ready" />

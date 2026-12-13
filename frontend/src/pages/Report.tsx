@@ -351,7 +351,7 @@ function HostelForm() {
           <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
             {HOSTEL_SYMPTOMS.map(([value, label]) => (
               <label key={value} className="flex items-center gap-2 text-sm text-ink">
-                <input type="checkbox" className="h-4 w-4 accent-[#e8833a]" checked={symptoms.includes(value)} onChange={() => toggle(value)} />
+                <input type="checkbox" className="h-4 w-4 accent-[#14213d]" checked={symptoms.includes(value)} onChange={() => toggle(value)} />
                 {label}
               </label>
             ))}
