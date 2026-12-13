@@ -56,7 +56,7 @@ flowchart LR
   end
 
   subgraph HUB["Sanket hub: FastAPI and SQLite"]
-    A[Mask names and phone numbers] --> B["Read the report: LLM through Prune, or keyword rules"]
+    A[Mask names and phone numbers] --> B["Read the report: keyword rules (an LLM gateway only if a key is set)"]
     B --> C[Detection rules]
     C --> D["Incident: clock, playbook tasks, recall list"]
     M[Likely-cause model] --> D
@@ -148,7 +148,7 @@ Stated as it is today. Each has a working fallback and the UI says which mode is
 
 | Tool | Job in Sanket | State |
 |---|---|---|
-| **Prune** (LLM gateway) | Every LLM call goes through it: report extraction, with caching switched off per request (`X-Prune-Cache: off`) and the report's unique id in the prompt, so two similar field reports can never share an answer. The gateway's metadata (model that answered, cache flag, masked fields, signed receipt) is stored in the audit table and shown on the Audit screen. | Built and tested against a fake gateway (`backend/tests/test_llm_gateway.py`). Not yet run with a real key. Without a key the rule-based reader is used. |
+| **Prune** (LLM gateway) | Every LLM call goes through it: report extraction, with caching switched off per request (`X-Prune-Cache: off`) and the report's unique id in the prompt, so two similar field reports can never share an answer. The gateway's metadata (model that answered, cache flag, masked fields, signed receipt) is stored in the audit table and shown on the Audit screen. | Not used in the submitted build: no key was set up, so reports are read by the keyword rules and the UI says "Rule-based mode". The client stays in the code, written to Prune's docs and tested against a fake gateway (`backend/tests/test_llm_gateway.py`); it has never run against the real service. |
 | **Adaption** (model training) | Training the likely-cause model on the outbreak data. The dataset is exported as prompt and completion pairs (5,443 training rows). | Dataset and steps are ready ([docs/ADAPTION.md](docs/ADAPTION.md)). No Adaption model has been trained yet, so only baseline numbers are shown. |
 | **Gnani** (voice) | A spoken briefing for officials in Hindi or English, and voice notes turned into report text. Gnani does not support Odia, so Odia alerts are text only. | Built and tested against a fake provider (`backend/tests/test_voice.py`). Not yet run with a real key. Without a key the briefing is shown as text. |
 | **ArgosX** (security scan) | Scanning the deployed app. | Not scanned yet. The measures taken, the gaps closed after our own review and the gaps still open are in [docs/SECURITY.md](docs/SECURITY.md). |

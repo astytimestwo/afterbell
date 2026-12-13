@@ -38,21 +38,18 @@ Other teams built one app for one hazard. Sanket is the switchboard between thos
 - **The official feed is not what it says.** The national alert feed's RSS address returns a rendered HTML page. We parse that page, fall back to RSS if it changes, and read each alert's CAP file.
 - **Odia has no voice.** Neither Gnani nor the free speech library we tried has an Odia voice. Odia alerts are text, and the UI says audio is unavailable. Odia script also broke naive word splitting, because vowel signs are not letters.
 - **Saying only what the replay shows.** It is easy to make a replay that implies lives saved. Ours stops at what would have been on screen, and a test fails if the simulated track ever marks the antidote as requested, sent or given.
+- **Reading reports without an AI service.** The submitted build reads field reports with keyword rules in English, Hindi and Odia, and the footer says "Rule-based mode". A client for an OpenAI-compatible LLM gateway is in the code and tested against a fake one, but it was never run with a real key, so we do not claim it.
 - **Keeping it to one small container.** The trained model is exported as plain numbers and applied in plain Python, so the running app needs no machine-learning library and recomputes its test results at startup.
 
 ## Technologies we used
 
-Python, FastAPI, SQLModel, SQLite, pydantic, httpx, defusedxml, React, TypeScript, Vite, Tailwind CSS, an SVG district map drawn from DataMeet boundaries, scikit-learn (training only), pdfplumber (reading the outbreak reports), Docker, CAP 1.2 (OASIS Common Alerting Protocol), Prune, Gnani, Adaption.
+Python, FastAPI, SQLModel, SQLite, pydantic, httpx, defusedxml, React, TypeScript, Vite, Tailwind CSS, an SVG district map drawn from DataMeet boundaries, scikit-learn (training only), pdfplumber (reading the outbreak reports), Docker, CAP 1.2 (OASIS Common Alerting Protocol), Gnani, Adaption.
 
 Data: NCDC weekly outbreak reports, SACHET (National Disaster Management Authority) alert feed, OpenStreetMap, DataMeet district boundaries.
 
 ## Sponsor tracks
 
 Each paragraph says what is built and what still depends on a key. Update the last sentence of each once the keys are in and it has run for real.
-
-### Prune
-
-Every LLM call in Sanket goes through the Prune gateway with the OpenAI-compatible SDK. The call that matters is report extraction: a field report in English, Hindi or Odia becomes structured fields that the detection rules act on. Two field reports with similar wording must never share an answer, because the counts and places differ, so we switch caching off for that call (`X-Prune-Cache: off`) and also put the report's unique id in the prompt. Names and phone numbers are masked on our server before the call. What the gateway reports back (the model that actually answered, the cache flag, the fields its PII shield masked, and the signed receipt) is stored for every call and shown on the Audit screen, so an official can see what the AI was asked and what answered. If the gateway is down or the answer is not valid JSON, Sanket retries once and falls back to keyword rules. State today: built and tested against a fake gateway; not yet run with a real key.
 
 ### Adaption
 

@@ -19,8 +19,8 @@ Set these as environment variables on the host, then redeploy. Tell Claude when 
 
 | # | What | Variable | Until it arrives |
 |---|---|---|---|
-| 5 | Prune: sign up, store a provider key in its vault | `PRUNE_API_KEY`, `LLM_MODEL` (the model id your vaulted key serves) | Reports are read by keyword rules and the UI says "Rule-based mode". |
-| 6 | After the Prune key is in: submit one sample report as operator, then open the Audit screen | | Check the row shows the model that answered, the cache flag and a receipt. If a field is empty, tell Claude which. |
+| 5 | ~~Prune~~: skipped by the team on 13 December 2026 | | The submitted build reads reports with keyword rules and the UI says "Rule-based mode". |
+| 6 | ~~Prune check on the Audit screen~~: skipped with it | | |
 | 7 | Adaption: every teammate signs up through the hackathon referral link, then follow [docs/ADAPTION.md](docs/ADAPTION.md) | `ADAPTION_API_KEY` (in your shell only) | The History screen shows only the baseline numbers. |
 | 8 | Gnani: create an API key | `GNANI_API_KEY` | The briefing is text only and the UI says voice is off. |
 | 9 | After the Gnani key is in: press "Play the briefing" on the command view in English and Hindi | | If it fails, the error under the button says why. Tell Claude. |
