@@ -514,6 +514,7 @@ export default function Replay() {
 
               <ReadingGroup
                 className="rise"
+                detached
                 title="The incident page at this moment"
                 summary={
                   incident
