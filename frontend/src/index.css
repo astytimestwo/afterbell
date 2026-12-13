@@ -179,6 +179,18 @@
   .link:hover {
     text-decoration-color: var(--color-ink);
   }
+  /* Inside an InfoTip the ground is ink, so links take the paper colour. */
+  .tip .link,
+  .tip a {
+    color: var(--color-paper);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-paper) 45%, transparent);
+    text-underline-offset: 3px;
+  }
+  .tip .link:hover,
+  .tip a:hover {
+    text-decoration-color: var(--color-paper);
+  }
 
   /* A small fact about the system (a mode, a count, a symptom). Filled, never outlined, square-cornered. */
   .chip {

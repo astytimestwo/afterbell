@@ -237,7 +237,7 @@ export function InfoTip({ label, children, align = "left" }: { label: ReactNode;
         <span
           id={id}
           role="note"
-          className={`pop absolute top-full z-[1200] mt-2 block w-[min(380px,80vw)] rounded-[14px] bg-ink p-4 text-left text-[14px] font-normal leading-[21px] text-paper shadow-[0_18px_48px_rgb(20_33_61/0.28)] [font-stretch:100%] ${align === "right" ? "right-0" : "left-0"}`}
+          className={`tip pop absolute top-full z-[1200] mt-2 block w-[min(380px,80vw)] rounded-[14px] bg-ink p-4 text-left text-[14px] font-normal leading-[21px] text-paper shadow-[0_18px_48px_rgb(20_33_61/0.28)] [font-stretch:100%] ${align === "right" ? "right-0" : "left-0"}`}
         >
           {children}
         </span>

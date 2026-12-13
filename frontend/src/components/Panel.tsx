@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /** A sheet laid on the paper: one hairline round a group, and no rule between its title and what it holds.
  *  Use it for a group that has to hold together (a form, a table, a list). Never put a sheet inside a sheet. */
@@ -9,6 +9,7 @@ export function Panel({
   className = "",
   bodyClassName = "px-5 pb-5",
   id,
+  style,
 }: {
   title?: ReactNode;
   aside?: ReactNode;
@@ -16,10 +17,11 @@ export function Panel({
   className?: string;
   bodyClassName?: string;
   id?: string;
+  style?: CSSProperties;
 }) {
   const titled = Boolean(title || aside);
   return (
-    <section id={id} className={`min-w-0 rounded-[14px] border border-line bg-card ${className}`}>
+    <section id={id} style={style} className={`min-w-0 rounded-[14px] border border-line bg-card ${className}`}>
       {titled && (
         <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 pb-3 pt-4">
           <h2 className="text-[17px] leading-6">{title}</h2>
@@ -39,15 +41,17 @@ export function Section({
   children,
   className = "",
   id,
+  style,
 }: {
   title: ReactNode;
   aside?: ReactNode;
   children: ReactNode;
   className?: string;
   id?: string;
+  style?: CSSProperties;
 }) {
   return (
-    <section id={id} className={`min-w-0 ${className}`}>
+    <section id={id} style={style} className={`min-w-0 ${className}`}>
       <header className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="text-xl leading-7">{title}</h2>
         {aside && <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted">{aside}</div>}
