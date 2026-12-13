@@ -133,7 +133,8 @@ function BoardTile({ label, simulated, value, sub, alarm = false, quiet = false 
         {alarm && <TriangleAlert size={20} className="shrink-0" aria-hidden />}
         {value}
       </p>
-      <p className="mt-1 text-[13px] leading-[18px] text-muted">{sub}</p>
+      {/* Two lines kept for the line under the value, so the four values sit on one line per row whatever wraps. */}
+      <p className="mt-1 min-h-[36px] text-[13px] leading-[18px] text-muted">{sub}</p>
     </div>
   );
 }
