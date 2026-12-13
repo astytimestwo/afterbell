@@ -480,34 +480,39 @@ export default function Presentation() {
           )}
         </Slide>
 
-        {/* 9. The hub */}
-        <Slide id="s9" label="A hub, not another app">
-          {(on) => (
+        {/* 9. Any hazard */}
+        <Slide id="s9" label="Any emergency where something has to reach people fast">
+          {() => (
             <>
-              <Title>Others built one app for one hazard. Afterbell is the switchboard between them.</Title>
-              <dl className="mt-16 grid w-full grid-cols-2 gap-x-10 gap-y-12 lg:grid-cols-4">
+              <h2 className="deck-in mx-auto max-w-[22ch] text-[clamp(36px,4.6vw,68px)] font-semibold leading-[1] tracking-[-0.045em]" style={i(0)}>
+                Any emergency where something has to reach people fast.
+              </h2>
+              <p className="deck-in mx-auto mt-5 max-w-[54ch] text-[18px] leading-7 text-muted" style={i(1)}>
+                Not a methanol app. To Afterbell a hazard is data: what must reach people, how much a district needs, and who does what. The engine is the
+                same.
+              </p>
+              <ul className="mx-auto mt-10 w-full max-w-[940px] space-y-3.5 text-left">
                 {[
-                  { n: 521, label: "real outbreaks read from 142 national weekly reports", real: true as boolean | null },
-                  { n: 41, label: "real public hospitals, from OpenStreetMap", real: true },
-                  { n: 30, label: "districts scored for methanol, snakebite and outbreak readiness", real: false },
-                  { n: 3, label: "languages for every drafted alert: English, Hindi, Odia", real: null },
-                ].map((s, k) => (
-                  <div key={s.label} className="deck-in flex flex-col-reverse items-center" style={i(k + 1)}>
-                    <dt className="mt-3 max-w-[24ch] text-[16px] leading-6 text-muted">
-                      {s.label}
-                      {s.real !== null && (
-                        <span className="mt-2 flex justify-center">
-                          <DataBadge simulated={!s.real} />
-                        </span>
-                      )}
-                    </dt>
-                    <dd className="figure text-[clamp(72px,8vw,120px)]">{on ? <CountUp value={s.n} duration={1300} /> : 0}</dd>
-                  </div>
+                  { hazard: "Methanol poisoning", need: "Antidote (fomepizole) and dialysis", live: true },
+                  { hazard: "Snakebite", need: "Anti-venom and ventilator beds", live: true },
+                  { hazard: "Outbreak in a hostel", need: "ICU beds and a recall of the exposed", live: true },
+                  { hazard: "Building fire", need: "Fire tenders and burn-unit beds", live: false },
+                  { hazard: "Highway crash", need: "Ambulances and trauma beds", live: false },
+                ].map((row, k) => (
+                  <li key={row.hazard} className="deck-in grid grid-cols-[minmax(0,1fr)_64px_minmax(0,1.25fr)_170px] items-center gap-5" style={i(k + 2)}>
+                    <span className={`text-[clamp(18px,1.8vw,24px)] font-semibold tracking-[-0.02em] ${row.live ? "text-ink" : "text-muted"}`}>{row.hazard}</span>
+                    <span className="relative h-[2px]" aria-hidden>
+                      <span className={`deck-line absolute inset-0 ${row.live ? "bg-accent" : "border-t-2 border-dashed border-line-strong"}`} style={{ transitionDelay: `${400 + k * 140}ms` }} />
+                    </span>
+                    <span className={`text-[clamp(16px,1.5vw,20px)] font-medium tracking-[-0.01em] ${row.live ? "text-ink" : "text-muted"}`}>{row.need}</span>
+                    <span className={`chip justify-self-end whitespace-nowrap ${row.live ? "bg-ok-soft text-ok" : "bg-raised text-muted"}`}>
+                      {row.live ? "Running in Afterbell" : "Not built: new data only"}
+                    </span>
+                  </li>
                 ))}
-              </dl>
-              <p className="deck-in mx-auto mt-14 max-w-[56ch] text-[17px] leading-7 text-muted" style={i(5)}>
-                An open intake API for partner apps, the live national alert feed, alerts drafted in the official CAP 1.2 format, and a replay of a real
-                event.
+              </ul>
+              <p className="deck-in mx-auto mt-12 max-w-[46ch] text-[clamp(20px,2.1vw,28px)] font-semibold leading-[1.25] tracking-[-0.025em]" style={i(8)}>
+                Others built one app for one hazard. Afterbell is the switchboard between them.
               </p>
             </>
           )}
