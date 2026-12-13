@@ -307,7 +307,11 @@ export default function Command() {
           </aside>
           <div className="relative h-[min(80vw,520px)] min-w-0 flex-1 md:h-[560px] lg:h-auto">
             <div className="absolute inset-0 p-2">
-              <LoadState loading={summary.loading && !summary.data} error={summary.data ? null : summary.error}>
+              {/* The state is drawn as soon as its boundaries arrive; the layer's colours fade in when the figures do,
+                  so the first view is never an empty slab with "Loading" in it. */}
+              {summary.error && !summary.data ? (
+                <LoadState loading={false} error={summary.error} />
+              ) : (
                 <DistrictMap
                   districts={districts}
                   incidents={mode === "incidents" ? incidents : []}
@@ -317,7 +321,7 @@ export default function Command() {
                   highlight={picked}
                   onSelectDistrict={(name) => setParam("district", picked === name ? null : name)}
                 />
-              </LoadState>
+              )}
             </div>
 
             {/* Below 1280 px the map is held by its width and the corners are tight: one compact picker in the empty north-west. */}

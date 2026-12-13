@@ -258,7 +258,8 @@ function TaskRow({ task, actions, nowMs, closed }: { task: TaskItem; actions?: I
       role="img"
       aria-label={done ? "Done" : "Not done"}
       title={done ? "Done" : "Sign in as operator to tick tasks"}
-      className={`${CHECK_BOX} ${done ? "border-ok bg-ok text-white" : "border-line-strong"}`}
+      // Read only: a dashed, faint box, so it never passes for a checkbox that can be ticked.
+      className={`${CHECK_BOX} cursor-not-allowed ${done ? "border-ok bg-ok text-white" : "border-dashed border-line-strong bg-raised/60"}`}
     >
       {done && <Check size={16} strokeWidth={2.5} aria-hidden />}
     </span>
