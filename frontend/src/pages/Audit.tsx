@@ -1,7 +1,8 @@
-import { ChevronDown, Cpu } from "lucide-react";
+import { Cpu } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { DataBadge, ModeChip, SourceLink } from "../components/Badges";
+import { CountUp, InfoTip, ReadingGroup, rise } from "../components/Focus";
 import { LoadState, PageHeader, Panel, Section } from "../components/Panel";
 import { useApi } from "../lib/api";
 import { formatIst } from "../lib/time";
@@ -30,6 +31,22 @@ function purposeLabel(purpose: string): string {
   return words ? words.charAt(0).toUpperCase() + words.slice(1) : "Not stated";
 }
 
+/** The server's line for the queue ("3 confirmed outcomes queued for ..."), less the number, which is drawn as a figure. */
+function queueCaption(label: string): string {
+  const words = label.replace(/^\s*\d[\d,]*\s+/, "");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** The staggered entrance, for blocks whose component takes no style of its own. */
+function Rise({ i, className = "", children }: { i: number; className?: string; children: ReactNode }) {
+  const r = rise(i);
+  return (
+    <div className={`${r.className} ${className}`} style={r.style}>
+      {children}
+    </div>
+  );
+}
+
 /** A value the call did not carry, or carried as empty. Quiet, but always a word. */
 function Quiet({ children }: { children: ReactNode }) {
   return <span className="text-muted">{children}</span>;
@@ -39,22 +56,27 @@ function Code({ children }: { children: ReactNode }) {
   return <code className="rounded-[6px] bg-raised px-1.5 py-0.5 font-mono text-[13px] text-ink">{children}</code>;
 }
 
-/** One of the three columns of the summary sheet. */
-function Column({ title, children }: { title: string; children: ReactNode }) {
+/** One of the three columns of the summary sheet: a title, a tag or an "i" beside it, then what it holds. */
+function Column({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
   return (
     <div className="min-w-0">
-      <h2 className="text-[15px] font-semibold leading-5">{title}</h2>
+      <div className="flex min-h-7 flex-wrap items-center gap-x-2.5 gap-y-1">
+        <h2 className="text-[15px] font-semibold leading-5">{title}</h2>
+        {aside}
+      </div>
       <div className="mt-3">{children}</div>
     </div>
   );
 }
 
-/** A stored-report count. The term comes first for screen readers; the number is drawn first. */
-function Count({ label, value }: { label: string; value: number }) {
+/** A figure and what it counts. The term comes first for screen readers; the number is drawn first. */
+function Count({ label, value }: { label: ReactNode; value: number }) {
   return (
     <div className="flex flex-col-reverse gap-1.5">
-      <dt className="text-sm text-muted">{label}</dt>
-      <dd className="figure text-[40px] text-ink">{value}</dd>
+      <dt className="text-sm leading-5 text-muted">{label}</dt>
+      <dd className="figure text-[40px] text-ink">
+        <CountUp value={value} />
+      </dd>
     </div>
   );
 }
@@ -155,31 +177,40 @@ function CallsTable({ calls }: { calls: AiCall[] }) {
   );
 }
 
+/** No calls yet: one line on why, and the rest behind a fold. */
 function NoCalls({ llmEnabled }: { llmEnabled: boolean }) {
   return (
-    <div className="flex flex-col items-center px-5 py-12 text-center">
-      <Cpu size={28} aria-hidden className="text-faint" />
-      {llmEnabled ? (
-        <>
-          <p className="mt-3 text-base font-semibold leading-6 text-ink">No AI calls have been made yet.</p>
-          <p className="mt-1 max-w-[60ch] text-[15px] leading-6 text-muted">
-            Submitting a report from{" "}
-            <Link className="link" to="/report">
-              Report intake
-            </Link>{" "}
-            will create one. Submitting needs operator sign-in; the dry run uses the rule-based reader and makes no AI call. This list checks for new
-            calls every 20 seconds.
-          </p>
-        </>
-      ) : (
-        <>
-          <p className="mt-3 text-base font-semibold leading-6 text-ink">No AI calls have been made, because the report reader is in rule-based mode.</p>
-          <p className="mt-1 max-w-[60ch] text-[15px] leading-6 text-muted">
-            It reads reports with keyword rules and makes no AI calls. Setting <Code>PRUNE_API_KEY</Code> and <Code>LLM_MODEL</Code> on the server turns on
-            the gateway.
-          </p>
-        </>
-      )}
+    <div className="flex items-start gap-4 px-5 py-6">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-raised text-muted">
+        <Cpu size={20} aria-hidden />
+      </span>
+      <div className="min-w-0 max-w-[640px] flex-1 pt-2">
+        {llmEnabled ? (
+          <>
+            <p className="text-base font-semibold leading-6 text-ink">No AI calls have been made yet.</p>
+            <ReadingGroup variant="inline" level={3} title={<span className="text-muted">How to make one</span>} className="mt-1">
+              <p className="text-[15px] leading-6 text-muted">
+                Submitting a report from{" "}
+                <Link className="link" to="/report">
+                  Report intake
+                </Link>{" "}
+                will create one. Submitting needs operator sign-in; the dry run uses the rule-based reader and makes no AI call. This list checks for new
+                calls every 20 seconds.
+              </p>
+            </ReadingGroup>
+          </>
+        ) : (
+          <>
+            <p className="text-base font-semibold leading-6 text-ink">No AI calls have been made, because the report reader is in rule-based mode.</p>
+            <ReadingGroup variant="inline" level={3} title={<span className="text-muted">How to turn the gateway on</span>} className="mt-1">
+              <p className="text-[15px] leading-6 text-muted">
+                It reads reports with keyword rules and makes no AI calls. Setting <Code>PRUNE_API_KEY</Code> and <Code>LLM_MODEL</Code> on the server turns
+                on the gateway.
+              </p>
+            </ReadingGroup>
+          </>
+        )}
+      </div>
     </div>
   );
 }
@@ -203,101 +234,114 @@ export default function Audit() {
 
   return (
     <div>
-      <PageHeader title="Audit" lead="Every AI call Sanket makes, with what the gateway reported about it" />
+      <PageHeader
+        title="Audit"
+        lead="Every AI call Sanket makes."
+        aside={<InfoTip label="What is recorded">Every AI call Sanket makes, with what the gateway reported about it.</InfoTip>}
+      />
 
-      <Panel>
-        <div className="grid gap-8 md:grid-cols-3">
-          <Column title="Report reader">
-            <LoadState loading={meta.loading && !meta.data} error={meta.data ? null : failure(meta.error, "The page tries again every minute.")}>
-              {extraction && (
-                <div className="space-y-2.5">
-                  <ModeChip tone={extraction.mode === "llm" ? "live" : "plain"}>{extraction.label}</ModeChip>
-                  <p className="text-[15px] leading-[22px] text-ink">
-                    {extraction.model ? (
-                      <>
-                        Model asked for: <span className="font-semibold">{extraction.model}</span>
-                      </>
-                    ) : (
-                      "No model is used: reports are read with keyword rules."
+      {/* Raised above the blocks after it, so the learning loop's open "i" note is not drawn under them. */}
+      <Rise i={0} className="relative z-10">
+        <Panel>
+          <div className="grid gap-8 md:grid-cols-3">
+            <Column title="Report reader">
+              <LoadState loading={meta.loading && !meta.data} error={meta.data ? null : failure(meta.error, "The page tries again every minute.")}>
+                {extraction && (
+                  <div className="space-y-2.5">
+                    <ModeChip tone={extraction.mode === "llm" ? "live" : "plain"}>{extraction.label}</ModeChip>
+                    <p className="text-[15px] leading-[22px] text-ink">
+                      {extraction.model ? (
+                        <>
+                          Model asked for: <span className="font-semibold">{extraction.model}</span>
+                        </>
+                      ) : (
+                        "No model is used: reports are read with keyword rules."
+                      )}
+                    </p>
+                  </div>
+                )}
+              </LoadState>
+            </Column>
+
+            <Column title="Stored reports" aside={<DataBadge simulated />}>
+              <LoadState loading={audit.loading && !log} error={log ? null : failure(audit.error, RETRY)}>
+                {log && (
+                  <>
+                    <dl className="grid grid-cols-2 gap-4">
+                      <Count label="Read by rules" value={byRules} />
+                      <Count label="Read by the LLM" value={byLlm} />
+                    </dl>
+                    <p className="mt-3 text-[13px] leading-5 text-muted">Every stored report is a test report.</p>
+                  </>
+                )}
+              </LoadState>
+            </Column>
+
+            <Column
+              title="Learning loop"
+              aside={
+                loop.data && (
+                  <InfoTip label={<span className="sr-only">How the learning loop works</span>} align="right">
+                    {loop.data.note}
+                  </InfoTip>
+                )
+              }
+            >
+              <LoadState loading={loop.loading && !loop.data} error={loop.data ? null : failure(loop.error, RETRY)}>
+                {loop.data && (
+                  <>
+                    <dl>
+                      <Count label={queueCaption(loop.data.label)} value={loop.data.queued} />
+                    </dl>
+                    {operator && loop.data.queued > 0 && (
+                      <a className="link mt-3 inline-block text-sm" href="/api/v1/learning-loop/export">
+                        Download the queued examples
+                      </a>
                     )}
-                  </p>
-                </div>
-              )}
-            </LoadState>
-          </Column>
+                  </>
+                )}
+              </LoadState>
+            </Column>
+          </div>
+        </Panel>
+      </Rise>
 
-          <Column title="Stored reports">
+      <Rise i={1} className="mt-10">
+        <Section title="AI calls" aside={totalText && <span>{totalText}</span>}>
+          {/* One sheet. With no title the sheet pads its top, which the header row and the empty state do not want. */}
+          <Panel bodyClassName="!pt-0" className="overflow-hidden">
             <LoadState loading={audit.loading && !log} error={log ? null : failure(audit.error, RETRY)}>
               {log && (
                 <>
-                  <dl className="grid grid-cols-2 gap-4">
-                    <Count label="Read by rules" value={byRules} />
-                    <Count label="Read by the LLM" value={byLlm} />
-                  </dl>
-                  <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5 text-muted">
-                    <DataBadge simulated />
-                    Every stored report is a test report.
-                  </p>
-                </>
-              )}
-            </LoadState>
-          </Column>
-
-          <Column title="Learning loop">
-            <LoadState loading={loop.loading && !loop.data} error={loop.data ? null : failure(loop.error, RETRY)}>
-              {loop.data && (
-                <>
-                  <p className="text-[15px] leading-[22px] text-ink">{loop.data.label}</p>
-                  <p className="mt-1.5 text-sm leading-[22px] text-muted">{loop.data.note}</p>
-                  {operator && loop.data.queued > 0 && (
-                    <a className="link mt-3 inline-block text-sm" href="/api/v1/learning-loop/export">
-                      Download the queued examples
-                    </a>
+                  {audit.error && (
+                    <p className="bg-critical-soft px-5 py-2.5 text-[13px] leading-5 text-critical" role="status">
+                      The last refresh failed ({audit.error.replace(/\.$/, "")}). The rows below may be out of date; the page tries again every 20 seconds.
+                    </p>
                   )}
+                  {log.calls.length === 0 ? <NoCalls llmEnabled={log.llm_enabled} /> : <CallsTable calls={log.calls} />}
                 </>
               )}
             </LoadState>
-          </Column>
-        </div>
-      </Panel>
+          </Panel>
+        </Section>
+      </Rise>
 
-      <Section title="AI calls" aside={totalText && <span>{totalText}</span>} className="mt-10">
-        {/* One sheet. With no title the sheet pads its top, which the header row and the empty state do not want. */}
-        <Panel bodyClassName="!pt-0" className="overflow-hidden">
-          <LoadState loading={audit.loading && !log} error={log ? null : failure(audit.error, RETRY)}>
-            {log && (
-              <>
-                {audit.error && (
-                  <p className="bg-critical-soft px-5 py-2.5 text-[13px] leading-5 text-critical" role="status">
-                    The last refresh failed ({audit.error.replace(/\.$/, "")}). The rows below may be out of date; the page tries again every 20 seconds.
-                  </p>
-                )}
-                {log.calls.length === 0 ? <NoCalls llmEnabled={log.llm_enabled} /> : <CallsTable calls={log.calls} />}
-              </>
-            )}
-          </LoadState>
-        </Panel>
-      </Section>
-
-      <Section title="Personal details" className="mt-10">
-        <p className="max-w-[72ch] text-[15px] leading-6 text-muted">
-          Names and phone numbers are masked on the server before a report is stored or sent to a model. Phone numbers are found by pattern, names only
-          where the wording marks them, such as a title or "name is". The gateway reports what it masked as well.
-        </p>
-      </Section>
-
-      <details className="group mt-10 max-w-[72ch]">
-        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-[6px] text-[15px] font-semibold leading-6 text-ink [&::-webkit-details-marker]:hidden">
-          About signed receipts
-          <ChevronDown size={16} aria-hidden className="text-muted transition-transform group-open:rotate-180" />
-        </summary>
-        <p className="mt-2 text-[15px] leading-6 text-muted">
-          Prune's documentation describes the signed receipt as an Ed25519 signature that the gateway makes over a fixed set of receipt fields, among
-          them the cache result, token counts, the models and a hash of the request, and says it can be checked against the gateway's published public
-          key. Sanket stores the signature and key id as received and does not check them itself.{" "}
-          <SourceLink href={RECEIPTS_DOC}>Prune documentation on signed receipts</SourceLink>
-        </p>
-      </details>
+      <Rise i={2} className="mt-10 grid items-start gap-4 lg:grid-cols-2">
+        <ReadingGroup title="Personal details" summary="Names and phone numbers are masked on the server">
+          <p className="max-w-[72ch] text-[15px] leading-6 text-muted">
+            Names and phone numbers are masked on the server before a report is stored or sent to a model. Phone numbers are found by pattern, names only
+            where the wording marks them, such as a title or "name is". The gateway reports what it masked as well.
+          </p>
+        </ReadingGroup>
+        <ReadingGroup title="About signed receipts" summary="Stored as received, not checked by Sanket">
+          <p className="max-w-[72ch] text-[15px] leading-6 text-muted">
+            Prune's documentation describes the signed receipt as an Ed25519 signature that the gateway makes over a fixed set of receipt fields, among
+            them the cache result, token counts, the models and a hash of the request, and says it can be checked against the gateway's published public
+            key. Sanket stores the signature and key id as received and does not check them itself.{" "}
+            <SourceLink href={RECEIPTS_DOC}>Prune documentation on signed receipts</SourceLink>
+          </p>
+        </ReadingGroup>
+      </Rise>
     </div>
   );
 }
