@@ -64,12 +64,13 @@ export function Section({
 /** The top of a page: what it is, and one line on why it matters. Nothing boxed. */
 export function PageHeader({ title, lead, aside }: { title: string; lead?: ReactNode; aside?: ReactNode }) {
   return (
-    <div className="mb-8 max-w-[72ch] pt-2">
+    <div className="mb-8 pt-2">
+      {/* Only the lead keeps a reading measure: a long title (a hostel's name) runs on one line with its badge beside it. */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <h1 className="text-[32px] leading-[1.05] font-[640] sm:text-[40px]">{title}</h1>
         {aside}
       </div>
-      {lead && <p className="mt-3 text-[17px] leading-7 text-muted">{lead}</p>}
+      {lead && <p className="mt-3 max-w-[64ch] text-[17px] leading-7 text-muted">{lead}</p>}
     </div>
   );
 }
