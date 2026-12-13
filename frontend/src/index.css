@@ -581,3 +581,51 @@
     transition: none !important;
   }
 }
+
+/* The presentation at /. Each screen's parts rise in once, in order, the first time the screen is seen. */
+.deck-slide .deck-in {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+.deck-slide[data-in="true"] .deck-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+/* The mark rings twice, like a struck bell, then is still. */
+@keyframes deck-ring {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.deck-ring {
+  opacity: 0;
+  animation: deck-ring 1800ms cubic-bezier(0.22, 1, 0.36, 1) 2 both;
+}
+.deck-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1600ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+}
+.deck-slide[data-in="true"] .deck-line {
+  transform: scaleX(1);
+}
+.deck-draw {
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms;
+}
+.deck-slide[data-in="true"] .deck-draw {
+  stroke-dashoffset: 0;
+}

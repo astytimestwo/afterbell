@@ -9,7 +9,7 @@ import type { Meta } from "../lib/types";
 
 // One word each, so the whole menu sits centred in the bar from 1024 px up.
 const NAV = [
-  { to: "/", label: "Command", end: true },
+  { to: "/command", label: "Command", end: true },
   { to: "/replay", label: "Replay" },
   { to: "/readiness", label: "Readiness" },
   { to: "/history", label: "History" },

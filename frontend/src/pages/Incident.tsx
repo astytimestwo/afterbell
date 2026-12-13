@@ -44,7 +44,7 @@ export default function IncidentPage() {
   return (
     <div>
       {/* Pulled left by its own padding, so the arrow lines up with the edge of the instrument below. */}
-      <Link to="/" className="btn btn-ghost btn-sm -ml-3 mb-3 no-underline">
+      <Link to="/command" className="btn btn-ghost btn-sm -ml-3 mb-3 no-underline">
         <ArrowLeft size={16} aria-hidden /> Command view
       </Link>
       {/* An action can fail far down the page (a task, the recall list, closing), so the message stays in view under the

@@ -108,7 +108,7 @@ Deployment steps for Render, Railway and Fly are in [docs/DEPLOY.md](docs/DEPLOY
 
 No sign-in is needed for any of this.
 
-1. **Command view** (`/`): the Odisha map, the most severe open incident with its running clock, and four figures for the state. Switch the map to "History" for real outbreak counts per district, and read today's official alerts under the map.
+1. **Command view** (`/command`; `/` opens a short scrolling presentation that ends there): the Odisha map, the most severe open incident with its running clock, and four figures for the state. Switch the map to "History" for real outbreak counts per district, and read today's official alerts under the map.
 2. **Replay** (`/replay`): press Play. Real events on the left, simulated reports on the right, and the incident page below as it would have looked at each moment.
 3. **The hostel incident**: on the command view, open "Hostel cluster". Six days of counts crossed the threshold and the model suggests viral hepatitis. The same district had a real hepatitis A and E outbreak in August 2026.
 4. **Reports** (`/report`): pick a sample report and press "Dry run". You see what was read from it, which rule fires and where it would be routed. Submitting for real needs the operator passcode.
