@@ -144,7 +144,7 @@ export function Tabs({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(tab.key)}
             onKeyDown={(event) => onKey(event, index)}
-            className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[10px] px-3.5 pb-3 pt-2.5 text-[16px] font-[600] transition-colors [font-stretch:87.5%] ${selected ? "text-ink" : "text-muted hover:text-ink"}`}
+            className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[10px] px-3.5 pb-3 pt-2.5 text-[16px] font-[600] transition-colors [font-stretch:87.5%] focus-visible:outline-offset-[-3px] ${selected ? "text-ink" : "text-muted hover:text-ink"}`}
           >
             {tab.label}
             {tab.meta !== undefined && tab.meta !== null && (
