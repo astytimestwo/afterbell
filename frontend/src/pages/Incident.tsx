@@ -47,10 +47,13 @@ export default function IncidentPage() {
       <Link to="/" className="btn btn-ghost btn-sm -ml-3 mb-3 no-underline">
         <ArrowLeft size={16} aria-hidden /> Command view
       </Link>
-      {/* An action can fail far down the page (a task, the recall list, closing), so the message stays in view under the bar. */}
+      {/* An action can fail far down the page (a task, the recall list, closing), so the message stays in view under the
+          bar, on a strip of paper so the page does not show through above it. */}
       {actionError && (
-        <div className="sticky top-[72px] z-20 mb-3 rounded-[10px] bg-critical-soft px-4 py-3 text-sm text-critical shadow-[0_8px_24px_rgb(20_33_61/0.12)]" role="alert">
-          {actionError}
+        <div className="sticky top-16 z-20 bg-paper pb-3 pt-2">
+          <div className="rounded-[10px] bg-critical-soft px-4 py-3 text-sm text-critical" role="alert">
+            {actionError}
+          </div>
         </div>
       )}
       <LoadState loading={state.loading && !state.data} error={state.data ? null : state.error}>
