@@ -550,8 +550,12 @@
   stroke: var(--color-ink);
   stroke-width: 1.4;
 }
-.wall-map path.district:focus-visible {
+/* A district never gets the browser's box-shaped focus ring (Chrome draws one round an SVG shape's bounding box even
+   after a mouse click). Keyboard focus is shown on the shape itself instead. */
+.wall-map path.district:focus {
   outline: none;
+}
+.wall-map path.district:focus-visible {
   stroke: var(--color-ink);
   stroke-width: 2;
 }
