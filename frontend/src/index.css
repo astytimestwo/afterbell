@@ -442,6 +442,90 @@
   }
 }
 
+/* Motion. One entrance per screen (`rise`, staggered by --i), and motion that answers a change: a caption that
+   arrives, a panel that opens, a value that updates. All of it stops under reduced motion (see the end of the file). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.caption-in {
+  animation: caption-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-in {
+  animation: fade-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pop {
+  animation: pop-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* A value that has just changed rings once in the signal colour. Re-key the element to replay it. */
+@keyframes ring-out {
+  from {
+    box-shadow: 0 0 0 0 rgb(232 131 58 / 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 16px rgb(232 131 58 / 0);
+  }
+}
+.ring-out {
+  animation: ring-out 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* A bar that grows to its length when it first shows. Set the length as the width; the animation draws it. */
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.grow {
+  transform-origin: left center;
+  animation: grow 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
+}
+
 /* The wall map. Districts are drawn from the boundary file; there is no tile layer. */
 .wall-map path.district {
   transition:
