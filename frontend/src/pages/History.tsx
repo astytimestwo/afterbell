@@ -424,7 +424,7 @@ export default function History() {
                             </div>
                             <div className="mt-1.5 h-1.5 rounded-full bg-raised" aria-hidden>
                               <div
-                                className="grow h-full rounded-full bg-navy-700"
+                                className="draw h-full rounded-full bg-navy-700"
                                 style={{ width: `${(g.outbreaks / maxGroup) * 100}%`, ["--i" as string]: index }}
                               />
                             </div>

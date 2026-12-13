@@ -99,7 +99,7 @@ function HazardCards({ rows, hazards, sort, onSort }: { rows: ReadinessBoardRow[
                 <span className="text-[15px] leading-5 text-muted">of {scored} not ready</span>
               </span>
               <span className="mt-4 block">
-                <span className="grow flex h-2.5 gap-0.5 overflow-hidden rounded-full" style={{ ["--i" as string]: index }} aria-hidden>
+                <span className="draw flex h-2.5 gap-0.5 overflow-hidden rounded-full" style={{ ["--i" as string]: index }} aria-hidden>
                   {BANDS.map((b) =>
                     counts[b.key] > 0 ? <span key={b.key} className={`h-full ${b.bar}`} style={{ flexGrow: counts[b.key], flexBasis: 0 }} /> : null,
                   )}

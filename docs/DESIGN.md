@@ -69,7 +69,7 @@ few groups, each folded to a title and one key fact. Reading is offered, never p
 | `CountUp` | every big number runs to its value, so a change is seen |
 
 Motion answers a change or marks the one entrance of a screen: `rise` (staggered with `--i`), `caption-in`, `fade-in`,
-`pop`, `ring-out` (a value that just changed), `grow` (a bar drawing itself). The map's pulse is the only loop.
+`pop`, `ring-out` (a value that just changed), `draw` (a bar drawing itself). The map's pulse is the only loop.
 Everything stops under reduced motion.
 
 ## Words
