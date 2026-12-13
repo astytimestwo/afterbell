@@ -134,7 +134,7 @@ export default function About() {
   const modes = meta.data?.modes;
 
   return (
-    <div className="max-w-[1180px]">
+    <div>
       <PageHeader title="About Afterbell" lead="What is real, what is simulated, and where each fact comes from." />
 
       <div className="space-y-10">
