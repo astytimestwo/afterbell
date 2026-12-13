@@ -188,8 +188,8 @@ backend/scripts/    ingest_ncdc.py, build_dataset.py, train_baseline.py, seed.py
 backend/tests/      121 tests, no network needed
 frontend/           React app
 examples/partner-app/   a tiny client that posts a report to the hub
-docs/               DEPLOY.md, DATA.md, SECURITY.md, ADAPTION.md
-SUBMISSION.md  DEMO_SCRIPT.md  HUMAN_TODO.md
+docs/               DEPLOY.md, DATA.md, SECURITY.md, ADAPTION.md, DESIGN.md
+SUBMISSION.md  DEMO_SCRIPT.md
 ```
 
 ## Sources

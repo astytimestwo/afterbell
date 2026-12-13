@@ -32,7 +32,7 @@ No all-caps labels, no labels stacked above headings, no monospace for data.
 - Inside an instrument, cards are `rounded-[14px] bg-card` with no border.
 - Radii follow hierarchy: instrument 20px, sheet and card 14px, control 10px, chip 6px, provenance tag a full pill.
 
-## Provenance (rule 1 of CLAUDE.md)
+## Provenance
 
 `DataBadge` shows it everywhere: **Real** is a pill with a filled dot; **Simulated** is a pill with a hatched square.
 A simulated region can also carry the class `hatch` (the same hatch, faint) as its ground. Put one badge per region, in

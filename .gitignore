@@ -31,3 +31,11 @@ frontend/dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Build notes for the team and its AI tools: kept on disk, out of the repo
+CLAUDE.md
+AGENTS.md
+BUILD_PROMPT.md
+HUMAN_TODO.md
+.codex/
+.cursor/
