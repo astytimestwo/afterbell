@@ -2,7 +2,7 @@ import { Volume2 } from "lucide-react";
 import { useState } from "react";
 import { useApi } from "../lib/api";
 import { DataBadge, ModeChip } from "./Badges";
-import { Section } from "./Panel";
+import { ReadingGroup } from "./Focus";
 
 type BriefingData = {
   language: "en" | "hi";
@@ -15,7 +15,7 @@ type BriefingData = {
 };
 
 /** The briefing for officials: text built from database values, spoken through Gnani when a key is set. */
-export function BriefingPanel() {
+export function BriefingPanel({ className = "" }: { className?: string }) {
   const [lang, setLang] = useState<"en" | "hi">("en");
   const { data, error, loading } = useApi<BriefingData>(`/briefing?lang=${lang}`, 60000);
   const [playing, setPlaying] = useState(false);
@@ -49,8 +49,10 @@ export function BriefingPanel() {
   };
 
   return (
-    <Section
+    <ReadingGroup
+      className={className}
       title="Briefing"
+      summary="Today in one summary, English or Hindi"
       aside={
         <>
           <DataBadge simulated />
@@ -70,7 +72,7 @@ export function BriefingPanel() {
           </button>
         ))}
         {data?.voice.enabled && (
-          <button className="btn btn-quiet !py-1 !text-xs" onClick={() => void play()} disabled={playing}>
+          <button className="btn btn-quiet btn-sm" onClick={() => void play()} disabled={playing}>
             <Volume2 size={16} aria-hidden /> {playing ? "Playing" : "Play the briefing"}
           </button>
         )}
@@ -79,10 +81,10 @@ export function BriefingPanel() {
       {error && !data && <p className="mt-3 text-sm text-muted">The briefing is not available right now.</p>}
       {data && (
         <>
-          <p lang={data.language} className="mt-3 text-sm leading-relaxed text-ink">
+          <p lang={data.language} className="mt-3 max-w-[72ch] text-[15px] leading-6 text-ink">
             {data.text}
           </p>
-          <p className="mt-3 text-xs leading-snug text-muted">
+          <p className="mt-3 max-w-[80ch] text-[13px] leading-5 text-muted">
             {data.built_from} {data.translation_note ?? ""} {data.voice.note}
           </p>
         </>
@@ -92,6 +94,6 @@ export function BriefingPanel() {
           {audioError}
         </p>
       )}
-    </Section>
+    </ReadingGroup>
   );
 }

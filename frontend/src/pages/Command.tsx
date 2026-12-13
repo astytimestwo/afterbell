@@ -6,6 +6,7 @@ import { BriefingPanel } from "../components/Briefing";
 import { DistrictMap, HISTORY_FILLS, type MapMode } from "../components/DistrictMap";
 import { LiveClock } from "../components/LiveClock";
 import { OfficialAlertsPanel } from "../components/OfficialAlerts";
+import { CountUp } from "../components/Focus";
 import { LoadState } from "../components/Panel";
 import { useApi } from "../lib/api";
 import { syncServerTime } from "../lib/clock";
@@ -258,10 +259,10 @@ export default function Command() {
 
   const figures = (
     <>
-      <Stat label="Open incidents" value={list.data ? open.length : "–"} simulated />
-      <Stat label="Antidote units" value={antidote ? antidote.units_statewide : "–"} simulated to="/readiness" flag={antidote && antidote.units_statewide === 0 ? "Gap: none in Odisha" : undefined} />
-      <Stat label="Alerts in force" value={inForce ?? "–"} simulated={false} />
-      <Stat label="Outbreaks since 2024" value={summary.data ? outbreaks : "–"} simulated={false} to="/history" note={sameDay !== null ? `${sameDay}% reported same day` : undefined} />
+      <Stat label="Open incidents" value={list.data ? <CountUp value={open.length} /> : "–"} simulated />
+      <Stat label="Antidote units" value={antidote ? <CountUp value={antidote.units_statewide} /> : "–"} simulated to="/readiness" flag={antidote && antidote.units_statewide === 0 ? "Gap: none in Odisha" : undefined} />
+      <Stat label="Alerts in force" value={inForce !== null ? <CountUp value={inForce} /> : "–"} simulated={false} />
+      <Stat label="Outbreaks since 2024" value={summary.data ? <CountUp value={outbreaks} duration={1400} /> : "–"} simulated={false} to="/history" note={sameDay !== null ? `${sameDay}% reported same day` : undefined} />
     </>
   );
 
@@ -269,7 +270,7 @@ export default function Command() {
     <div>
       {/* The wall is the one instrument on the page: navy glass that fills the screen between the bar and the foot,
           the map on the left and three equal cards on the right. Below it, on paper, the official feed and the briefing. */}
-      <div className={`night grid gap-3 rounded-[20px] p-3 lg:h-[calc(100vh-var(--chrome,96px)-32px)] lg:min-h-[600px] lg:grid-rows-[minmax(0,1fr)] ${feedOpen ? columns : ""}`}>
+      <div className={`night rise grid gap-3 rounded-[20px] p-3 lg:h-[calc(100vh-var(--chrome,96px)-32px)] lg:min-h-[600px] lg:grid-rows-[minmax(0,1fr)] ${feedOpen ? columns : ""}`}>
         <section className="flex min-w-0 flex-col max-lg:order-2 lg:min-h-0" aria-labelledby="wall-title">
           {/* The map is the wall. On a phone the title and one list of layers sit above it; from 768 px they float on the map instead. */}
           <div className="flex items-center justify-between gap-4 px-4 pt-3 md:p-0">
@@ -424,9 +425,10 @@ export default function Command() {
         </div>
       </div>
 
-      <div className={`mt-10 grid gap-x-10 gap-y-10 lg:items-start ${columns}`}>
-        <OfficialAlertsPanel />
-        <BriefingPanel />
+      {/* Below the wall, folded: the official feed and the briefing, each one line until opened. */}
+      <div className="mt-4 grid gap-4 lg:grid-cols-2 lg:items-start">
+        <OfficialAlertsPanel className="rise [--i:2]" />
+        <BriefingPanel className="rise [--i:3]" />
       </div>
     </div>
   );
