@@ -8,7 +8,8 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** A group of reading that stays folded until asked for: its title, one key fact, and a chevron.
- *  One hairline round it, so a page of groups reads as a short list of choices. */
+ *  "sheet" (the default) has one hairline round it, so a page of groups reads as a short list of choices.
+ *  "inline" has no box at all, for use inside a sheet or a list ("Show 3 sourced facts", a task's detail). */
 export function ReadingGroup({
   title,
   summary,
@@ -19,6 +20,8 @@ export function ReadingGroup({
   children,
   className = "",
   id,
+  variant = "sheet",
+  level = 2,
 }: {
   title: ReactNode;
   /** The one fact a glance should get, in a few words. */
@@ -31,6 +34,9 @@ export function ReadingGroup({
   children: ReactNode;
   className?: string;
   id?: string;
+  variant?: "sheet" | "inline";
+  /** The heading level of the title row (2 on a page, 3 inside a section). */
+  level?: 2 | 3 | 4;
 }) {
   const [own, setOwn] = useState(defaultOpen);
   const open = openProp ?? own;
@@ -39,26 +45,34 @@ export function ReadingGroup({
     setOwn(!open);
     onOpenChange?.(!open);
   };
+  const Heading = `h${level}` as "h2" | "h3" | "h4";
+  const sheet = variant === "sheet";
   return (
-    <section id={id} data-open={open} className={`group/rg min-w-0 rounded-[16px] border border-line bg-card ${className}`}>
-      <h2 className="m-0">
+    <section id={id} data-open={open} className={`group/rg min-w-0 ${sheet ? "rounded-[16px] border border-line bg-card" : ""} ${className}`}>
+      <Heading className="m-0">
         <button
           type="button"
           onClick={toggle}
           aria-expanded={open}
           aria-controls={bodyId}
-          className="flex w-full items-center gap-4 rounded-[16px] px-5 py-4 text-left transition-colors hover:bg-raised/50"
+          className={
+            sheet
+              ? "flex w-full items-center gap-4 rounded-[16px] px-5 py-4 text-left transition-colors hover:bg-raised/50"
+              : "-mx-2 flex w-[calc(100%+16px)] items-center gap-3 rounded-[10px] px-2 py-2 text-left transition-colors hover:bg-raised/70"
+          }
         >
           <span className="min-w-0 flex-1">
-            <span className="block text-[18px] font-[620] leading-6 text-ink [font-stretch:87.5%]">{title}</span>
+            <span className={`block text-ink ${sheet ? "text-[18px] font-[620] leading-6 [font-stretch:87.5%]" : "text-[15px] font-semibold leading-5 [font-stretch:100%]"}`}>{title}</span>
             {summary && <span className="mt-0.5 block text-[14px] font-normal leading-5 text-muted [font-stretch:100%]">{summary}</span>}
           </span>
           {aside && <span className="hidden shrink-0 items-center gap-2 font-normal [font-stretch:100%] sm:flex">{aside}</span>}
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-raised text-muted transition-transform duration-300 group-data-[open=true]/rg:rotate-180">
-            <ChevronDown size={18} aria-hidden />
+          <span
+            className={`grid shrink-0 place-items-center rounded-full text-muted transition-transform duration-300 group-data-[open=true]/rg:rotate-180 ${sheet ? "h-8 w-8 bg-raised" : "h-6 w-6"}`}
+          >
+            <ChevronDown size={sheet ? 18 : 16} aria-hidden />
           </span>
         </button>
-      </h2>
+      </Heading>
       <div
         id={bodyId}
         className="grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -66,7 +80,7 @@ export function ReadingGroup({
         inert={!open}
       >
         <div className="min-h-0 overflow-hidden">
-          <div className="px-5 pb-5 pt-1">{children}</div>
+          <div className={sheet ? "px-5 pb-5 pt-1" : "pb-2 pt-1"}>{children}</div>
         </div>
       </div>
     </section>
