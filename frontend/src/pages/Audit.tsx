@@ -184,12 +184,13 @@ function NoCalls({ llmEnabled }: { llmEnabled: boolean }) {
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-raised text-muted">
         <Cpu size={20} aria-hidden />
       </span>
-      <div className="min-w-0 max-w-[640px] flex-1 pt-2">
+      {/* Full width, so the fold's chevron sits at the sheet's right edge like every other fold; the reading keeps its measure. */}
+      <div className="min-w-0 flex-1 pt-2">
         {llmEnabled ? (
           <>
             <p className="text-base font-semibold leading-6 text-ink">No AI calls have been made yet.</p>
             <ReadingGroup variant="inline" level={3} title={<span className="text-muted">How to make one</span>} className="mt-1">
-              <p className="text-[15px] leading-6 text-muted">
+              <p className="max-w-[72ch] text-[15px] leading-6 text-muted">
                 Submitting a report from{" "}
                 <Link className="link" to="/report">
                   Report intake
@@ -203,7 +204,7 @@ function NoCalls({ llmEnabled }: { llmEnabled: boolean }) {
           <>
             <p className="text-base font-semibold leading-6 text-ink">No AI calls have been made, because the report reader is in rule-based mode.</p>
             <ReadingGroup variant="inline" level={3} title={<span className="text-muted">How to turn the gateway on</span>} className="mt-1">
-              <p className="text-[15px] leading-6 text-muted">
+              <p className="max-w-[72ch] text-[15px] leading-6 text-muted">
                 It reads reports with keyword rules and makes no AI calls. Setting <Code>PRUNE_API_KEY</Code> and <Code>LLM_MODEL</Code> on the server turns
                 on the gateway.
               </p>
