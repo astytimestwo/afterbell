@@ -188,11 +188,12 @@ export default function About() {
                   <DataBadge simulated={false} />
                 </span>
               </div>
-              <div className="mt-3 space-y-3">
+              {/* One sheet holds every topic: one hairline round the list, space between the topics. */}
+              <div className="mt-3 space-y-1 rounded-[16px] border border-line bg-card px-5 py-3">
                 {topics.map((topic) => {
                   const facts = data.facts.filter((f) => f.topic === topic);
                   return (
-                    <ReadingGroup key={topic} level={3} title={topic} summary={plural(facts.length, "fact")}>
+                    <ReadingGroup key={topic} variant="inline" level={3} title={topic} summary={plural(facts.length, "fact")}>
                       <ul className="grid gap-x-10 gap-y-5 lg:grid-cols-2">
                         {facts.map((fact) => (
                           <li key={fact.id}>

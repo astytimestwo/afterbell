@@ -133,7 +133,8 @@ function BoardTile({ label, simulated, value, sub, alarm = false, quiet = false 
         {alarm && <TriangleAlert size={20} className="shrink-0" aria-hidden />}
         {value}
       </p>
-      <p className="mt-1 text-[13px] leading-[18px] text-muted">{sub}</p>
+      {/* Two lines kept for the line under the value, so the four values sit on one line per row whatever wraps. */}
+      <p className="mt-1 min-h-[36px] text-[13px] leading-[18px] text-muted">{sub}</p>
     </div>
   );
 }
@@ -266,14 +267,15 @@ export default function Replay() {
                   <InfoTip label="What this replay shows">{data.claim}</InfoTip>
                 </p>
               </div>
-              <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
+              {/* As tall as the subtitle row with its "i" button, so the key sits level with it rather than below it. */}
+              <p className="flex min-h-9 flex-wrap items-center gap-2 text-[13px] text-muted">
                 <DataBadge simulated={false} /> news reports
                 <DataBadge simulated className="ml-2" /> Sanket&apos;s response
               </p>
             </header>
 
             {/* The stage: the one instrument on this page. */}
-            <section ref={stageRef} className="night rise rounded-[24px] p-5 sm:p-7" style={{ ["--i" as string]: 1 } as CSSProperties} aria-label="Replay">
+            <section ref={stageRef} className="night rise rounded-[20px] p-5 sm:p-7" style={{ ["--i" as string]: 1 } as CSSProperties} aria-label="Replay">
               <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
                 <Transport {...transport} />
                 <div className="flex items-center gap-4">

@@ -26,16 +26,27 @@ function FactorRow({ label, points, max, detail, basis }: { label: string; point
 /** Can this place treat this hazard today? The score, the gap if there is one and the stock that matters stay in view;
  *  the sourced facts and the factors behind the score wait in folds. It carries its own provenance, so it reads right
  *  in any sheet about 400 px wide or wider. */
-export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPanelData; compact?: boolean }) {
+export function ReadinessPanel({
+  panel,
+  compact = false,
+  named = true,
+}: {
+  panel: ReadinessPanelData;
+  compact?: boolean;
+  /** Off where the sheet's own title already names the hazard and the place. */
+  named?: boolean;
+}) {
   const facts = panel.real_facts ?? (panel.real_fact ? [{ ...panel.real_fact, secondary: false }] : []);
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-[13px] leading-5 text-muted">
-          {panel.label}
-          {panel.district ? `, ${panel.district}` : ""}
-        </p>
-        <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        {named && (
+          <p className="mb-1 text-[13px] leading-5 text-muted">
+            {panel.label}
+            {panel.district ? `, ${panel.district}` : ""}
+          </p>
+        )}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="flex items-baseline gap-2 text-ink">
             <span className="figure text-[44px]">
               <CountUp value={panel.score} />
