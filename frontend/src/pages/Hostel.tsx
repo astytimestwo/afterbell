@@ -30,7 +30,7 @@ export function hostelPlace(data: HostelData): string {
   return `${data.block ? `${data.block} block, ` : ""}${data.district} district`;
 }
 
-/** The kit's `grow` draws a bar sideways; these are columns, so they draw upward with the same curve and stagger.
+/** The kit's `draw` class draws a bar sideways; these are columns, so they draw upward with the same curve and stagger.
  *  The first frame paints them at zero, the next sets their height. Later changes (a new count) glide without delay.
  *  Reduced motion turns every transition off, so the columns simply appear. */
 function useDrawn(): { drawn: boolean; settled: boolean } {
