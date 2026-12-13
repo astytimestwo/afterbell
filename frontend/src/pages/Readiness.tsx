@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { BandTag, DataBadge } from "../components/Badges";
 import { DistrictMap, type MapMode } from "../components/DistrictMap";
+import { CountUp, InfoTip, ReadingGroup, rise } from "../components/Focus";
 import { LoadState, PageHeader, Panel, Section } from "../components/Panel";
 import { ReadinessPanel } from "../components/ReadinessPanel";
 import { useApi } from "../lib/api";
@@ -10,6 +11,7 @@ import type { DistrictSummary, ReadinessBoard, ReadinessBoardRow } from "../lib/
 type Hazard = ReadinessBoard["hazards"][number];
 type Sort = { by: "name"; dir: "asc" | "desc" } | { by: "score"; hazard: string; dir: "asc" | "desc" };
 type Counts = { ready: number; partly: number; not: number };
+type Fill = "full" | "half" | "none";
 
 const DEFAULT_DISTRICT = "Balasore";
 const DEFAULT_HAZARD = "methanol";
@@ -17,12 +19,14 @@ const MAP_MODES: readonly string[] = ["methanol", "snakebite", "outbreak"];
 // Tailwind's xl breakpoint: from here the breakdown sits beside the table, below it underneath.
 const SIDE_BY_SIDE = "(min-width: 80rem)";
 
-// The three bands in board order, each with its word, its gauge dot and its colour, so a count never rests on colour alone.
-const BANDS: { key: keyof Counts; word: string; fill: "full" | "half" | "none"; text: string; bar: string }[] = [
-  { key: "ready", word: "ready", fill: "full", text: "text-ok", bar: "bg-ok" },
-  { key: "partly", word: "partly ready", fill: "half", text: "text-moderate", bar: "bg-moderate" },
-  { key: "not", word: "not ready", fill: "none", text: "text-critical", bar: "bg-critical" },
+// The three bands in board order: the word, the gauge dot and its colour, so a band never rests on colour alone.
+// The cut-offs follow band() in backend/app/services/readiness.py.
+const BANDS: { key: keyof Counts; band: string; word: string; range: string; fill: Fill; text: string; bar: string }[] = [
+  { key: "ready", band: "Ready", word: "ready", range: "70+", fill: "full", text: "text-ok", bar: "bg-ok" },
+  { key: "partly", band: "Partly ready", word: "partly ready", range: "40 to 69", fill: "half", text: "text-moderate", bar: "bg-moderate" },
+  { key: "not", band: "Not ready", word: "not ready", range: "under 40", fill: "none", text: "text-critical", bar: "bg-critical" },
 ];
+const bandOf = (band: string) => BANDS.find((b) => b.band === band) ?? BANDS[1];
 
 function isMapMode(key: string): key is MapMode {
   return MAP_MODES.includes(key);
@@ -58,48 +62,55 @@ function bandCounts(rows: ReadinessBoardRow[], hazard: string): Counts {
 }
 
 /** The same gauge dot as the band tags: full, half or empty. */
-function GaugeDot({ fill, className }: { fill: "full" | "half" | "none"; className: string }) {
+function GaugeDot({ fill, className, size = 10 }: { fill: Fill; className: string; size?: number }) {
   return (
-    <svg viewBox="0 0 10 10" width="10" height="10" className={`shrink-0 ${className}`} aria-hidden>
+    <svg viewBox="0 0 10 10" width={size} height={size} className={`shrink-0 ${className}`} aria-hidden>
       <circle cx="5" cy="5" r="4.25" fill={fill === "full" ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" />
       {fill === "half" && <path d="M5 0.75a4.25 4.25 0 0 0 0 8.5z" fill="currentColor" />}
     </svg>
   );
 }
 
-/** One sheet across the top: for each hazard, how many districts fall in each band. A block sorts the table by that hazard, lowest first. */
-function SummaryStrip({ rows, hazards, sort, onSort }: { rows: ReadinessBoardRow[]; hazards: Hazard[]; sort: Sort; onSort: (hazard: string) => void }) {
+/** The focal strip: for each hazard, how many districts cannot treat it today, and the split across the three bands.
+ *  A card sorts the table by its hazard, lowest first; pressed again, the table goes back to name order. */
+function HazardCards({ rows, hazards, sort, onSort }: { rows: ReadinessBoardRow[]; hazards: Hazard[]; sort: Sort; onSort: (hazard: string) => void }) {
   return (
-    <Panel>
-      <p className="-mt-1 mb-4 flex flex-wrap items-center gap-2 text-[13px] leading-5 text-muted">
-        Out of {rows.length} districts
-        <DataBadge simulated />
-      </p>
-      <div className="grid gap-6 md:grid-cols-3">
-        {hazards.map((h) => {
+    <Section title="Districts not ready" aside={<DataBadge simulated />}>
+      <div className="grid gap-4 md:grid-cols-3">
+        {hazards.map((h, index) => {
           const counts = bandCounts(rows, h.key);
+          const scored = counts.ready + counts.partly + counts.not;
           const active = sort.by === "score" && sort.hazard === h.key && sort.dir === "asc";
+          const { className: riseClass, style } = rise(index);
           return (
             <button
               key={h.key}
               type="button"
               aria-pressed={active}
               onClick={() => onSort(h.key)}
-              className="-m-3 rounded-[10px] p-3 text-left transition-colors hover:bg-paper aria-pressed:bg-raised"
+              style={style}
+              className={`${riseClass} flex h-full flex-col justify-start rounded-[14px] border border-line bg-card p-5 text-left transition-[border-color,box-shadow] hover:border-line-strong aria-pressed:border-ink aria-pressed:shadow-[inset_0_0_0_1px_var(--color-ink)]`}
             >
               <span className="block text-[15px] font-semibold leading-5 text-ink">{h.label}</span>
-              <span className="mt-3 flex h-2.5 gap-0.5 overflow-hidden rounded-full" aria-hidden>
-                {BANDS.map((b) =>
-                  counts[b.key] > 0 ? <span key={b.key} className={`h-full ${b.bar}`} style={{ flexGrow: counts[b.key], flexBasis: 0 }} /> : null,
-                )}
+              <span className="mt-3 flex items-baseline gap-2.5">
+                <span className="figure text-[56px] text-ink">
+                  <CountUp value={counts.not} />
+                </span>
+                <span className="text-[15px] leading-5 text-muted">of {scored} not ready</span>
               </span>
-              <span className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[13px] leading-5 text-muted">
-                {BANDS.map((b, index) => (
+              <span className="mt-4 block">
+                <span className="grow flex h-2.5 gap-0.5 overflow-hidden rounded-full" style={{ ["--i" as string]: index }} aria-hidden>
+                  {BANDS.map((b) =>
+                    counts[b.key] > 0 ? <span key={b.key} className={`h-full ${b.bar}`} style={{ flexGrow: counts[b.key], flexBasis: 0 }} /> : null,
+                  )}
+                </span>
+              </span>
+              <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] leading-5 text-muted">
+                {BANDS.map((b) => (
                   <span key={b.key} className="inline-flex items-center gap-1.5 whitespace-nowrap">
                     <GaugeDot fill={b.fill} className={b.text} />
                     <span>
                       <span className="tabular font-semibold text-ink">{counts[b.key]}</span> {b.word}
-                      {index < BANDS.length - 1 ? "," : ""}
                     </span>
                   </span>
                 ))}
@@ -109,7 +120,7 @@ function SummaryStrip({ rows, hazards, sort, onSort }: { rows: ReadinessBoardRow
           );
         })}
       </div>
-    </Panel>
+    </Section>
   );
 }
 
@@ -134,43 +145,17 @@ function SortButton({ label, state, action, onClick }: { label: string; state: s
   );
 }
 
-function BoardLegend({ board }: { board: ReadinessBoard }) {
+/** What the board's scores mean: the bands, the four factors, and what is real. Waits behind the "i" beside the title. */
+function ScoreTip({ board }: { board: ReadinessBoard }) {
   return (
-    <Section title="How to read this board">
-      <div className="grid gap-x-10 gap-y-4 text-[14px] leading-[21px] md:grid-cols-2">
-        <div className="space-y-3">
-          {/* Cut-offs follow band() in backend/app/services/readiness.py. */}
-          <ul className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Bands, by score out of 100">
-            <li className="inline-flex items-center gap-2">
-              <BandTag band="Ready" /> <span className="text-ink">70 or more</span>
-            </li>
-            <li className="inline-flex items-center gap-2">
-              <BandTag band="Partly ready" /> <span className="text-ink">40 to 69</span>
-            </li>
-            <li className="inline-flex items-center gap-2">
-              <BandTag band="Not ready" /> <span className="text-ink">under 40</span>
-            </li>
-          </ul>
-          <p className="text-ink">{board.note}</p>
-          <p className="text-muted">
-            Each score adds four factors: the key treatment within {board.reach_km} km, the distance to the nearest site that has it, support capacity
-            within {board.reach_km} km, and seasonal risk this month. Open a score to see the points for each.
-          </p>
-        </div>
-        <ul className="space-y-3" aria-label="What is real and what is simulated">
-          <li className="text-ink">
-            <DataBadge simulated className="mr-2" />
-            Every stock figure, and every score and band built from them.
-          </li>
-          <li className="text-ink">
-            <DataBadge simulated={false} className="mr-2" />
-            Hospital names and locations (OpenStreetMap), district boundaries, the outbreak reports behind the seasonal factor for outbreak illness,
-            and the Simulia fact.
-          </li>
-          <li className="text-muted">The seasonal weighting for snakebite is an assumption, and its breakdown says so.</li>
-        </ul>
-      </div>
-    </Section>
+    <InfoTip label="How scores work">
+      <span className="block">A score of 70 or more out of 100 is Ready, 40 to 69 is Partly ready, and under 40 is Not ready.</span>
+      <span className="mt-2 block">
+        Each score adds four factors: the key treatment within {board.reach_km} km, the distance to the nearest site that has it, support capacity within{" "}
+        {board.reach_km} km, and seasonal risk this month. Open a score to see the points for each.
+      </span>
+      <span className="mt-2 block">{board.note}</span>
+    </InfoTip>
   );
 }
 
@@ -208,7 +193,6 @@ export default function Readiness() {
   const sortByName = () => setSort((s) => (s.by === "name" && s.dir === "asc" ? { by: "name", dir: "desc" } : { by: "name", dir: "asc" }));
   const sortByHazard = (key: string) =>
     setSort((s) => (s.by === "score" && s.hazard === key && s.dir === "asc" ? { by: "score", hazard: key, dir: "desc" } : { by: "score", hazard: key, dir: "asc" }));
-  // A block in the strip sorts by its hazard, lowest first; pressed again, it puts the table back in name order.
   const sortLowestFirst = (key: string) =>
     setSort((s) => (s.by === "score" && s.hazard === key && s.dir === "asc" ? { by: "name", dir: "asc" } : { by: "score", hazard: key, dir: "asc" }));
 
@@ -242,6 +226,9 @@ export default function Readiness() {
     // scrolling sideways (from 768 px): inside a box that scrolls, a top offset would push the row down over the first
     // districts. Below 768 px the table scrolls in its own box and only the district column sticks.
     const head = "bg-card shadow-[inset_0_-1px_0_var(--color-line)] md:top-16";
+    const tableRise = rise(3);
+    const sideRise = rise(4);
+    const groupRise = rise(5);
 
     return (
       <>
@@ -250,24 +237,33 @@ export default function Readiness() {
             {notes.join(" ")}
           </p>
         )}
-        <SummaryStrip rows={rows} hazards={hazards} sort={sort} onSort={sortLowestFirst} />
+        <HazardCards rows={rows} hazards={hazards} sort={sort} onSort={sortLowestFirst} />
 
-        {/* The breakdown column grows to 480 px once the table has its 540 px. */}
-        <div className="mt-8 grid gap-x-8 gap-y-10 xl:grid-cols-[minmax(540px,1fr)_minmax(400px,480px)]">
-          <div className="min-w-0 xl:col-start-1 xl:row-start-1">
+        {/* The breakdown column grows to 500 px once the table has its 520 px. */}
+        <div className="mt-10 grid gap-x-8 gap-y-6 xl:grid-cols-[minmax(520px,1fr)_minmax(420px,500px)]">
+          <div className={`min-w-0 xl:col-start-1 xl:row-start-1 ${tableRise.className}`} style={tableRise.style}>
             <Panel title="Readiness by district" aside={<DataBadge simulated />} bodyClassName="pb-2">
               <p className="sr-only" aria-live="polite">
                 {sortSentence(sort, hazards)}
               </p>
+              {/* One key for every cell: the dot is the band, the number the score out of 100. */}
+              <ul className="flex flex-wrap gap-x-5 gap-y-1 px-5 pb-2 text-[13px] leading-5 text-muted" aria-label="Key">
+                {BANDS.map((b) => (
+                  <li key={b.key} className="inline-flex items-center gap-1.5">
+                    <GaugeDot fill={b.fill} className={b.text} />
+                    <span className="font-medium text-ink">{b.band}</span> {b.range}
+                  </li>
+                ))}
+              </ul>
               <div className="overflow-x-auto md:overflow-visible">
-                <table className="w-full min-w-[520px] text-left text-sm">
+                <table className="w-full min-w-[440px] text-left text-sm">
                   <caption className="sr-only">Readiness score out of 100 and band for each district and hazard. Select a score to open its breakdown.</caption>
                   <thead>
                     <tr className="text-[13px] text-muted">
                       <th
                         scope="col"
                         aria-sort={nameState ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}
-                        className={`${head} sticky left-0 z-[3] py-2.5 pl-5 pr-2 align-bottom font-medium`}
+                        className={`${head} sticky left-0 z-[3] w-[28%] py-2.5 pl-5 pr-2 align-bottom font-medium`}
                       >
                         <SortButton
                           label="District"
@@ -284,7 +280,7 @@ export default function Readiness() {
                             key={h.key}
                             scope="col"
                             aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}
-                            className={`${head} py-2.5 pl-3 align-bottom font-medium md:sticky md:z-[2] ${index === hazards.length - 1 ? "pr-5" : "pr-2"}`}
+                            className={`${head} w-[24%] py-2.5 pl-3 align-bottom font-medium md:sticky md:z-[2] ${index === hazards.length - 1 ? "pr-5" : "pr-2"}`}
                           >
                             <SortButton
                               label={h.label}
@@ -302,12 +298,12 @@ export default function Readiness() {
                       const isRow = r.district === row.district;
                       return (
                         <tr key={r.district} className={`border-b border-line last:border-0 ${isRow ? "bg-raised" : ""}`}>
-                          <th scope="row" className={`sticky left-0 z-[1] py-1 pl-5 pr-2 text-left font-medium text-ink ${isRow ? "bg-raised" : "bg-card"}`}>
+                          <th scope="row" className={`sticky left-0 z-[1] py-0.5 pl-5 pr-2 text-left font-medium text-ink ${isRow ? "bg-raised" : "bg-card"}`}>
                             {r.district}
                           </th>
                           {hazards.map((h, index) => {
                             const c = r.hazards[h.key];
-                            const pad = `py-1 pl-1 ${index === hazards.length - 1 ? "pr-4" : "pr-1"}`;
+                            const pad = `py-0.5 pl-1 ${index === hazards.length - 1 ? "pr-4" : "pr-1"}`;
                             if (!c) {
                               return (
                                 <td key={h.key} className={`${pad} text-xs text-muted`}>
@@ -316,6 +312,7 @@ export default function Readiness() {
                               );
                             }
                             const selected = isRow && h.key === hazard.key;
+                            const b = bandOf(c.band);
                             return (
                               <td key={h.key} className={pad}>
                                 <button
@@ -323,11 +320,12 @@ export default function Readiness() {
                                   onClick={() => select(r.district, h.key, true)}
                                   aria-current={selected ? "true" : undefined}
                                   aria-label={`${r.district}, ${h.label.toLowerCase()}: ${c.score} of 100, ${c.band.toLowerCase()}`}
-                                  className={`rounded-[8px] px-2 py-1.5 transition-colors ${
+                                  className={`inline-flex items-center gap-2 rounded-[8px] px-2 py-1.5 transition-colors ${
                                     selected ? "bg-card ring-2 ring-ink" : isRow ? "hover:bg-card" : "hover:bg-raised"
                                   }`}
                                 >
-                                  <BandTag band={c.band} score={c.score} />
+                                  <span className="tabular min-w-[2ch] text-right font-medium text-ink">{c.score}</span>
+                                  <GaugeDot fill={b.fill} className={b.text} size={11} />
                                 </button>
                               </td>
                             );
@@ -341,7 +339,10 @@ export default function Readiness() {
             </Panel>
           </div>
 
-          <div className="min-w-0 space-y-4 [scrollbar-width:thin] xl:sticky xl:top-[72px] xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:max-h-[calc(100vh-var(--chrome,96px)-32px)] xl:self-start xl:overflow-y-auto">
+          <div
+            className={`min-w-0 space-y-4 [scrollbar-width:thin] xl:sticky xl:top-[72px] xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:max-h-[calc(100vh-var(--chrome,96px)-32px)] xl:self-start xl:overflow-y-auto ${sideRise.className}`}
+            style={sideRise.style}
+          >
             {mapMode && (
               <div>
                 <div className="night rounded-[14px] p-2">
@@ -355,7 +356,6 @@ export default function Readiness() {
                   />
                 </div>
                 <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[13px] leading-5 text-faint">
-                  <span>Shaded by {hazard.label.toLowerCase()} band</span>
                   <BandTag band="Ready" /> <BandTag band="Partly ready" /> <BandTag band="Not ready" />
                   <span>Select a district to open it</span>
                 </p>
@@ -377,8 +377,30 @@ export default function Readiness() {
             </p>
           </div>
 
-          <div className="min-w-0 xl:col-start-1 xl:row-start-2">
-            <BoardLegend board={data} />
+          <div className={`min-w-0 xl:col-start-1 xl:row-start-2 ${groupRise.className}`} style={groupRise.style}>
+            <ReadingGroup
+              title="What is real here and what is simulated"
+              summary="Stock and scores are simulated; places and reports are real"
+              aside={
+                <>
+                  <DataBadge simulated />
+                  <DataBadge simulated={false} />
+                </>
+              }
+            >
+              <ul className="max-w-[72ch] space-y-3 text-[14px] leading-[21px]">
+                <li className="text-ink">
+                  <DataBadge simulated className="mr-2" />
+                  Every stock figure, and every score and band built from them.
+                </li>
+                <li className="text-ink">
+                  <DataBadge simulated={false} className="mr-2" />
+                  Hospital names and locations (OpenStreetMap), district boundaries, the outbreak reports behind the seasonal factor for outbreak illness,
+                  and the Simulia fact.
+                </li>
+                <li className="text-muted">The seasonal weighting for snakebite is an assumption, and its breakdown says so.</li>
+              </ul>
+            </ReadingGroup>
           </div>
         </div>
       </>
@@ -387,7 +409,11 @@ export default function Readiness() {
 
   return (
     <div>
-      <PageHeader title="Readiness board" lead="Whether the treatment each hazard needs is within reach of each district today." />
+      <PageHeader
+        title="Readiness board"
+        lead="Whether the treatment each hazard needs is within reach of each district today."
+        aside={data ? <ScoreTip board={data} /> : undefined}
+      />
       <LoadState loading={board.loading && !data} error={data ? null : board.error && `${board.error.trim().replace(/\.?$/, ".")} Reload the page to try again.`}>
         {content()}
       </LoadState>

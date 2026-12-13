@@ -1,6 +1,6 @@
-import { ChevronRight } from "lucide-react";
 import { Fragment, useState, type ReactNode } from "react";
 import { DataBadge, ModeChip, SourceLink } from "../components/Badges";
+import { CountUp, InfoTip, ReadingGroup, rise } from "../components/Focus";
 import { LoadState, PageHeader, Panel, Section } from "../components/Panel";
 import { useApi } from "../lib/api";
 
@@ -33,33 +33,6 @@ type HistoryData = {
   ingest: { note: string };
   reporting_speed?: Record<"odisha" | "india", { with_both_dates: number; same_day: number; within_2_days: number }>;
 };
-
-/** How fast outbreaks reached the national reports: Odisha beside India, all years. */
-function ReportingSpeed({ speed }: { speed: NonNullable<HistoryData["reporting_speed"]> }) {
-  const pct = (n: number, of: number) => Math.round((n / of) * 100);
-  const rows = [
-    { name: "Odisha", ...speed.odisha },
-    { name: "India", ...speed.india },
-  ];
-  return (
-    <Section title="Reported the day they began" aside={<DataBadge simulated={false} />}>
-      <dl className="grid grid-cols-2 gap-x-6">
-        {rows.map((r) => (
-          <div key={r.name}>
-            <dt className="text-[14px] leading-5 text-muted">{r.name}</dt>
-            <dd className="figure mt-2 text-[48px] text-ink">{pct(r.same_day, r.with_both_dates)}%</dd>
-            <dd className="mt-2 text-[13px] leading-[18px] text-muted">
-              {r.same_day.toLocaleString("en-IN")} of {r.with_both_dates.toLocaleString("en-IN")}; {pct(r.within_2_days, r.with_both_dates)}% within two days
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-4 text-[13px] leading-[19px] text-muted">
-        Days from each report&apos;s start of outbreak to its date of reporting, 2024 to 2026, where both dates were read. Outbreaks already reach the system fast; Sanket works on what happens after.
-      </p>
-    </Section>
-  );
-}
 
 type ClassScore = { group: string; label: string; precision: number; recall: number; f1: number; support: number };
 type Metrics = {
@@ -97,6 +70,43 @@ const EMPTY = "rgba(20,33,61,0.035)";
 const navy = (alpha: number) => `rgba(20,33,61,${alpha})`;
 /** Which step a count falls in, out of the largest count on show. */
 const rampStep = (value: number, max: number) => Math.min(RAMP.length - 1, Math.max(0, Math.ceil((value / Math.max(1, max)) * RAMP.length) - 1));
+
+/** How fast outbreaks reached the national reports: Odisha beside India, all years. */
+function ReportingSpeed({ speed }: { speed: NonNullable<HistoryData["reporting_speed"]> }) {
+  const share = (n: number, of: number) => Math.round((n / of) * 100);
+  const rows = [
+    { name: "Odisha", ...speed.odisha },
+    { name: "India", ...speed.india },
+  ];
+  return (
+    <Section
+      title="Reported the day they began"
+      aside={
+        <>
+          <DataBadge simulated={false} />
+          <InfoTip label="How" align="right">
+            Days from each report&apos;s start of outbreak to its date of reporting, 2024 to 2026, where both dates were read. Outbreaks already reach the system fast;
+            Sanket works on what happens after.
+          </InfoTip>
+        </>
+      }
+    >
+      <dl className="grid grid-cols-2 gap-x-6">
+        {rows.map((r) => (
+          <div key={r.name}>
+            <dt className="text-[14px] leading-5 text-muted">{r.name}</dt>
+            <dd className="figure mt-2 text-[56px] text-ink">
+              <CountUp value={share(r.same_day, r.with_both_dates)} format={(n) => `${Math.round(n)}%`} />
+            </dd>
+            <dd className="mt-2 text-[13px] leading-[18px] text-muted">
+              {r.same_day.toLocaleString("en-IN")} of {r.with_both_dates.toLocaleString("en-IN")}; {share(r.within_2_days, r.with_both_dates)}% within two days
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+  );
+}
 
 function Heatmap({ data }: { data: HistoryData }) {
   const cells = new Map(data.heatmap.map((c) => [`${c.district}|${c.month}`, c]));
@@ -158,9 +168,8 @@ function HeatKey({ max }: { max: number }) {
           <span key={alpha} className="h-3.5 w-6 rounded-[3px]" style={{ backgroundColor: navy(alpha) }} />
         ))}
       </span>
-      <span>More</span>
-      <span className="ml-2 text-faint">
-        The darkest step reaches {max} outbreak{max === 1 ? "" : "s"} in one district in one month
+      <span>
+        More, up to <span className="tabular font-semibold text-ink">{max}</span> in a month
       </span>
     </p>
   );
@@ -171,13 +180,14 @@ function Figure({ label, value, note, quiet = false }: { label: string; value: R
   return (
     <div>
       <dt className="text-[14px] leading-5 text-muted">{label}</dt>
-      <dd className={`figure mt-2 text-[44px] ${quiet ? "text-muted" : "text-ink"}`}>{value}</dd>
+      <dd className={`figure mt-2 text-[48px] ${quiet ? "text-muted" : "text-ink"}`}>{value}</dd>
       <dd className="mt-2 max-w-[42ch] text-[13px] leading-[18px] text-muted">{note}</dd>
     </div>
   );
 }
 
-function MetricsCard({ data }: { data: MetricsData }) {
+/** The model's measured results. Its figures count up the first time the group is opened. */
+function MetricsCard({ data, shown }: { data: MetricsData; shown: boolean }) {
   const m = data.baseline;
   if (!m) {
     return (
@@ -186,12 +196,26 @@ function MetricsCard({ data }: { data: MetricsData }) {
       </p>
     );
   }
+  const at = (value: number) => (shown ? value : 0);
   return (
-    <div className="space-y-8">
+    <div className="space-y-7">
       <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3">
-        <Figure label="Accuracy on held-out reports" value={pct(m.accuracy)} note={`n = ${m.n_test} outbreaks the model never saw`} />
-        <Figure label="Macro-F1" value={m.macro_f1.toFixed(3)} note="Average over cause groups, so rare groups count as much as common ones" />
-        <Figure label="For comparison: always guessing the commonest group" value={pct(m.majority_class.accuracy)} note={m.majority_class.label} quiet />
+        <Figure
+          label="Accuracy on held-out reports"
+          value={<CountUp value={at(m.accuracy * 100)} format={(n) => `${n.toFixed(1)}%`} />}
+          note={`n = ${m.n_test} outbreaks the model never saw`}
+        />
+        <Figure
+          label="Macro-F1"
+          value={<CountUp value={at(m.macro_f1)} format={(n) => n.toFixed(3)} />}
+          note="Average over cause groups, so rare groups count as much as common ones"
+        />
+        <Figure
+          label="For comparison: always guessing the commonest group"
+          value={<CountUp value={at(m.majority_class.accuracy * 100)} format={(n) => `${n.toFixed(1)}%`} />}
+          note={m.majority_class.label}
+          quiet
+        />
       </dl>
 
       <dl className="grid gap-x-10 gap-y-4 text-[15px] leading-[22px] md:grid-cols-2">
@@ -210,14 +234,25 @@ function MetricsCard({ data }: { data: MetricsData }) {
           <dt className="text-[13px] leading-5 text-muted">What the model sees</dt>
           <dd className="mt-0.5 text-ink">{m.input}</dd>
         </div>
+        <div>
+          <dt className="text-[13px] leading-5 text-muted">What the model does not cover</dt>
+          <dd className="mt-0.5 text-ink">{data.rules_note}</dd>
+        </div>
       </dl>
 
-      <details className="group">
-        <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded text-[15px] font-semibold leading-6 text-ink [&::-webkit-details-marker]:hidden">
-          <ChevronRight size={18} className="shrink-0 text-muted transition-transform group-open:rotate-90" aria-hidden />
-          Results for each cause group and the confusion matrix
-        </summary>
-        <div className="mt-4 grid items-start gap-x-12 gap-y-8 pl-[26px] xl:grid-cols-[minmax(0,1fr)_auto]">
+      {/* Shown only once a second model has been scored; the submitted build has none. */}
+      {data.adaption && data.adaption.accuracy !== undefined && (
+        <div className="text-sm">
+          <p className="font-semibold text-ink">Adaption model</p>
+          <p className="text-ink">
+            Accuracy {pct(data.adaption.accuracy)}, macro-F1 {data.adaption.macro_f1?.toFixed(3)} on the same {data.adaption.n_test} held-out outbreaks.
+            {data.adaption.model ? ` ${data.adaption.model}.` : ""}
+          </p>
+        </div>
+      )}
+
+      <ReadingGroup variant="inline" level={3} title="Results for each cause group and the confusion matrix">
+        <div className="grid items-start gap-x-12 gap-y-8 pt-2 xl:grid-cols-[minmax(0,1fr)_auto]">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[520px] text-left text-sm">
               <thead className="text-[13px] text-muted">
@@ -283,24 +318,7 @@ function MetricsCard({ data }: { data: MetricsData }) {
             </div>
           </div>
         </div>
-      </details>
-
-      <div className={`grid gap-3 text-sm ${data.adaption?.accuracy !== undefined ? "sm:grid-cols-2" : ""}`}>
-        {/* Shown only once a second model has been scored; the submitted build has none. */}
-        {data.adaption && data.adaption.accuracy !== undefined && (
-          <div>
-            <p className="font-semibold text-ink">Adaption model</p>
-            <p className="text-ink">
-              Accuracy {pct(data.adaption.accuracy)}, macro-F1 {data.adaption.macro_f1?.toFixed(3)} on the same {data.adaption.n_test} held-out outbreaks.
-              {data.adaption.model ? ` ${data.adaption.model}.` : ""}
-            </p>
-          </div>
-        )}
-        <div>
-          <p className="font-semibold text-ink">What the model does not cover</p>
-          <p className="mt-0.5 text-muted">{data.rules_note}</p>
-        </div>
-      </div>
+      </ReadingGroup>
     </div>
   );
 }
@@ -308,19 +326,37 @@ function MetricsCard({ data }: { data: MetricsData }) {
 export default function History() {
   const [year, setYear] = useState<number | null>(null);
   const [open, setOpen] = useState<string | null>(null);
+  // The model's figures count up when its group is first opened, not while it is folded.
+  const [modelSeen, setModelSeen] = useState(false);
   const history = useApi<HistoryData>(year ? `/history?year=${year}` : "/history");
   const metrics = useApi<MetricsData>("/model/metrics");
   const data = history.data;
   const maxGroup = Math.max(1, ...(data?.by_group.map((g) => g.outbreaks) ?? [1]));
+  const model = metrics.data?.baseline ?? null;
+  const modelSummary = model
+    ? `${pct(model.accuracy)} accuracy on ${model.n_test.toLocaleString("en-IN")} reports it never saw`
+    : metrics.data
+      ? "Not loaded on this server"
+      : metrics.error
+        ? "Could not load the results"
+        : "Loading";
+  const blocks = [rise(0), rise(1), rise(2), rise(3), rise(4)];
 
   return (
     <div>
       <PageHeader
         title="History"
-        lead="Outbreaks in Odisha from the national weekly reports, and how the likely-cause model does on reports it has never seen"
-        aside={<DataBadge simulated={false} />}
+        lead="Outbreaks in Odisha from the national weekly reports."
+        aside={
+          <>
+            <DataBadge simulated={false} />
+            <InfoTip label="About this page">
+              Outbreaks in Odisha from the national weekly reports, and how the likely-cause model does on reports it has never seen.
+            </InfoTip>
+          </>
+        }
       />
-      <div className="min-w-0 space-y-12">
+      <div className="min-w-0 space-y-4">
         <LoadState loading={history.loading && !data} error={data ? null : history.error}>
           {data && data.total_rows_all_years === 0 && (
             <p className="rounded-[14px] border border-line bg-card px-5 py-5 text-sm text-muted">
@@ -340,116 +376,142 @@ export default function History() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
-                <Panel title="Outbreaks by district and month" aside={<DataBadge simulated={false} />}>
-                  <Heatmap data={data} />
-                  <HeatKey max={Math.max(1, data.max_outbreaks_in_a_cell)} />
-                  <p className="mt-2 max-w-[110ch] text-[13px] leading-5 text-muted">
-                    Each cell is the number of outbreaks that began in that calendar month. Source: <SourceLink href={data.source.url}>{data.source.name}</SourceLink>.{" "}
-                    {data.ingest.note}
-                  </p>
-                </Panel>
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-8 xl:grid-cols-[minmax(0,1fr)_360px]">
+                <div className={`min-w-0 ${blocks[0].className}`} style={blocks[0].style}>
+                  <Panel
+                    title="Outbreaks by district and month"
+                    aside={
+                      <>
+                        <DataBadge simulated={false} />
+                        <InfoTip label="Source" align="right">
+                          Each cell is the number of outbreaks that began in that calendar month. Source:{" "}
+                          <a className="underline decoration-paper/40 underline-offset-[3px] hover:decoration-paper" href={data.source.url} target="_blank" rel="noopener noreferrer">
+                            {data.source.name}
+                          </a>
+                          . {data.ingest.note}
+                        </InfoTip>
+                      </>
+                    }
+                  >
+                    <Heatmap data={data} />
+                    <HeatKey max={Math.max(1, data.max_outbreaks_in_a_cell)} />
+                  </Panel>
+                </div>
                 <div className="grid min-w-0 content-start gap-10 pt-4 md:grid-cols-2 xl:grid-cols-1">
-                  {data.reporting_speed && <ReportingSpeed speed={data.reporting_speed} />}
-                  <Section title="By cause group" aside={<DataBadge simulated={false} />}>
-                    <ul className="space-y-3">
-                      {data.by_group.map((g) => (
-                        <li key={g.group} className="text-[14px] leading-5">
-                          <div className="flex justify-between gap-3">
-                            <span className="text-ink">{g.label}</span>
-                            <span className="tabular font-semibold text-ink">{g.outbreaks}</span>
-                          </div>
-                          <div className="mt-1.5 h-1.5 rounded-full bg-raised" aria-hidden>
-                            <div className="h-full rounded-full bg-navy-700" style={{ width: `${(g.outbreaks / maxGroup) * 100}%` }} />
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-4 text-[13px] leading-[19px] text-muted">
-                      Groups are assigned from the disease named in each report. The mapping is in data/cause_groups.json.
-                    </p>
-                  </Section>
+                  {data.reporting_speed && (
+                    <div className={blocks[1].className} style={blocks[1].style}>
+                      <ReportingSpeed speed={data.reporting_speed} />
+                    </div>
+                  )}
+                  <div className={blocks[2].className} style={blocks[2].style}>
+                    <Section
+                      title="By cause group"
+                      aside={
+                        <>
+                          <DataBadge simulated={false} />
+                          <InfoTip label="How" align="right">
+                            Groups are assigned from the disease named in each report. The mapping is in data/cause_groups.json.
+                          </InfoTip>
+                        </>
+                      }
+                    >
+                      <ul className="space-y-3">
+                        {data.by_group.map((g, index) => (
+                          <li key={g.group} className="text-[14px] leading-5">
+                            <div className="flex justify-between gap-3">
+                              <span className="text-ink">{g.label}</span>
+                              <span className="tabular font-semibold text-ink">{g.outbreaks}</span>
+                            </div>
+                            <div className="mt-1.5 h-1.5 rounded-full bg-raised" aria-hidden>
+                              <div
+                                className="grow h-full rounded-full bg-navy-700"
+                                style={{ width: `${(g.outbreaks / maxGroup) * 100}%`, ["--i" as string]: index }}
+                              />
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </Section>
+                  </div>
                 </div>
               </div>
             </div>
           )}
         </LoadState>
 
-        <Section title="Likely-cause model: measured results" aside={metrics.data?.baseline ? <ModeChip>Baseline model, scikit-learn</ModeChip> : null}>
-          <LoadState loading={metrics.loading && !metrics.data} error={metrics.data ? null : metrics.error}>
-            {metrics.data && <MetricsCard data={metrics.data} />}
-          </LoadState>
-        </Section>
+        <div className={`pt-6 ${blocks[3].className}`} style={blocks[3].style}>
+          <ReadingGroup
+            title="Likely-cause model"
+            summary={modelSummary}
+            aside={model ? <ModeChip>Baseline model, scikit-learn</ModeChip> : undefined}
+            onOpenChange={(next) => next && setModelSeen(true)}
+          >
+            <LoadState loading={metrics.loading && !metrics.data} error={metrics.data ? null : metrics.error}>
+              {metrics.data && <MetricsCard data={metrics.data} shown={modelSeen} />}
+            </LoadState>
+          </ReadingGroup>
+        </div>
 
         {data && data.rows.length > 0 && (
-          <Panel
-            title="Reported outbreaks"
-            aside={
-              <>
-                <span>
-                  {data.rows_shown} of {data.rows_matching} shown, newest first
-                </span>
-                <DataBadge simulated={false} />
-              </>
-            }
-            bodyClassName="pb-2"
-          >
-            <div className="max-h-[560px] overflow-auto">
-              <table className="w-full min-w-[760px] text-left text-sm">
-                <thead className="sticky top-0 z-[1] bg-card text-[13px] text-muted shadow-[inset_0_-1px_0_var(--color-line)]">
-                  <tr>
-                    <th className="py-2.5 pl-5 pr-3 font-medium">Began</th>
-                    <th className="py-2.5 pr-3 font-medium">District</th>
-                    <th className="py-2.5 pr-3 font-medium">Disease as reported</th>
-                    <th className="py-2.5 pr-3 text-right font-medium">Cases</th>
-                    <th className="py-2.5 pr-3 text-right font-medium">Deaths</th>
-                    <th className="py-2.5 pr-3 font-medium">Status</th>
-                    <th className="py-2.5 pr-5 font-medium">Report</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.rows.map((row) => (
-                    <Fragment key={row.outbreak_id}>
-                      <tr className={`border-b border-line ${open === row.outbreak_id ? "bg-paper" : ""}`}>
-                        <td className="tabular whitespace-nowrap py-2.5 pl-5 pr-3 align-top text-ink">
-                          {row.start_date ? dateFormat.format(new Date(`${row.start_date}T00:00:00Z`)) : "Not stated"}
-                        </td>
-                        <td className="py-2.5 pr-3 align-top text-ink">{row.district}</td>
-                        <td className="py-2.5 pr-3 align-top">
-                          <button
-                            className="text-left font-medium text-ink underline decoration-navy-200 underline-offset-[3px] hover:decoration-ink"
-                            onClick={() => setOpen(open === row.outbreak_id ? null : row.outbreak_id)}
-                            aria-expanded={open === row.outbreak_id}
-                          >
-                            {row.disease}
-                          </button>
-                          <span className="block text-[13px] text-muted">{row.cause_group_label}</span>
-                        </td>
-                        <td className="tabular py-2.5 pr-3 text-right align-top">{row.cases ?? "n/a"}</td>
-                        <td className={`tabular py-2.5 pr-3 text-right align-top ${row.deaths ? "font-semibold text-critical" : ""}`}>{row.deaths ?? "n/a"}</td>
-                        <td className="py-2.5 pr-3 align-top text-muted">{row.status ?? ""}</td>
-                        <td className="whitespace-nowrap py-2.5 pr-5 align-top text-[13px]">
-                          <SourceLink href={row.source_url}>
-                            Week {row.week}, {row.year}
-                          </SourceLink>
-                        </td>
-                      </tr>
-                      {open === row.outbreak_id && (
-                        <tr className="border-b border-line bg-paper">
-                          <td colSpan={7} className="px-5 pb-4 pt-1 text-[14px] leading-[22px] text-ink">
-                            <span className="block max-w-[100ch]">
-                              <span className="text-[13px] text-muted">{row.outbreak_id}. As written in the report: </span>
-                              {row.narrative || "No narrative in the report."}
-                            </span>
+          <div className={blocks[4].className} style={blocks[4].style}>
+            <ReadingGroup title="Reported outbreaks" summary={`${data.rows_shown} of ${data.rows_matching}, newest first`} aside={<DataBadge simulated={false} />}>
+              <div className="-mx-5 max-h-[560px] overflow-auto">
+                <table className="w-full min-w-[760px] text-left text-sm">
+                  <thead className="sticky top-0 z-[1] bg-card text-[13px] text-muted shadow-[inset_0_-1px_0_var(--color-line)]">
+                    <tr>
+                      <th className="py-2.5 pl-5 pr-3 font-medium">Began</th>
+                      <th className="py-2.5 pr-3 font-medium">District</th>
+                      <th className="py-2.5 pr-3 font-medium">Disease as reported</th>
+                      <th className="py-2.5 pr-3 text-right font-medium">Cases</th>
+                      <th className="py-2.5 pr-3 text-right font-medium">Deaths</th>
+                      <th className="py-2.5 pr-3 font-medium">Status</th>
+                      <th className="py-2.5 pr-5 font-medium">Report</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.rows.map((row) => (
+                      <Fragment key={row.outbreak_id}>
+                        <tr className={`border-b border-line ${open === row.outbreak_id ? "bg-paper" : ""}`}>
+                          <td className="tabular whitespace-nowrap py-2.5 pl-5 pr-3 align-top text-ink">
+                            {row.start_date ? dateFormat.format(new Date(`${row.start_date}T00:00:00Z`)) : "Not stated"}
+                          </td>
+                          <td className="py-2.5 pr-3 align-top text-ink">{row.district}</td>
+                          <td className="py-2.5 pr-3 align-top">
+                            <button
+                              className="text-left font-medium text-ink underline decoration-navy-200 underline-offset-[3px] hover:decoration-ink"
+                              onClick={() => setOpen(open === row.outbreak_id ? null : row.outbreak_id)}
+                              aria-expanded={open === row.outbreak_id}
+                            >
+                              {row.disease}
+                            </button>
+                            <span className="block text-[13px] text-muted">{row.cause_group_label}</span>
+                          </td>
+                          <td className="tabular py-2.5 pr-3 text-right align-top">{row.cases ?? "n/a"}</td>
+                          <td className={`tabular py-2.5 pr-3 text-right align-top ${row.deaths ? "font-semibold text-critical" : ""}`}>{row.deaths ?? "n/a"}</td>
+                          <td className="py-2.5 pr-3 align-top text-muted">{row.status ?? ""}</td>
+                          <td className="whitespace-nowrap py-2.5 pr-5 align-top text-[13px]">
+                            <SourceLink href={row.source_url}>
+                              Week {row.week}, {row.year}
+                            </SourceLink>
                           </td>
                         </tr>
-                      )}
-                    </Fragment>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Panel>
+                        {open === row.outbreak_id && (
+                          <tr className="border-b border-line bg-paper">
+                            <td colSpan={7} className="fade-in px-5 pb-4 pt-1 text-[14px] leading-[22px] text-ink">
+                              <span className="block max-w-[100ch]">
+                                <span className="text-[13px] text-muted">{row.outbreak_id}. As written in the report: </span>
+                                {row.narrative || "No narrative in the report."}
+                              </span>
+                            </td>
+                          </tr>
+                        )}
+                      </Fragment>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </ReadingGroup>
+          </div>
         )}
       </div>
     </div>
