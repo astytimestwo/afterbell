@@ -110,8 +110,25 @@ function Stat({ label, value, simulated, to, flag }: { label: string; value: Rea
 
 const SHORT_HAZARD: Record<string, string> = { methanol: "Methanol", snakebite: "Snakebite", outbreak: "Outbreak" };
 
+const mostRate = (districts: DistrictSummary[]) =>
+  Math.max(0, ...districts.map((d) => (d.population ? ((d.history?.outbreaks ?? 0) / d.population) * 100000 : 0)));
+
 /** The key for the layer on show, stacked to fit the narrow panel beside the map, or run on one line under it. */
-function Legend({ mode, districts, mostOutbreaks, stacked }: { mode: MapMode; districts: DistrictSummary[]; mostOutbreaks: number; stacked: boolean }) {
+function Legend({
+  mode,
+  districts,
+  mostOutbreaks,
+  stacked,
+  rate,
+  onRate,
+}: {
+  mode: MapMode;
+  districts: DistrictSummary[];
+  mostOutbreaks: number;
+  stacked: boolean;
+  rate: boolean;
+  onRate: (rate: boolean) => void;
+}) {
   const list = stacked ? "flex flex-col items-start gap-2" : "flex flex-wrap items-center gap-x-3 gap-y-2";
   if (mode === "incidents") {
     return (
@@ -129,17 +146,28 @@ function Legend({ mode, districts, mostOutbreaks, stacked }: { mode: MapMode; di
   if (mode === "history") {
     return (
       <div className={`${list} text-xs text-muted`}>
-        <span>Outbreaks since 2024</span>
+        {/* Raw counts favour big districts; per 100,000 people (Census 2011) evens that out. */}
+        <span className="flex gap-1" role="group" aria-label="Count or rate">
+          <button className="seg !px-2 !py-0.5 !text-xs" aria-pressed={!rate} onClick={() => onRate(false)}>
+            Count
+          </button>
+          <button className="seg !px-2 !py-0.5 !text-xs" aria-pressed={rate} onClick={() => onRate(true)}>
+            Per 100,000
+          </button>
+        </span>
+        <span>{rate ? "Outbreaks since 2024 per 100,000 people" : "Outbreaks since 2024"}</span>
         <span className="flex items-center gap-2">
-          <span className="tabular text-ink">1</span>
+          <span className="tabular text-ink">{rate ? "0" : "1"}</span>
           <span className="flex" aria-hidden>
             {HISTORY_FILLS.map((fill) => (
               <span key={fill} className="h-3 w-5 first:rounded-l-xs last:rounded-r-xs" style={{ backgroundColor: fill }} />
             ))}
           </span>
-          <span className="tabular text-ink">{mostOutbreaks}</span>
+          <span className="tabular text-ink">{rate ? mostRate(districts).toFixed(1) : mostOutbreaks}</span>
         </span>
-        <DataBadge simulated={false} />
+        <span className="flex items-center gap-2">
+          <DataBadge simulated={false} /> {rate ? "NCDC, Census 2011" : "NCDC"}
+        </span>
       </div>
     );
   }
@@ -208,6 +236,8 @@ export default function Command() {
       { replace: true },
     );
   const setMode = (next: string) => setParam("layer", next === "incidents" ? null : next);
+  const rate = params.get("per") === "100k";
+  const setRate = (next: boolean) => setParam("per", next ? "100k" : null);
   if (list.data) syncServerTime(list.data.now);
 
   const incidents = list.data?.incidents ?? [];
@@ -268,7 +298,7 @@ export default function Command() {
                 ))}
               </div>
               <div className="px-2.5">
-                <Legend mode={mode} districts={districts} mostOutbreaks={mostOutbreaks} stacked />
+                <Legend mode={mode} districts={districts} mostOutbreaks={mostOutbreaks} stacked rate={rate} onRate={setRate} />
               </div>
               {pickedDistrict && <Readout district={pickedDistrict} hazards={hazards} onClose={() => setParam("district", null)} className="mt-auto" />}
             </aside>
@@ -301,6 +331,7 @@ export default function Command() {
                     districts={districts}
                     incidents={mode === "incidents" ? incidents : []}
                     mode={mode}
+                    historyMetric={rate ? "rate" : "count"}
                     height="100%"
                     highlight={picked}
                     onSelectDistrict={(name) => setParam("district", picked === name ? null : name)}
@@ -311,7 +342,7 @@ export default function Command() {
           </div>
 
           <div className="space-y-3 px-4 pb-3 xl:hidden">
-            <Legend mode={mode} districts={districts} mostOutbreaks={mostOutbreaks} stacked={false} />
+            <Legend mode={mode} districts={districts} mostOutbreaks={mostOutbreaks} stacked={false} rate={rate} onRate={setRate} />
             {pickedDistrict && <Readout district={pickedDistrict} hazards={hazards} onClose={() => setParam("district", null)} className="" />}
           </div>
 

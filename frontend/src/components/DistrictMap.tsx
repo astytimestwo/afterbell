@@ -153,6 +153,7 @@ export function DistrictMap({
   highlight,
   onSelectDistrict,
   labels = "full",
+  historyMetric = "count",
 }: {
   districts: DistrictSummary[];
   incidents?: IncidentSummary[];
@@ -162,6 +163,8 @@ export function DistrictMap({
   onSelectDistrict?: (district: string) => void;
   /** "full" prints district names and the layer's number when the map is drawn wide enough; "none" leaves the shapes bare, for small maps. */
   labels?: "full" | "none";
+  /** The history layer as a raw count of outbreaks, or per 100,000 people (Census 2011). */
+  historyMetric?: "count" | "rate";
 }) {
   const { data: boundaries, failed } = useBoundaries();
   const projected = useProjected(boundaries);
@@ -169,7 +172,12 @@ export function DistrictMap({
   const hatchId = useId();
   const [hover, setHover] = useState<string | null>(null);
   const byName = useMemo(() => new Map(districts.map((d) => [d.district, d])), [districts]);
-  const maxHistory = useMemo(() => Math.max(1, ...districts.map((d) => d.history?.outbreaks ?? 0)), [districts]);
+  const historyValue = useMemo(
+    () => (d: DistrictSummary) =>
+      historyMetric === "rate" ? (d.population ? ((d.history?.outbreaks ?? 0) / d.population) * 100000 : 0) : (d.history?.outbreaks ?? 0),
+    [historyMetric],
+  );
+  const maxHistory = useMemo(() => Math.max(0.0001, ...districts.map(historyValue)), [districts, historyValue]);
 
   /** What each district is filled with, the number printed on it (data layers only), whether its lettering must be dark,
    *  and whether it is hatched: "Not ready" carries a hatch, so the bands differ by more than hue. */
@@ -179,15 +187,15 @@ export function DistrictMap({
       if (mode === "incidents") {
         out.set(name, { fill: info.open_incidents > 0 ? severityFill(info.worst_severity) : LAND, value: null, light: false, hatched: false });
       } else if (mode === "history") {
-        const count = info.history?.outbreaks ?? 0;
-        out.set(name, { ...historyFill(count / maxHistory), value: String(count), hatched: false });
+        const value = historyValue(info);
+        out.set(name, { ...historyFill(value / maxHistory), value: historyMetric === "rate" ? value.toFixed(1) : String(value), hatched: false });
       } else {
         const cell = info.readiness[mode];
         out.set(name, { fill: cell ? bandFill(cell.band) : LAND, value: cell ? String(cell.score) : null, light: false, hatched: cell?.band === "Not ready" });
       }
     }
     return out;
-  }, [byName, mode, maxHistory]);
+  }, [byName, mode, maxHistory, historyValue, historyMetric]);
 
   const describe = (name: string): string[] => {
     const info = byName.get(name);
@@ -201,7 +209,9 @@ export function DistrictMap({
     }
     if (mode === "history") {
       const count = info.history?.outbreaks ?? 0;
-      return [`${count} outbreak${count === 1 ? "" : "s"} reported, 2024 to 2026 (real)`, `${info.history?.this_month ?? 0} of them began in this calendar month`];
+      const lines = [`${count} outbreak${count === 1 ? "" : "s"} reported, 2024 to 2026 (real)`, `${info.history?.this_month ?? 0} of them began in this calendar month`];
+      if (info.population) lines.push(`${((count / info.population) * 100000).toFixed(1)} per 100,000 people (Census 2011)`);
+      return lines;
     }
     const cell = info.readiness[mode];
     return cell ? [`Readiness ${cell.score} of 100: ${cell.band} (simulated stock)`] : [];

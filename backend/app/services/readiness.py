@@ -251,8 +251,45 @@ def panel(
         "reach_km": reach,
         "is_simulated": True,
         "real_fact": SIMULIA_FACT if hazard_key == "methanol" else None,
+        "real_facts": real_facts(hazard_key, district),
     }
     return result
+
+
+@lru_cache(maxsize=1)
+def reference() -> dict:
+    """Real reference figures (NCRB, essential medicines list, dialysis centres, Census, snakebite deaths, hostels)."""
+    return json.loads((DATA_DIR / "reference_stats.json").read_text(encoding="utf-8"))
+
+
+def real_facts(hazard_key: str, district: str | None) -> list[dict]:
+    """Sourced facts shown beside a readiness panel. Each says where it comes from; secondary sources say so."""
+    ref = reference()
+    facts: list[dict] = []
+    if hazard_key == "methanol":
+        facts.append({**SIMULIA_FACT, "secondary": False})
+        fome = ref["fomepizole"]
+        facts.append(
+            {
+                "text": f"{fome['nlem']['text'].split(' Its antidotes')[0]} {fome['approval']['text']}",
+                "sources": [{"label": fome["nlem"]["label"], "url": fome["nlem"]["url"]}, {"label": fome["approval"]["label"], "url": fome["approval"]["url"]}],
+                "secondary": False,
+            }
+        )
+        dial = ref["dialysis"]
+        facts.append({"text": dial["text"], "sources": [{"label": dial["label"], "url": dial["url"]}], "secondary": False})
+    elif hazard_key == "snakebite" and district:
+        snake = ref["snakebite_by_district"]
+        row = snake["by_district"].get(district)
+        if row is not None:
+            facts.append(
+                {
+                    "text": f"{row['fy2023_24']} snakebite deaths were recorded in {district} in 2023-24, out of {snake['totals']['fy2023_24']} across Odisha.",
+                    "sources": [{"label": snake["label"], "url": snake["url"]}],
+                    "secondary": True,
+                }
+            )
+    return facts
 
 
 def board(session: Session, now: datetime) -> dict:

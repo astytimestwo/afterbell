@@ -195,3 +195,18 @@ Run from the repo root, in this order. Steps 2 to 4 need the network.
 8. `make seed`, or `python backend/scripts/seed.py`. The app also seeds itself on every start, and seeding twice adds nothing.
 
 Downloads are cached under `backend/scripts/_cache/` (git-ignored), so a second run of steps 2 to 4 reuses them.
+
+## Reference figures (added 13 December 2026)
+
+Real figures read from each source on 13 December 2026 and built into `backend/app/data/reference_stats.json` by `backend/scripts/build_reference_stats.py` from the tables in `backend/app/data/reference/`. Served at `/api/v1/reference`.
+
+| Figure | Source | Where it shows |
+|---|---|---|
+| Deaths from illicit/spurious liquor, India and Odisha, 2018 to 2024; Odisha snakebite deaths | NCRB, Accidental Deaths & Suicides in India (Table 1.9 in 2018-19, Table 1.10 from 2020) | About |
+| Fomepizole not on the National List of Essential Medicines 2022; approved by CDSCO on 14 March 2016 | NLEM 2022 PDF; CDSCO new-drug list from 2016 | Methanol readiness panel, About |
+| PMNDP dialysis centres in Odisha: 33 (2021-22) to 68 (2025-26), all 30 districts | Lok Sabha unstarred question 924, 24 July 2026 | Methanol readiness panel, About |
+| Population of the 30 districts (sums to 41,974,218) | Census 2011, table A-01 | History layer "per 100,000" |
+| Snakebite deaths by district, FY2023-24 and FY2024-25 | Odisha Assembly written reply (Annexure-A), as published by Ommcom News, 13 March 2025. Secondary: transcribed from the published image; every column matches its printed total | Snakebite readiness panel (marked "Secondary source"), About |
+| ST and SC hostels and boarders by district | ST & SC Development Department, Annual Activity Report 2025-26. The district table adds to 5,863 hostels; the report's text says 5,967 | Hostel page, About |
+
+Not found: monthly snakebite deaths for Odisha, and any primary source saying fomepizole is marketed in India.

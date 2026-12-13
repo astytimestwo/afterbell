@@ -52,11 +52,11 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
           </p>
         </div>
       )}
-      {panel.real_fact && (
-        <p className="border-l-2 border-ink pl-3 text-sm leading-snug text-ink">
+      {(panel.real_facts ?? (panel.real_fact ? [{ ...panel.real_fact, secondary: false }] : [])).map((fact) => (
+        <p key={fact.text} className="border-l-2 border-ink pl-3 text-sm leading-snug text-ink">
           <DataBadge simulated={false} className="mr-2 align-middle" />
-          {panel.real_fact.text} Sources:{" "}
-          {panel.real_fact.sources.map((source, index) => (
+          {fact.text} {fact.secondary ? "Secondary source:" : fact.sources.length > 1 ? "Sources:" : "Source:"}{" "}
+          {fact.sources.map((source, index) => (
             <span key={source.url}>
               {index > 0 ? "; " : ""}
               <SourceLink href={source.url}>{source.label}</SourceLink>
@@ -64,7 +64,7 @@ export function ReadinessPanel({ panel, compact = false }: { panel: ReadinessPan
           ))}
           .
         </p>
-      )}
+      ))}
 
       <div className="overflow-x-auto">
         <table className="w-full min-w-[320px] text-left text-sm">

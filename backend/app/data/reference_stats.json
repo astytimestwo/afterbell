@@ -1,0 +1,389 @@
+{
+  "_note": "Real reference figures, each read from the source linked beside it and re-opened on 13 December 2026. Built by backend/scripts/build_reference_stats.py from backend/app/data/reference/.",
+  "checked_on": "2026-12-13",
+  "ncrb": {
+    "title": "Accidental Deaths & Suicides in India (NCRB)",
+    "note": "Deaths due to consumption of illicit/spurious liquor (Table 1.9 in 2018 and 2019, Table 1.10 from 2020) and deaths by snakebite. NCRB publishes each year's figures the following year, so December 2026 is in no edition yet.",
+    "years": [
+      {
+        "year": 2018,
+        "india_liquor_cases": 1346,
+        "india_liquor_deaths": 1365,
+        "odisha_liquor_deaths": 6,
+        "odisha_snakebite_deaths": 973,
+        "url": "https://www.ncrb.gov.in/uploads/nationalcrimerecordsbureau/post/1695990724ADSI-2018-FULL-REPORT-20180.pdf"
+      },
+      {
+        "year": 2019,
+        "india_liquor_cases": 1141,
+        "india_liquor_deaths": 1296,
+        "odisha_liquor_deaths": 0,
+        "odisha_snakebite_deaths": 1047,
+        "url": "https://www.ncrb.mha.gov.in/uploads/2022/July/11/custom/adsi/adsi-full-report-2019.pdf"
+      },
+      {
+        "year": 2020,
+        "india_liquor_cases": 931,
+        "india_liquor_deaths": 947,
+        "odisha_liquor_deaths": 18,
+        "odisha_snakebite_deaths": 1105,
+        "url": "https://www.ncrb.mha.gov.in/uploads/nationalcrimerecordsbureau/post/1695990327ADSI2020FullReport.pdf"
+      },
+      {
+        "year": 2021,
+        "india_liquor_cases": 708,
+        "india_liquor_deaths": 782,
+        "odisha_liquor_deaths": 12,
+        "odisha_snakebite_deaths": 1019,
+        "url": "https://www.ncrb.mha.gov.in/uploads/nationalcrimerecordsbureau/post/1695989645ADSI2021FullReport.pdf"
+      },
+      {
+        "year": 2022,
+        "india_liquor_cases": 507,
+        "india_liquor_deaths": 617,
+        "odisha_liquor_deaths": 11,
+        "odisha_snakebite_deaths": 1052,
+        "url": "https://www.ncrb.mha.gov.in/uploads/files/AccidentalDeathsSuicidesinIndia2022v2.pdf"
+      },
+      {
+        "year": 2023,
+        "india_liquor_cases": 456,
+        "india_liquor_deaths": 522,
+        "odisha_liquor_deaths": 0,
+        "odisha_snakebite_deaths": 1127,
+        "url": "https://www.ncrb.mha.gov.in/uploads/files/1ADSIPublication-2023.pdf"
+      },
+      {
+        "year": 2024,
+        "india_liquor_cases": 385,
+        "india_liquor_deaths": 421,
+        "odisha_liquor_deaths": 0,
+        "odisha_snakebite_deaths": 1029,
+        "url": "https://www.ncrb.mha.gov.in/uploads/files/1ADSIPublication-2024.pdf"
+      }
+    ]
+  },
+  "fomepizole": {
+    "nlem": {
+      "text": "Fomepizole is not on India's National List of Essential Medicines 2022. Its antidotes section (section 4) lists no fomepizole and no ethanol; anti-snake venom is listed.",
+      "label": "National List of Essential Medicines 2022 (CDSCO)",
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf"
+    },
+    "approval": {
+      "text": "India's drug regulator approved fomepizole injection on 14 March 2016, \"as an antidote for Ethylene glycol or Methanol\".",
+      "label": "CDSCO, list of new drugs approved from 1 January 2016",
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadApprovalNewDrugs/3_LIST%20OF%20NEW%20DRUG%20APPROVED%20FROM%2001-01-2016.pdf"
+    }
+  },
+  "dialysis": {
+    "text": "Under the Pradhan Mantri National Dialysis Programme, Odisha had 68 dialysis centres in 2025-26, up from 33 in 2021-22, and all 30 districts had a functional one.",
+    "by_year": {
+      "2021-22": 33,
+      "2022-23": 36,
+      "2023-24": 58,
+      "2024-25": 67,
+      "2025-26": 68
+    },
+    "label": "Lok Sabha unstarred question 924, 24 July 2026",
+    "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU924_Svwb7E.pdf?source=lsapps"
+  },
+  "population": {
+    "label": "Census of India 2011, table A-01",
+    "url": "https://censusindia.gov.in/nada/index.php/catalog/42526",
+    "state_total": 41974218,
+    "by_district": {
+      "Angul": 1273821,
+      "Balangir": 1648997,
+      "Balasore": 2320529,
+      "Bargarh": 1481255,
+      "Bhadrak": 1506337,
+      "Boudh": 441162,
+      "Cuttack": 2624470,
+      "Deogarh": 312520,
+      "Dhenkanal": 1192811,
+      "Gajapati": 577817,
+      "Ganjam": 3529031,
+      "Jagatsinghpur": 1136971,
+      "Jajpur": 1827192,
+      "Jharsuguda": 579505,
+      "Kalahandi": 1576869,
+      "Kandhamal": 733110,
+      "Kendrapara": 1440361,
+      "Keonjhar": 1801733,
+      "Khordha": 2251673,
+      "Koraput": 1379647,
+      "Malkangiri": 613192,
+      "Mayurbhanj": 2519738,
+      "Nabarangpur": 1220946,
+      "Nayagarh": 962789,
+      "Nuapada": 610382,
+      "Puri": 1698730,
+      "Rayagada": 967911,
+      "Sambalpur": 1041099,
+      "Subarnapur": 610183,
+      "Sundargarh": 2093437
+    }
+  },
+  "snakebite_by_district": {
+    "label": "Odisha Assembly written reply, Annexure-A, as published by Ommcom News, 13 March 2025",
+    "url": "https://ommcomnews.com/odisha-news/1859-snakebite-deaths-in-odisha-in-two-years-minister/",
+    "note": "Deaths for which ex-gratia was claimed, by financial year; 2024-25 was part of the year when answered. Transcribed from the published image of the Annexure; each column adds up to its printed total. Counted differently from NCRB.",
+    "totals": {
+      "fy2023_24": 1150,
+      "fy2024_25": 709
+    },
+    "by_district": {
+      "Angul": {
+        "fy2023_24": 37,
+        "fy2024_25": 23
+      },
+      "Balangir": {
+        "fy2023_24": 24,
+        "fy2024_25": 20
+      },
+      "Balasore": {
+        "fy2023_24": 99,
+        "fy2024_25": 40
+      },
+      "Bargarh": {
+        "fy2023_24": 33,
+        "fy2024_25": 17
+      },
+      "Bhadrak": {
+        "fy2023_24": 55,
+        "fy2024_25": 21
+      },
+      "Boudh": {
+        "fy2023_24": 6,
+        "fy2024_25": 6
+      },
+      "Cuttack": {
+        "fy2023_24": 96,
+        "fy2024_25": 66
+      },
+      "Deogarh": {
+        "fy2023_24": 31,
+        "fy2024_25": 13
+      },
+      "Dhenkanal": {
+        "fy2023_24": 37,
+        "fy2024_25": 20
+      },
+      "Gajapati": {
+        "fy2023_24": 4,
+        "fy2024_25": 6
+      },
+      "Ganjam": {
+        "fy2023_24": 90,
+        "fy2024_25": 65
+      },
+      "Jagatsinghpur": {
+        "fy2023_24": 17,
+        "fy2024_25": 17
+      },
+      "Jajpur": {
+        "fy2023_24": 44,
+        "fy2024_25": 31
+      },
+      "Jharsuguda": {
+        "fy2023_24": 26,
+        "fy2024_25": 12
+      },
+      "Kalahandi": {
+        "fy2023_24": 24,
+        "fy2024_25": 7
+      },
+      "Kandhamal": {
+        "fy2023_24": 11,
+        "fy2024_25": 5
+      },
+      "Kendrapara": {
+        "fy2023_24": 60,
+        "fy2024_25": 30
+      },
+      "Keonjhar": {
+        "fy2023_24": 77,
+        "fy2024_25": 55
+      },
+      "Khordha": {
+        "fy2023_24": 25,
+        "fy2024_25": 19
+      },
+      "Koraput": {
+        "fy2023_24": 24,
+        "fy2024_25": 18
+      },
+      "Malkangiri": {
+        "fy2023_24": 36,
+        "fy2024_25": 25
+      },
+      "Mayurbhanj": {
+        "fy2023_24": 73,
+        "fy2024_25": 41
+      },
+      "Nabarangpur": {
+        "fy2023_24": 24,
+        "fy2024_25": 27
+      },
+      "Nayagarh": {
+        "fy2023_24": 17,
+        "fy2024_25": 14
+      },
+      "Nuapada": {
+        "fy2023_24": 18,
+        "fy2024_25": 13
+      },
+      "Puri": {
+        "fy2023_24": 41,
+        "fy2024_25": 32
+      },
+      "Rayagada": {
+        "fy2023_24": 9,
+        "fy2024_25": 8
+      },
+      "Sambalpur": {
+        "fy2023_24": 35,
+        "fy2024_25": 18
+      },
+      "Subarnapur": {
+        "fy2023_24": 10,
+        "fy2024_25": 5
+      },
+      "Sundargarh": {
+        "fy2023_24": 67,
+        "fy2024_25": 35
+      }
+    }
+  },
+  "hostels": {
+    "label": "ST & SC Development Department, Odisha, Annual Activity Report 2025-26",
+    "url": "https://stsc.odisha.gov.in/sites/default/files/2026-02/Annual%20Activity%20Report%202025-26_0.pdf",
+    "note": "Hostels at the department's own schools and at School & Mass Education schools, for ST and SC students only. The district table adds up to 5,863 hostels; the report's own text gives 5,967.",
+    "totals": {
+      "hostels": 5863,
+      "boarders": 530342
+    },
+    "by_district": {
+      "Angul": {
+        "hostels": 60,
+        "boarders": 6949
+      },
+      "Balangir": {
+        "hostels": 99,
+        "boarders": 8526
+      },
+      "Balasore": {
+        "hostels": 70,
+        "boarders": 9951
+      },
+      "Bargarh": {
+        "hostels": 81,
+        "boarders": 5985
+      },
+      "Bhadrak": {
+        "hostels": 11,
+        "boarders": 891
+      },
+      "Boudh": {
+        "hostels": 35,
+        "boarders": 3201
+      },
+      "Cuttack": {
+        "hostels": 27,
+        "boarders": 1976
+      },
+      "Deogarh": {
+        "hostels": 29,
+        "boarders": 3067
+      },
+      "Dhenkanal": {
+        "hostels": 54,
+        "boarders": 6132
+      },
+      "Gajapati": {
+        "hostels": 264,
+        "boarders": 25804
+      },
+      "Ganjam": {
+        "hostels": 58,
+        "boarders": 7256
+      },
+      "Jagatsinghpur": {
+        "hostels": 3,
+        "boarders": 666
+      },
+      "Jajpur": {
+        "hostels": 58,
+        "boarders": 6290
+      },
+      "Jharsuguda": {
+        "hostels": 51,
+        "boarders": 5160
+      },
+      "Kalahandi": {
+        "hostels": 177,
+        "boarders": 17123
+      },
+      "Kandhamal": {
+        "hostels": 381,
+        "boarders": 34725
+      },
+      "Kendrapara": {
+        "hostels": 13,
+        "boarders": 1188
+      },
+      "Keonjhar": {
+        "hostels": 439,
+        "boarders": 39854
+      },
+      "Khordha": {
+        "hostels": 31,
+        "boarders": 3221
+      },
+      "Koraput": {
+        "hostels": 616,
+        "boarders": 50714
+      },
+      "Malkangiri": {
+        "hostels": 350,
+        "boarders": 33280
+      },
+      "Mayurbhanj": {
+        "hostels": 872,
+        "boarders": 79017
+      },
+      "Nabarangpur": {
+        "hostels": 469,
+        "boarders": 45023
+      },
+      "Nayagarh": {
+        "hostels": 43,
+        "boarders": 3690
+      },
+      "Nuapada": {
+        "hostels": 194,
+        "boarders": 14240
+      },
+      "Puri": {
+        "hostels": 9,
+        "boarders": 1045
+      },
+      "Rayagada": {
+        "hostels": 583,
+        "boarders": 50562
+      },
+      "Sambalpur": {
+        "hostels": 228,
+        "boarders": 18495
+      },
+      "Subarnapur": {
+        "hostels": 28,
+        "boarders": 2042
+      },
+      "Sundargarh": {
+        "hostels": 530,
+        "boarders": 44269
+      }
+    }
+  }
+}

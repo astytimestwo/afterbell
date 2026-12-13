@@ -175,3 +175,28 @@ def test_confirmed_outcomes_are_queued_and_exported(operator, client, samples):
 
 def test_learning_loop_export_needs_operator(client):
     assert client.get("/api/v1/learning-loop/export").status_code == 401
+
+
+def test_reference_figures_are_served_and_add_up(client):
+    ref = client.get("/api/v1/reference").json()
+    assert sum(ref["population"]["by_district"].values()) == ref["population"]["state_total"] == 41974218
+    assert len(ref["population"]["by_district"]) == 30
+    assert sum(y["odisha_liquor_deaths"] for y in ref["ncrb"]["years"]) == 47
+    assert sum(r["fy2023_24"] for r in ref["snakebite_by_district"]["by_district"].values()) == 1150
+    summary = client.get("/api/v1/districts/summary").json()
+    assert all(d["population"] for d in summary["districts"])
+
+
+def test_readiness_panels_carry_sourced_facts(client):
+    board = client.get("/api/v1/readiness").json()
+    balasore = next(r for r in board["districts"] if r["district"] == "Balasore")
+    methanol_facts = balasore["hazards"]["methanol"]["real_facts"]
+    assert any("Essential Medicines" in f["text"] for f in methanol_facts)
+    assert all(f["sources"] and f["sources"][0]["url"].startswith("https://") for f in methanol_facts)
+    snake = balasore["hazards"]["snakebite"]["real_facts"]
+    assert snake and snake[0]["secondary"] is True and "99" in snake[0]["text"]
+
+
+def test_hostel_page_carries_the_real_district_count(client):
+    hostel = client.get("/api/v1/hostels/sonepur-demo-hostel").json()
+    assert hostel["district_hostels"]["hostels"] == 28 and hostel["district_hostels"]["is_simulated"] is False

@@ -93,6 +93,7 @@ def district_summary(session: SessionDep) -> dict:
     # Real outbreak history per district, for the history shading on the map.
     month = to_ist(now).month
     month_counts = readiness.history_month_counts(session)
+    population = readiness.reference()["population"]["by_district"]
     history_totals = dict(session.exec(select(OutbreakHistory.district, func.count()).group_by(OutbreakHistory.district)).all())
     by_district: dict[str, dict] = {}
     for row in board["districts"]:
@@ -105,6 +106,8 @@ def district_summary(session: SessionDep) -> dict:
             "incident_ids": [],
             "readiness": {key: {"score": cell["score"], "band": cell["band"]} for key, cell in row["hazards"].items()},
             "history": {"outbreaks": history_totals.get(row["district"], 0), "this_month": month_counts.get((row["district"], month), 0)},
+            # Census 2011 population (real), so outbreak counts can be read per 100,000 people.
+            "population": population.get(row["district"]),
         }
     for incident in open_incidents:
         entry = by_district.get(incident.district or "")
@@ -260,6 +263,7 @@ def _hostel_payload(session: Session, hostel: Hostel, days: int = 14) -> dict:
         if latest
         else None,
         "rule": thresholds()["hostel_cluster"],
+        "district_hostels": _district_hostels(hostel.district),
         "incident_id": incident.public_id if incident else None,
         "incident_status": incident.status if incident else None,
         "real_history": scenario["real_history"] if hostel.key == scenario["hostel"]["key"] else None,
@@ -278,6 +282,20 @@ def get_hostel(key: str, session: SessionDep) -> dict:
     if hostel is None:
         raise HTTPException(404, "Hostel not found.")
     return _hostel_payload(session, hostel)
+
+
+def _district_hostels(district: str | None) -> dict | None:
+    """The real count of ST and SC hostels in the hostel's district, for context beside the simulated one."""
+    data = readiness.reference()["hostels"]
+    row = data["by_district"].get(district or "")
+    if row is None:
+        return None
+    return {**row, "district": district, "label": data["label"], "url": data["url"], "note": data["note"], "is_simulated": False}
+
+
+@router.get("/reference", tags=["system"], summary="Real reference figures: NCRB deaths, essential medicines, dialysis centres, Census, hostels")
+def reference_stats() -> dict:
+    return {key: value for key, value in readiness.reference().items() if not key.startswith("_")}
 
 
 @lru_cache(maxsize=1)

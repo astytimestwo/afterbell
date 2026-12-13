@@ -147,6 +147,8 @@ export type ReadinessPanelData = {
   reach_km: number;
   is_simulated: boolean;
   real_fact: { text: string; sources: { label: string; url: string }[] } | null;
+  /** Sourced facts beside the panel. A secondary one comes from a republished copy of the record. */
+  real_facts?: { text: string; sources: { label: string; url: string }[]; secondary: boolean }[];
 };
 
 export type Routing = { summary: string; facilities: FacilityRoute[]; gap: boolean; is_simulated: boolean };
@@ -204,6 +206,8 @@ export type DistrictSummary = {
   incident_ids: string[];
   readiness: Record<string, { score: number; band: string }>;
   history?: { outbreaks: number; this_month: number };
+  /** Census 2011 population (real). */
+  population?: number | null;
 };
 
 export type Meta = {

@@ -17,6 +17,7 @@ type HostelData = {
   incident_id: string | null;
   incident_status: string | null;
   real_history: { text: string; outbreak_id: string; source_label: string; source_url: string } | null;
+  district_hostels: { district: string; hostels: number; boarders: number; label: string; url: string; note: string } | null;
 };
 
 const dayFormat = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -77,6 +78,17 @@ export default function HostelPage() {
                     <p className="text-sm text-muted">No incident has been opened for this hostel</p>
                   )}
                 </Panel>
+                {data.district_hostels && (
+                  <Panel title={`Hostels in ${data.district_hostels.district}`} aside={<DataBadge simulated={false} />}>
+                    <p className="text-sm leading-relaxed text-ink">
+                      <span className="tabular font-display text-2xl font-medium">{data.district_hostels.hostels}</span> ST and SC hostels with{" "}
+                      {data.district_hostels.boarders.toLocaleString("en-IN")} boarders. The one above is invented; these are real.
+                    </p>
+                    <p className="mt-2 text-xs text-muted">
+                      <SourceLink href={data.district_hostels.url}>{data.district_hostels.label}</SourceLink>
+                    </p>
+                  </Panel>
+                )}
                 {data.real_history && (
                   <Panel title="The same district, earlier this year" aside={<DataBadge simulated={false} />}>
                     <p className="text-sm leading-relaxed text-ink">{data.real_history.text}</p>

@@ -6,88 +6,226 @@
       "id": "simulia-methanol",
       "topic": "The Simulia tragedy",
       "text": "Forensic and post-mortem reports confirmed methanol in the country liquor sold in the Simulia area of Balasore district. The toll stood at 42 on 9 December 2026, with 71 people still in hospital.",
-      "sources": [{"label": "Hindustan Times, 9 Dec 2026", "url": "https://www.hindustantimes.com/india-news/methanol-found-in-hooch-linked-to-42-deaths-in-odisha-101796786688219.html"}]
+      "sources": [
+        {
+          "label": "Hindustan Times, 9 Dec 2026",
+          "url": "https://www.hindustantimes.com/india-news/methanol-found-in-hooch-linked-to-42-deaths-in-odisha-101796786688219.html"
+        }
+      ]
     },
     {
       "id": "simulia-fomepizole",
       "topic": "The Simulia tragedy",
       "text": "Fomepizole, the antidote, was not available in Odisha. It was brought in from outside the state on the night of 4 to 5 December, two days after the liquor was drunk. OTV says it came from New Delhi late on Friday night; the New Indian Express says it was flown in from Mumbai and arrived at about 1 am on Saturday.",
       "sources": [
-        {"label": "OTV", "url": "https://odishatv.in/odisha/odisha-hooch-tragedy-life-saving-fomepizole-injection-rushed-from-delhi-for-critical-patients-12868503"},
-        {"label": "New Indian Express, 5 Dec 2026", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/05/odisha-hooch-tragedy-toll-rises-to-36-as-accused-liquor-trader-dies-in-judicial-custody"}
+        {
+          "label": "OTV",
+          "url": "https://odishatv.in/odisha/odisha-hooch-tragedy-life-saving-fomepizole-injection-rushed-from-delhi-for-critical-patients-12868503"
+        },
+        {
+          "label": "New Indian Express, 5 Dec 2026",
+          "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/05/odisha-hooch-tragedy-toll-rises-to-36-as-accused-liquor-trader-dies-in-judicial-custody"
+        }
       ]
     },
     {
       "id": "simulia-first-official",
       "topic": "The Simulia tragedy",
       "text": "On the morning of 3 December the excise minister said the Collector had reported seven deaths so far, and that the cause could be food poisoning or liquor.",
-      "sources": [{"label": "Sambad English, 3 Dec 2026", "url": "https://sambadenglish.com/latest-news/spurious-liquor-claims-seven-lives-in-odishas-baleshwar-12861640"}]
+      "sources": [
+        {
+          "label": "Sambad English, 3 Dec 2026",
+          "url": "https://sambadenglish.com/latest-news/spurious-liquor-claims-seven-lives-in-odishas-baleshwar-12861640"
+        }
+      ]
     },
     {
       "id": "simulia-scb",
       "topic": "The Simulia tragedy",
       "text": "At SCB Medical College and Hospital, Cuttack, as reported on 12 December: 84 patients admitted, 21 dead, 15 left against medical advice, 33 still under treatment, 16 of them in intensive care. No new patient had been admitted since the evening of Monday 7 December. Eight patients had needed dialysis.",
-      "sources": [{"label": "New Indian Express, 12 Dec 2026", "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/12/odisha-death-toll-rises-to-21-at-scb-mch-16-in-icu"}]
+      "sources": [
+        {
+          "label": "New Indian Express, 12 Dec 2026",
+          "url": "https://www.newindianexpress.com/states/odisha/2026/Dec/12/odisha-death-toll-rises-to-21-at-scb-mch-16-in-icu"
+        }
+      ]
     },
     {
       "id": "simulia-hospitalised",
       "topic": "The Simulia tragedy",
       "text": "About 350 people were admitted to hospitals after drinking the liquor.",
-      "sources": [{"label": "The Hindu", "url": "https://www.thehindu.com/news/national/odisha/odisha-hooch-tragedy-toll-increases-as-more-die-during-treatment/article71783373.ece"}]
+      "sources": [
+        {
+          "label": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/odisha/odisha-hooch-tragedy-toll-increases-as-more-die-during-treatment/article71783373.ece"
+        }
+      ]
     },
     {
       "id": "methanol-onset",
       "topic": "The Simulia tragedy",
       "text": "Symptoms of methanol poisoning often begin 12 to 24 hours after drinking, which is why people who feel well are recalled too. This comes from a secondary explainer, not a medical source. In Simulia, news reports describe people falling ill soon after drinking.",
-      "sources": [{"label": "Shanmugam IAS Academy explainer", "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"}]
+      "sources": [
+        {
+          "label": "Shanmugam IAS Academy explainer",
+          "url": "https://www.shanmugamiasacademy.in/current-affairs/2959"
+        }
+      ]
+    },
+    {
+      "id": "ncrb-liquor-deaths",
+      "topic": "The Simulia tragedy",
+      "text": "NCRB recorded 421 deaths from illicit or spurious liquor across India in 2024, down from 1,365 in 2018. For Odisha it recorded 47 such deaths in the seven years from 2018 to 2024; Simulia killed 42 in about a week. NCRB publishes a year late, so December 2026 is in no edition yet.",
+      "sources": [
+        {
+          "label": "NCRB, Accidental Deaths & Suicides in India 2024, Table 1.10",
+          "url": "https://www.ncrb.mha.gov.in/uploads/files/1ADSIPublication-2024.pdf"
+        },
+        {
+          "label": "NCRB ADSI 2018, Table 1.9",
+          "url": "https://www.ncrb.gov.in/uploads/nationalcrimerecordsbureau/post/1695990724ADSI-2018-FULL-REPORT-20180.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fomepizole-nlem",
+      "topic": "The Simulia tragedy",
+      "text": "Fomepizole is not on India's National List of Essential Medicines 2022, whose antidotes section lists neither fomepizole nor ethanol. India's drug regulator had approved fomepizole injection on 14 March 2016 \"as an antidote for Ethylene glycol or Methanol\".",
+      "sources": [
+        {
+          "label": "National List of Essential Medicines 2022",
+          "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf"
+        },
+        {
+          "label": "CDSCO, new drugs approved from 1 Jan 2016",
+          "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadApprovalNewDrugs/3_LIST%20OF%20NEW%20DRUG%20APPROVED%20FROM%2001-01-2016.pdf"
+        }
+      ]
+    },
+    {
+      "id": "dialysis-centres",
+      "topic": "The Simulia tragedy",
+      "text": "Under the Pradhan Mantri National Dialysis Programme, Odisha had 68 dialysis centres in 2025-26, up from 33 in 2021-22, with a functional one in all 30 districts.",
+      "sources": [
+        {
+          "label": "Lok Sabha unstarred question 924, 24 July 2026",
+          "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU924_Svwb7E.pdf?source=lsapps"
+        }
+      ]
     },
     {
       "id": "natural-hazard-deaths",
       "topic": "Why snakebite routing",
       "text": "Lightning, drowning and snakebite killed 6,578 people in Odisha across 2023-24 and 2024-25: 3,860 drowned, 2,118 died of snakebite and 600 were killed by lightning. The state paid Rs 263.12 crore in ex gratia, at Rs 4 lakh for each death.",
-      "sources": [{"label": "The Pioneer", "url": "https://dailypioneer.com/india/lightning-drowning-snakebites-kill-6578-in-odisha-in-two-years"}]
+      "sources": [
+        {
+          "label": "The Pioneer",
+          "url": "https://dailypioneer.com/india/lightning-drowning-snakebites-kill-6578-in-odisha-in-two-years"
+        }
+      ]
     },
     {
       "id": "snakebite-golden-hour",
       "topic": "Why snakebite routing",
       "text": "Snakebite deaths in Odisha: 1,147 in 2023-24 and 971 in 2024-25. Health experts call the first 45 minutes to one hour after a venomous bite the golden hour, and a chief district medical officer says a lot of time is lost when families turn to sorcery instead of a doctor.",
-      "sources": [{"label": "OTV", "url": "https://odishatv.in/odisha/snakebite-deaths-raise-alarm-as-delayed-treatment-beyond-golden-hour-claims-lives-in-odisha-12042155"}]
+      "sources": [
+        {
+          "label": "OTV",
+          "url": "https://odishatv.in/odisha/snakebite-deaths-raise-alarm-as-delayed-treatment-beyond-golden-hour-claims-lives-in-odisha-12042155"
+        }
+      ]
+    },
+    {
+      "id": "snakebite-ncrb",
+      "topic": "Why snakebite routing",
+      "text": "NCRB recorded between 973 and 1,127 snakebite deaths a year in Odisha from 2018 to 2024 (1,029 in 2024). By district, a written reply in the Odisha Assembly listed 1,150 deaths in 2023-24, the most in Balasore (99), Cuttack (96) and Ganjam (90).",
+      "sources": [
+        {
+          "label": "NCRB, Accidental Deaths & Suicides in India 2024",
+          "url": "https://www.ncrb.mha.gov.in/uploads/files/1ADSIPublication-2024.pdf"
+        },
+        {
+          "label": "Odisha Assembly reply, as published by Ommcom News (secondary)",
+          "url": "https://ommcomnews.com/odisha-news/1859-snakebite-deaths-in-odisha-in-two-years-minister/"
+        }
+      ]
     },
     {
       "id": "hostels",
       "topic": "Why hostel reporting",
       "text": "Odisha's welfare department runs about 6,700 hostels with 5.7 lakh boarders. A March 2025 report counted 26 student deaths in eight months, and 336 auxiliary nurse midwives hired to visit six to seven schools each, once a fortnight.",
-      "sources": [{"label": "New Indian Express, 9 Mar 2025", "url": "https://www.newindianexpress.com/states/odisha/2025/Mar/09/houses-of-horrors"}]
+      "sources": [
+        {
+          "label": "New Indian Express, 9 Mar 2025",
+          "url": "https://www.newindianexpress.com/states/odisha/2025/Mar/09/houses-of-horrors"
+        }
+      ]
     },
     {
       "id": "sonepur-hepatitis",
       "topic": "Why hostel reporting",
       "text": "Subarnapur (Sonepur) district reported a hepatitis A and E outbreak in the week of 24 to 30 August 2026: 12 cases, with fever and yellow eyes, most aged 5 to 14.",
-      "sources": [{"label": "NCDC weekly outbreak report, week 35 of 2026", "url": "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2026/week35_1793611737.pdf"}]
+      "sources": [
+        {
+          "label": "NCDC weekly outbreak report, week 35 of 2026",
+          "url": "https://ncdc.mohfw.gov.in/uploads/weekly_outbreaks/2026/week35_1793611737.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hostels-by-district",
+      "topic": "Why hostel reporting",
+      "text": "Odisha's ST & SC Development Department lists 5,863 hostels with 530,342 boarders across the 30 districts in its 2025-26 report, 28 of them in Subarnapur.",
+      "sources": [
+        {
+          "label": "ST & SC Development Department, Annual Activity Report 2025-26",
+          "url": "https://stsc.odisha.gov.in/sites/default/files/2026-02/Annual%20Activity%20Report%202025-26_0.pdf"
+        }
+      ]
     },
     {
       "id": "health-sentinel",
       "topic": "What already exists",
       "text": "Health Sentinel, an AI system that scans news for outbreak signals, has run with the National Centre for Disease Control since April 2022 and supports 13 languages including Odia. Sanket does not scan news.",
-      "sources": [{"label": "Health Sentinel paper, arXiv", "url": "https://arxiv.org/html/2506.19548v2"}]
+      "sources": [
+        {
+          "label": "Health Sentinel paper, arXiv",
+          "url": "https://arxiv.org/html/2506.19548v2"
+        }
+      ]
     },
     {
       "id": "ihip",
       "topic": "What already exists",
       "text": "IHIP, the national disease surveillance platform, was soft-launched in selected districts of seven states including Odisha in November 2018, with real-time reporting from a mobile app and an integrated dashboard.",
-      "sources": [{"label": "Integrated Disease Surveillance Programme", "url": "https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&linkid=454&lid=3977"}]
+      "sources": [
+        {
+          "label": "Integrated Disease Surveillance Programme",
+          "url": "https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&linkid=454&lid=3977"
+        }
+      ]
     },
     {
       "id": "sachet",
       "topic": "What already exists",
       "text": "SACHET is the National Disaster Management Authority's alert portal. The alerts on it are issued by national agencies such as the weather and water authorities and by state disaster management authorities. Sanket reads its public feed and cannot publish to it.",
-      "sources": [{"label": "SACHET, About", "url": "https://sachet.ndma.gov.in/About"}]
+      "sources": [
+        {
+          "label": "SACHET, About",
+          "url": "https://sachet.ndma.gov.in/About"
+        }
+      ]
     },
     {
       "id": "gnani-languages",
       "topic": "Voice",
       "text": "Gnani's speech-to-text and text-to-speech models cover ten Indian languages. Odia is not one of them, so Odia alerts are shown as text.",
-      "sources": [{"label": "Gnani documentation", "url": "https://docs.gnani.ai/resources/indian-languages"}]
+      "sources": [
+        {
+          "label": "Gnani documentation",
+          "url": "https://docs.gnani.ai/resources/indian-languages"
+        }
+      ]
     }
   ],
   "datasets": [
@@ -114,6 +252,14 @@
       "detail": "6,821 outbreak rows parsed from 142 weekly outbreak reports of the National Centre for Disease Control, week 1 of 2024 to week 38 of 2026, all of India. The 521 Odisha rows feed the history map; all rows feed the likely-cause model.",
       "licence": "Government of India publication",
       "url": "https://ncdc.mohfw.gov.in/includes/WeeklyOutbreaks.php"
+    },
+    {
+      "id": "reference",
+      "name": "Census, NCRB and other reference figures",
+      "kind": "real",
+      "detail": "District population (Census 2011), deaths from illicit liquor and snakebite (NCRB, 2018 to 2024), dialysis centres (Lok Sabha answer, 2026), snakebite deaths by district (Odisha Assembly reply, 2025) and ST and SC hostels by district (2025-26). Read from each source on 13 December 2026; the tables are in backend/app/data/reference.",
+      "licence": "Government of India and Government of Odisha publications",
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/42526"
     },
     {
       "id": "official-alerts",
